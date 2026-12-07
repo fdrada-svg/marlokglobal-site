@@ -585,14 +585,6 @@
         letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
       }
       .aud a:hover { color: var(--cream); }
-      .wa-btn {
-        display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none;
-        border: 1px solid var(--bronze); color: var(--bronze-soft);
-        font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
-        padding: 0.85rem 1.3rem; min-height: 3.25rem;
-      }
-      .wa-btn:hover { background: var(--bronze); color: var(--deep); }
-      .wa-btn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
       .disclaimer-block { font-size: 0.82rem; color: #9aa7b5; line-height: 1.7; margin-top: 1.2rem; max-width: 62rem; }
       [dir="rtl"] .pull { border-left: 0; border-right: 2px solid var(--bronze); padding-left: 0; padding-right: 1.4rem; }
       [dir="rtl"] .dropcap::first-letter { float: right; padding: 0.06em 0 0 0.14em; }
@@ -634,7 +626,7 @@
       [dir="rtl"] .mobile-nav a, [dir="rtl"] .contact-block h3, [dir="rtl"] footer.site h3,
       [dir="rtl"] .mini-card h3, [dir="rtl"] h3.block-h, [dir="rtl"] .link-cols h3,
       [dir="rtl"] .reach h3, [dir="rtl"] .insight .meta, [dir="rtl"] .lib-list .tag,
-      [dir="rtl"] .btn, [dir="rtl"] .wa-btn, [dir="rtl"] .aud a, [dir="rtl"] .menu-btn,
+      [dir="rtl"] .btn, [dir="rtl"] .aud a, [dir="rtl"] .menu-btn,
       [dir="rtl"] .concierge-btn, [dir="rtl"] form.enquiry label, [dir="rtl"] form.login label,
       [dir="rtl"] .figure figcaption, [dir="rtl"] .portal-fig figcaption {
         letter-spacing: 0.02em;
@@ -988,7 +980,7 @@
                 "symbols": [
                   {"proName": "TVC:GOLD", "title": "Gold"},
                   {"proName": "TVC:SILVER", "title": "Silver"},
-                  {"proName": "TVC:COPPER", "title": "Copper"},
+                  {"proName": "COMEX:HG1!", "title": "Copper"},
                   {"proName": "TVC:USOIL", "title": "WTI Crude"},
                   {"proName": "TVC:UKOIL", "title": "Brent Crude"},
                   {"proName": "FX:EURUSD", "title": "EUR / USD"},
@@ -1034,7 +1026,7 @@
               <div class="tradingview-widget-container tv-lazy" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js">
                 <div class="tradingview-widget-container__widget"></div>
                 <script type="application/json">
-                {"symbol": "TVC:COPPER", "width": "100%", "height": 200, "locale": "en", "dateRange": "12M", "colorTheme": "dark", "isTransparent": true, "autosize": false, "chartOnly": false}
+                {"symbol": "COMEX:HG1!", "width": "100%", "height": 200, "locale": "en", "dateRange": "12M", "colorTheme": "dark", "isTransparent": true, "autosize": false, "chartOnly": false}
                 </script>
               </div>
               <p class="tv-status" role="status"></p>
@@ -1533,7 +1525,6 @@
                 <button class="chip" type="button" data-q="What should I prepare before enquiring?" data-i18n="chip_prepare">What should I prepare?</button>
                 <button class="chip" type="button" data-q="How do I get portal access?" data-i18n="chip_portal">Portal access</button>
                 <button class="chip" type="button" data-q="Where does Marlok work?" data-i18n="chip_where">Where do you work?</button>
-                <button class="chip" type="button" data-q="How do I reach the house on WhatsApp?" data-i18n="chip_wa">WhatsApp</button>
               </div>
               <div class="ask-log" id="askLog" aria-live="polite"></div>
               <form class="ask-form" id="askForm">
@@ -1653,19 +1644,14 @@
                 personally; those we cannot take on are told so plainly and promptly.
               </p>
               <p>
-                Prefer to speak directly? The house keeps a WhatsApp line for first
-                contact, and a Google Voice line for calls and texts — and the Message
-                the House button carries a written message to the Office of the Principal
-                at any hour.
+                Prefer to speak directly? The house keeps a Google Voice line for
+                calls and texts — and the Message the House button carries a written
+                message to the Office of the Principal at any hour.
               </p>
               <p data-i18n="reply_promise">
                 Every enquiry is answered within one business day.
               </p>
               <p style="display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center">
-                <a class="wa-btn" href="https://wa.me/19548888164?text=Hello%20Marlok%20Global%20Advisory%20%E2%80%94%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.15-8.1 4.5 0 8.14 3.63 8.14 8.1 0 4.47-3.64 8.12-8.14 8.12zm4.46-6.08c-.25-.12-1.45-.72-1.67-.8-.22-.08-.39-.12-.55.13-.16.24-.61.8-.75.96-.14.16-.27.18-.5.06-.25-.13-1.03-.38-1.96-1.21-.73-.65-1.21-1.45-1.36-1.7-.14-.24-.01-.38.11-.5.11-.11.25-.27.37-.41.12-.14.16-.24.25-.41.08-.16.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.24-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.77-1.18.32-.59.32-1.09.22-1.2-.1-.1-.23-.16-.48-.28z"/></svg>
-                  <span data-i18n="wa_label">WhatsApp the House</span>
-                </a>
                 <button class="btn ghost concierge-inline" id="conciergeBtnAlt" type="button" aria-expanded="false" aria-controls="conciergePanel">Message the House</button>
               </p>
               <div style="margin-top:2.4rem">
@@ -1676,10 +1662,6 @@
                 <div class="contact-block">
                   <h3 data-i18n="cb_enq">Office of the Principal</h3>
                   <p><a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a></p>
-                </div>
-                <div class="contact-block">
-                  <h3 data-i18n="cb_wa">WhatsApp</h3>
-                  <p><a href="https://wa.me/19548888164" target="_blank" rel="noopener">Marlok Global Advisory — WhatsApp<br />+1 954-888-8164</a></p>
                 </div>
                 <div class="contact-block">
                   <h3 data-i18n="cb_call">Call or Text</h3>
@@ -1774,7 +1756,6 @@
             <h3 data-i18n="foot_corr">Correspondence</h3>
             <a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a><br />
             <a href="mailto:social@marlokglobal.com">social@marlokglobal.com</a><br />
-            <a href="https://wa.me/19548888164" target="_blank" rel="noopener">WhatsApp — +1 954-888-8164</a><br />
             <a href="tel:+17542028477">Call or text — +1 754-202-8477 (Google Voice)</a><br />
             <a href="https://marlokglobal.com">marlokglobal.com</a>
           </div>
@@ -1831,7 +1812,6 @@
       <p class="concierge-direct">
         Or reach the house directly —
         <a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a> ·
-        <a href="https://wa.me/19548888164" target="_blank" rel="noopener">WhatsApp</a> ·
         <a href="tel:+17542028477">Call or text</a>
       </p>
     </div>
@@ -2086,7 +2066,6 @@
             'condition of the work. Marlok is an adviser and arranger — not a lender,\n' +
             'bank or broker-dealer — and does not hold client money.\n\n' +
             'CONTACT\nThe Enquiries Office — enquiries@marlokglobal.com\n' +
-            'WhatsApp — Marlok Global Advisory, +1 954-888-8164\n' +
             '115 East Palm Midway, Miami Beach, FL 33139 · marlokglobal.com');
         });
         var subForm = document.getElementById('subscribeForm');
@@ -2176,10 +2155,10 @@
         var KB = [
           { id: 'lender', keys: ['lender', 'lend', 'bank', 'borrow from'], a: 'No. Marlok Global Advisory is an adviser and arranger — never the lender. We source and structure financing from banks, funds and private capital providers, and negotiate from your side of the table; capital is provided by those institutions. See the Financing section of this site.' },
           { id: 'services', keys: ['what does marlok do', 'services', 'capabilit', 'offer', 'do you do', 'practice'], a: 'The house practises six disciplines: commodities trading; sourcing & procurement; client sourcing & counterparties; representation & agency; compliance, legal & regulatory support; and financing, sourced & structured. Each is set out in full under Capabilities on this page.' },
-          { id: 'client', keys: ['become a client', 'engage', 'start', 'introduction', 'referred', 'hire', 'work with'], a: 'Engagements begin by introduction and are accepted selectively — the roster is deliberately small. Use the enquiry form on this page (or WhatsApp) with your name, who you are enquiring as, and the nature of the matter; every enquiry is read and answered personally by the house.' },
+          { id: 'client', keys: ['become a client', 'engage', 'start', 'introduction', 'referred', 'hire', 'work with'], a: 'Engagements begin by introduction and are accepted selectively — the roster is deliberately small. Use the enquiry form on this page with your name, who you are enquiring as, and the nature of the matter; every enquiry is read and answered personally by the house.' },
           { id: 'portal', keys: ['portal', 'login', 'log in', 'password', 'user id', 'dashboard', 'war room', 'document exchange'], a: 'Client portal access is issued personally by the house to each client — a private user ID and credentials, never sold or shared. The secure portal opens with the launch of marlokglobal.com; inside it sit your dashboard, a war room for each live matter, and secure document exchange. If your credentials are not yet activated, write to enquiries@marlokglobal.com.' },
           { keys: ['where', 'countr', 'region', 'located', 'office', 'miami', 'address'], a: 'The office is at 115 East Palm Midway, Miami Beach, FL 33139. The house works across North America, Latin America & the Caribbean, Europe, the Middle East & Gulf, Africa and Asia-Pacific.' },
-          { id: 'contact', keys: ['whatsapp', 'phone', 'call', 'reach', 'contact', 'email'], a: 'Four routes: the Office of the Principal at enquiries@marlokglobal.com; WhatsApp — Marlok Global Advisory on +1 954-888-8164; call or text on the house\u2019s Google Voice line, +1 754-202-8477; or the enquiry form and Message the House button on this page. Every message is answered personally — enquiries within one business day.' },
+          { id: 'contact', keys: ['whatsapp', 'phone', 'call', 'reach', 'contact', 'email'], a: 'Three routes: the Office of the Principal at enquiries@marlokglobal.com; call or text on the house\u2019s Google Voice line, +1 754-202-8477; or the enquiry form and Message the House button on this page. Every message is answered personally — enquiries within one business day.' },
           { id: 'fees', keys: ['fee', 'cost', 'price', 'charge', 'how much'], a: 'The house publishes no price list. Terms are agreed per engagement, in writing, after a first conversation establishes the matter. An initial enquiry costs nothing but the writing of it.' },
           { keys: ['compliance', 'kyc', 'aml', 'sanction', 'standard', 'regulat', 'ethic', 'due diligence', 'screening'], a: 'Compliance comes before commerce: counterparty identity and KYC checks, sanctions and anti-money-laundering screening, and documentation prepared with counsel in the relevant jurisdictions. The house works to the standards of the ICC, WTO, OFAC, BIS and FATF — their official pages are linked under Resources on this site.' },
           { keys: ['trade', 'commodit', 'sourcing', 'procurement', 'buyer', 'supplier', 'producer', 'off-taker'], a: 'The house conducts and advises on international trade in commodities — agricultural goods, softs, energy products and metals — from origination and sourcing at origin through documentation, logistics and placement with the buyer; and, in the mirror discipline, it sources and qualifies buyers and off-takers for producers. Enquiries from qualified buyers and producers are welcomed through the enquiries office.' },
@@ -2197,17 +2176,17 @@
           { keys: ['confidential', 'privacy', 'private', 'discreet', 'discretion', 'non-disclosure', 'share my information'], a: 'What is discussed with Marlok remains with Marlok — the house does not publicise its mandates and does not trade on clients\u2019 names. A mutual NDA precedes any exchange of numbers; its outline is in the library. And a practical note: enter nothing confidential here — the assistant is a guide to this site, not a channel to the house.' },
           { keys: ['spanish', 'portuguese', 'arabic', 'indonesian', 'chinese', 'mandarin', 'language', 'speak', 'español', 'bahasa'], a: 'This site is published in six languages — English, Español, Português, العربية, Bahasa Indonesia and 简体中文 — switchable at the top of the page. The English text prevails for all legal and compliance purposes, and correspondence with the house is conducted in English unless otherwise agreed.' },
           { keys: ['which document', 'which template', 'which checklist', 'where do i start', 'recommend', 'first document', 'start with'], a: 'Start where the house starts: the counterparty due-diligence (KYC) checklist, so you can see what will be verified; then the letter-of-intent outline for a first document, and the trade documentation checklist if goods will move. All are in the library under Resources, labelled samples for discussion — documents that bind are prepared with counsel.' },
-          { keys: ['human', 'real person', 'actual person', 'talk to someone', 'speak to a person'], a: 'A person is one step away: write to the Office of the Principal at enquiries@marlokglobal.com, message the house on WhatsApp (+1 954-888-8164), call or text the Google Voice line (+1 754-202-8477), or use the enquiry form below. Every message is read and answered personally — enquiries within one business day.' },
+          { keys: ['human', 'real person', 'actual person', 'talk to someone', 'speak to a person'], a: 'A person is one step away: write to the Office of the Principal at enquiries@marlokglobal.com, call or text the Google Voice line (+1 754-202-8477), or use the enquiry form below. Every message is read and answered personally — enquiries within one business day.' },
           { keys: ['career', 'job', 'employment', 'work for you', 'hiring', 'vacancy'], a: 'The house grows by introduction, as it does everything else. Expressions of interest are read at the Office of the Principal — enquiries@marlokglobal.com.' },
-          { keys: ['google voice', 'phone number', 'call the house', 'text the house', 'call you', 'text you', ' sms '], a: 'Call or text the house on its Google Voice line: +1 754-202-8477 (tap-to-call and tap-to-text links sit beside the enquiry form). For written first contact, WhatsApp — Marlok Global Advisory, +1 954-888-8164 — or email the Office of the Principal at enquiries@marlokglobal.com.' }
+          { keys: ['google voice', 'phone number', 'call the house', 'text the house', 'call you', 'text you', ' sms '], a: 'Call or text the house on its Google Voice line: +1 754-202-8477 (tap-to-call and tap-to-text links sit beside the enquiry form). For written first contact, email the Office of the Principal at enquiries@marlokglobal.com.' }
         ];
         var ASK_FALLBACKS = {
-          en: 'That goes beyond what this site publishes, and the assistant answers only from the published record. The house itself will gladly take it up — write to the Office of the Principal at enquiries@marlokglobal.com, message the house on WhatsApp (+1 954-888-8164), call or text +1 754-202-8477, or use the enquiry form below.',
-          es: 'Eso va más allá de lo que este sitio publica, y el asistente responde solo desde el registro publicado. La propia casa lo atenderá con gusto — escriba a la Oficina del Principal, enquiries@marlokglobal.com, envíe un mensaje por WhatsApp (+1 954-888-8164), llame o escriba al +1 754-202-8477, o use el formulario de consulta más abajo.',
-          pt: 'Isso vai além do que este site publica, e o assistente responde apenas a partir do registro publicado. A própria casa terá prazer em tratá-lo — escreva ao Gabinete do Principal, enquiries@marlokglobal.com, envie mensagem pelo WhatsApp (+1 954-888-8164), ligue ou envie mensagem para +1 754-202-8477, ou use o formulário de consulta abaixo.',
-          ar: 'هذا يتجاوز ما ينشره هذا الموقع، والمساعد يجيب فقط من السجل المنشور. ويسرّ الدار نفسها أن تتولاه — راسل مكتب الأصيل على enquiries@marlokglobal.com، أو أرسل رسالة واتساب (+1 954-888-8164)، أو اتصل أو راسل +1 754-202-8477، أو استخدم نموذج الاستفسار أدناه.',
-          id: 'Hal itu melampaui apa yang diterbitkan situs ini, dan asisten hanya menjawab dari catatan yang diterbitkan. Rumah ini sendiri dengan senang hati akan menanganinya — tulis ke Kantor Principal, enquiries@marlokglobal.com, kirim pesan WhatsApp (+1 954-888-8164), telepon atau SMS +1 754-202-8477, atau gunakan formulir pertanyaan di bawah.',
-          zh: '这超出了本网站发布的内容范围，助手只依据已发布的记录作答。本机构很乐意亲自处理——请写信至负责人办公室 enquiries@marlokglobal.com、通过 WhatsApp (+1 954-888-8164) 留言、致电或短信 +1 754-202-8477，或使用下方的咨询表格。'
+          en: 'That goes beyond what this site publishes, and the assistant answers only from the published record. The house itself will gladly take it up — write to the Office of the Principal at enquiries@marlokglobal.com, call or text +1 754-202-8477, or use the enquiry form below.',
+          es: 'Eso va más allá de lo que este sitio publica, y el asistente responde solo desde el registro publicado. La propia casa lo atenderá con gusto — escriba a la Oficina del Principal, enquiries@marlokglobal.com, llame o escriba al +1 754-202-8477, o use el formulario de consulta más abajo.',
+          pt: 'Isso vai além do que este site publica, e o assistente responde apenas a partir do registro publicado. A própria casa terá prazer em tratá-lo — escreva ao Gabinete do Principal, enquiries@marlokglobal.com, ligue ou envie mensagem para +1 754-202-8477, ou use o formulário de consulta abaixo.',
+          ar: 'هذا يتجاوز ما ينشره هذا الموقع، والمساعد يجيب فقط من السجل المنشور. ويسرّ الدار نفسها أن تتولاه — راسل مكتب الأصيل على enquiries@marlokglobal.com، أو اتصل أو راسل +1 754-202-8477، أو استخدم نموذج الاستفسار أدناه.',
+          id: 'Hal itu melampaui apa yang diterbitkan situs ini, dan asisten hanya menjawab dari catatan yang diterbitkan. Rumah ini sendiri dengan senang hati akan menanganinya — tulis ke Kantor Principal, enquiries@marlokglobal.com, telepon atau SMS +1 754-202-8477, atau gunakan formulir pertanyaan di bawah.',
+          zh: '这超出了本网站发布的内容范围，助手只依据已发布的记录作答。本机构很乐意亲自处理——请写信至负责人办公室 enquiries@marlokglobal.com、致电或短信 +1 754-202-8477，或使用下方的咨询表格。'
         };
         var KB_LOCAL = {
           lender: {
@@ -2225,11 +2204,11 @@
             zh: '本机构从事六个领域：大宗商品贸易；货源寻找与采购；客户与交易对手寻找；代表与代理；合规、法律与监管支持；以及融资的寻找与构建。每一项都在本页“业务能力”栏目中完整说明。'
           },
           client: {
-            es: 'Los encargos comienzan por presentación y se aceptan selectivamente — la cartera es deliberadamente pequeña. Use el formulario de consulta de esta página (o WhatsApp) con su nombre, en calidad de qué consulta y la naturaleza del asunto; la casa lee y responde personalmente cada consulta, en el plazo de un día laborable.',
-            pt: 'Os mandatos começam por apresentação e são aceitos seletivamente — a carteira é deliberadamente pequena. Use o formulário de consulta desta página (ou o WhatsApp) com seu nome, a qualidade em que consulta e a natureza do assunto; a casa lê e responde pessoalmente a cada consulta, no prazo de um dia útil.',
-            ar: 'تبدأ التكليفات بالتقديم وتُقبل انتقائياً — فالقائمة صغيرة عن قصد. استخدم نموذج الاستفسار في هذه الصفحة (أو واتساب) مع اسمك وصفتك وطبيعة المسألة؛ تقرأ الدار كل استفسار وترد عليه شخصياً خلال يوم عمل واحد.',
-            id: 'Mandat dimulai melalui perkenalan dan diterima secara selektif — daftar klien sengaja kecil. Gunakan formulir pertanyaan di halaman ini (atau WhatsApp) dengan nama Anda, kapasitas Anda, dan sifat perkaranya; rumah ini membaca dan menjawab setiap pertanyaan secara pribadi, dalam satu hari kerja.',
-            zh: '委托凭引荐开始，并经选择性接受——客户名册刻意保持精简。请使用本页的咨询表格（或 WhatsApp），注明您的姓名、咨询身份和事项性质；本机构会亲自阅读每份咨询，并在一个工作日内回复。'
+            es: 'Los encargos comienzan por presentación y se aceptan selectivamente — la cartera es deliberadamente pequeña. Use el formulario de consulta de esta página, con su nombre, en calidad de qué consulta y la naturaleza del asunto; la casa lee y responde personalmente cada consulta, en el plazo de un día laborable.',
+            pt: 'Os mandatos começam por apresentação e são aceitos seletivamente — a carteira é deliberadamente pequena. Use o formulário de consulta desta página, com seu nome, a qualidade em que consulta e a natureza do assunto; a casa lê e responde pessoalmente a cada consulta, no prazo de um dia útil.',
+            ar: 'تبدأ التكليفات بالتقديم وتُقبل انتقائياً — فالقائمة صغيرة عن قصد. استخدم نموذج الاستفسار في هذه الصفحة، مع اسمك وصفتك وطبيعة المسألة؛ تقرأ الدار كل استفسار وترد عليه شخصياً خلال يوم عمل واحد.',
+            id: 'Mandat dimulai melalui perkenalan dan diterima secara selektif — daftar klien sengaja kecil. Gunakan formulir pertanyaan di halaman ini, dengan nama Anda, kapasitas Anda, dan sifat perkaranya; rumah ini membaca dan menjawab setiap pertanyaan secara pribadi, dalam satu hari kerja.',
+            zh: '委托凭引荐开始，并经选择性接受——客户名册刻意保持精简。请使用本页的咨询表格，注明您的姓名、咨询身份和事项性质；本机构会亲自阅读每份咨询，并在一个工作日内回复。'
           },
           portal: {
             es: 'El acceso al portal lo emite la casa personalmente a cada cliente — un ID de usuario y credenciales privados, nunca vendidos ni compartidos. El portal seguro se abre con el lanzamiento de marlokglobal.com; dentro encontrará su panel, una sala de trabajo por cada asunto en curso y el intercambio seguro de documentos. Si sus credenciales aún no están activadas, escriba a enquiries@marlokglobal.com.',
@@ -2239,11 +2218,11 @@
             zh: '门户访问权限由本机构亲自向每位客户发放——专属用户 ID 和凭证，绝不出售或共享。安全门户将随 marlokglobal.com 上线而开放；其中包括您的仪表板、每项进行中事务的工作室，以及安全的文档交换。如果您的凭证尚未激活，请写信至 enquiries@marlokglobal.com。'
           },
           contact: {
-            es: 'Cuatro vías: la Oficina del Principal en enquiries@marlokglobal.com; WhatsApp — Marlok Global Advisory en +1 954-888-8164; llamada o mensaje de texto a la línea Google Voice de la casa, +1 754-202-8477; o el formulario de consulta y el botón «Message the House» de esta página. Cada mensaje lo responde una persona — las consultas, en el plazo de un día laborable.',
-            pt: 'Quatro vias: o Gabinete do Principal em enquiries@marlokglobal.com; WhatsApp — Marlok Global Advisory em +1 954-888-8164; ligação ou mensagem de texto para a linha Google Voice da casa, +1 754-202-8477; ou o formulário de consulta e o botão «Message the House» desta página. Cada mensagem é respondida por uma pessoa — as consultas, no prazo de um dia útil.',
-            ar: 'أربع طرق: مكتب الأصيل على enquiries@marlokglobal.com؛ واتساب — Marlok Global Advisory على +1 954-888-8164؛ اتصال أو رسالة نصية إلى خط Google Voice الخاص بالدار +1 754-202-8477؛ أو نموذج الاستفسار وزر «Message the House» في هذه الصفحة. كل رسالة يرد عليها إنسان — والاستفسارات خلال يوم عمل واحد.',
-            id: 'Empat cara: Kantor Principal di enquiries@marlokglobal.com; WhatsApp — Marlok Global Advisory di +1 954-888-8164; telepon atau SMS ke nomor Google Voice rumah ini, +1 754-202-8477; atau formulir pertanyaan dan tombol Message the House di halaman ini. Setiap pesan dijawab oleh manusia — pertanyaan dalam satu hari kerja.',
-            zh: '四种方式：负责人办公室 enquiries@marlokglobal.com；WhatsApp——Marlok Global Advisory，+1 954-888-8164；致电或短信至本机构 Google Voice 号码 +1 754-202-8477；或使用本页的咨询表格和“Message the House”按钮。每条消息都由真人回复——咨询在一个工作日内答复。'
+            es: 'Tres vías: la Oficina del Principal en enquiries@marlokglobal.com; llamada o mensaje de texto a la línea Google Voice de la casa, +1 754-202-8477; o el formulario de consulta y el botón «Message the House» de esta página. Cada mensaje lo responde una persona — las consultas, en el plazo de un día laborable.',
+            pt: 'Três vias: o Gabinete do Principal em enquiries@marlokglobal.com; ligação ou mensagem de texto para a linha Google Voice da casa, +1 754-202-8477; ou o formulário de consulta e o botão «Message the House» desta página. Cada mensagem é respondida por uma pessoa — as consultas, no prazo de um dia útil.',
+            ar: 'ثلاث طرق: مكتب الأصيل على enquiries@marlokglobal.com؛ اتصال أو رسالة نصية إلى خط Google Voice الخاص بالدار +1 754-202-8477؛ أو نموذج الاستفسار وزر «Message the House» في هذه الصفحة. كل رسالة يرد عليها إنسان — والاستفسارات خلال يوم عمل واحد.',
+            id: 'Tiga cara: Kantor Principal di enquiries@marlokglobal.com; telepon atau SMS ke nomor Google Voice rumah ini, +1 754-202-8477; atau formulir pertanyaan dan tombol Message the House di halaman ini. Setiap pesan dijawab oleh manusia — pertanyaan dalam satu hari kerja.',
+            zh: '三种方式：负责人办公室 enquiries@marlokglobal.com；致电或短信至本机构 Google Voice 号码 +1 754-202-8477；或使用本页的咨询表格和“Message the House”按钮。每条消息都由真人回复——咨询在一个工作日内答复。'
           },
           fees: {
             es: 'La casa no publica lista de precios. Las condiciones se acuerdan por encargo, por escrito, tras una primera conversación que establezca el asunto. Una primera consulta no cuesta más que escribirla.',
@@ -2344,8 +2323,8 @@
             aud3_h: 'Empresas y Productores',
             aud3_p: 'Empresas, productores y casas comerciales — bienes originados y colocados, compradores calificados, mercados abiertos con un representante en el lugar.',
             aud_link: 'Iniciar una consulta →', enq_h3a: 'Por presentación,', enq_h3b: 'con confidencialidad.',
-            wa_label: 'WhatsApp a la casa', cb_office: 'La Oficina', cb_enq: 'Oficina del Principal',
-            cb_wa: 'WhatsApp', cb_gen: 'Correspondencia General',
+            cb_office: 'La Oficina', cb_enq: 'Oficina del Principal',
+            cb_gen: 'Correspondencia General',
             f_name: 'Nombre completo', f_org: 'Organización', f_orgopt: '(si la hay)', f_email: 'Su correo',
             f_as: 'Consulto en calidad de', f_nature: 'Naturaleza de la consulta',
             f_sector: 'Sector o mercado de interés', f_sector_ph: 'p. ej. Metales — América Latina',
@@ -2361,7 +2340,7 @@
             res_inst: 'Instituciones, entrada a mercados y contratación pública',
             chip_services: '¿Qué hace Marlok?', chip_lender: '¿Es Marlok un prestamista?',
             chip_client: '¿Cómo puedo ser cliente?', chip_prepare: '¿Qué debo preparar?',
-            chip_portal: 'Acceso al portal', chip_where: '¿Dónde trabajan?', chip_wa: 'WhatsApp'
+            chip_portal: 'Acceso al portal', chip_where: '¿Dónde trabajan?'
           },
           pt: {
             nav_house: 'A Casa', nav_financing: 'Financiamento', nav_trade: 'Comércio',
@@ -2416,8 +2395,8 @@
             aud3_h: 'Empresas e Produtores',
             aud3_p: 'Empresas, produtores e casas comerciais — bens originados e colocados, compradores qualificados, mercados abertos com um representante no local.',
             aud_link: 'Iniciar uma consulta →', enq_h3a: 'Por apresentação,', enq_h3b: 'com confidencialidade.',
-            wa_label: 'WhatsApp para a casa', cb_office: 'O Escritório', cb_enq: 'Gabinete do Principal',
-            cb_wa: 'WhatsApp', cb_gen: 'Correspondência Geral',
+            cb_office: 'O Escritório', cb_enq: 'Gabinete do Principal',
+            cb_gen: 'Correspondência Geral',
             f_name: 'Nome completo', f_org: 'Organização', f_orgopt: '(se houver)', f_email: 'Seu e-mail',
             f_as: 'Consulto na qualidade de', f_nature: 'Natureza da consulta',
             f_sector: 'Setor ou mercado de interesse', f_sector_ph: 'ex.: Metais — América Latina',
@@ -2433,7 +2412,7 @@
             res_inst: 'Instituições, entrada em mercados e compras públicas',
             chip_services: 'O que a Marlok faz?', chip_lender: 'A Marlok é credora?',
             chip_client: 'Como posso ser cliente?', chip_prepare: 'O que devo preparar?',
-            chip_portal: 'Acesso ao portal', chip_where: 'Onde vocês trabalham?', chip_wa: 'WhatsApp'
+            chip_portal: 'Acesso ao portal', chip_where: 'Onde vocês trabalham?'
           },
           ar: {
             nav_house: 'الدار', nav_financing: 'التمويل', nav_trade: 'التجارة',
@@ -2488,8 +2467,8 @@
             aud3_h: 'الشركات والمنتجون',
             aud3_p: 'الشركات والمنتجون وبيوت التجارة — سلع تُستقطع وتُوضَع، ومشترون مؤهّلون، وأسواق تُفتح بممثل في المكان.',
             aud_link: 'ابدأ استفساراً ←', enq_h3a: 'بالتقديم،', enq_h3b: 'وبسرية تامة.',
-            wa_label: 'واتساب إلى الدار', cb_office: 'المكتب', cb_enq: 'مكتب الأصيل',
-            cb_wa: 'واتساب', cb_gen: 'المراسلات العامة',
+            cb_office: 'المكتب', cb_enq: 'مكتب الأصيل',
+            cb_gen: 'المراسلات العامة',
             f_name: 'الاسم الكامل', f_org: 'المنظمة', f_orgopt: '(إن وجدت)', f_email: 'بريدك الإلكتروني',
             f_as: 'أستفسر بصفتي', f_nature: 'طبيعة الاستفسار',
             f_sector: 'القطاع أو السوق محل الاهتمام', f_sector_ph: 'مثال: المعادن — أمريكا اللاتينية',
@@ -2505,7 +2484,7 @@
             res_inst: 'المؤسسات ودخول الأسواق والمشتريات العامة',
             chip_services: 'ماذا تفعل مارلوك؟', chip_lender: 'هل مارلوك مُقرِضة؟',
             chip_client: 'كيف أصبح عميلاً؟', chip_prepare: 'ماذا يجب أن أُحضّر؟',
-            chip_portal: 'دخول البوابة', chip_where: 'أين تعملون؟', chip_wa: 'واتساب'
+            chip_portal: 'دخول البوابة', chip_where: 'أين تعملون؟'
           },
           id: {
             nav_house: 'Rumah Kami', nav_financing: 'Pembiayaan', nav_trade: 'Perdagangan',
@@ -2563,8 +2542,8 @@
             aud3_h: 'Perusahaan & Produsen',
             aud3_p: 'Perusahaan, produsen, dan rumah dagang — barang dicarikan dan ditempatkan, pembeli dikualifikasi, pasar dimasuki dengan wakil di tempat.',
             aud_link: 'Mulai pertanyaan →', enq_h3a: 'Melalui perkenalan,', enq_h3b: 'dengan kerahasiaan.',
-            wa_label: 'WhatsApp Rumah Ini', cb_office: 'Kantor', cb_enq: 'Kantor Principal',
-            cb_wa: 'WhatsApp', cb_gen: 'Korespondensi Umum', cb_call: 'Telepon atau SMS',
+            cb_office: 'Kantor', cb_enq: 'Kantor Principal',
+            cb_gen: 'Korespondensi Umum', cb_call: 'Telepon atau SMS',
             reply_promise: 'Setiap pertanyaan dijawab dalam satu hari kerja.',
             f_name: 'Nama lengkap', f_org: 'Organisasi', f_orgopt: '(jika ada)', f_email: 'Email Anda',
             f_as: 'Saya bertanya sebagai', f_nature: 'Sifat pertanyaan',
@@ -2575,7 +2554,7 @@
             foot_corr: 'Korespondensi', foot_office: 'Kantor',
             chip_services: 'Apa yang dilakukan Marlok?', chip_lender: 'Apakah Marlok pemberi pinjaman?',
             chip_client: 'Bagaimana menjadi klien?', chip_prepare: 'Apa yang harus saya siapkan?',
-            chip_portal: 'Akses portal', chip_where: 'Di mana Anda bekerja?', chip_wa: 'WhatsApp'
+            chip_portal: 'Akses portal', chip_where: 'Di mana Anda bekerja?'
           },
           zh: {
             nav_house: '本机构', nav_financing: '融资', nav_trade: '贸易',
@@ -2633,8 +2612,8 @@
             aud3_h: '企业与生产商',
             aud3_p: '企业、生产商和贸易行——货源寻找与投放、买家资格审核、派驻代表进入市场。',
             aud_link: '开始咨询 →', enq_h3a: '凭引荐，', enq_h3b: '全程保密。',
-            wa_label: 'WhatsApp 联系本机构', cb_office: '办公室', cb_enq: '负责人办公室',
-            cb_wa: 'WhatsApp', cb_gen: '一般信函', cb_call: '电话或短信',
+            cb_office: '办公室', cb_enq: '负责人办公室',
+            cb_gen: '一般信函', cb_call: '电话或短信',
             reply_promise: '每份咨询均在一个工作日内回复。',
             f_name: '全名', f_org: '机构', f_orgopt: '（如有）', f_email: '您的电子邮件',
             f_as: '我的咨询身份', f_nature: '咨询性质',
@@ -2645,7 +2624,7 @@
             foot_corr: '联系方式', foot_office: '办公室',
             chip_services: 'Marlok 做什么？', chip_lender: 'Marlok 是贷款方吗？',
             chip_client: '如何成为客户？', chip_prepare: '我需要准备什么？',
-            chip_portal: '门户访问', chip_where: '你们在哪里工作？', chip_wa: 'WhatsApp'
+            chip_portal: '门户访问', chip_where: '你们在哪里工作？'
           }
         };
         var i18nText = [];
