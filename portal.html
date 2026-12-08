@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Access — Marlok Global Advisory</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --ink:#0F2A44; --deep:#01193B; --bronze:#B08D57; --bronze-text:#7a5a24;
+    --paper:#FBF8F1; --line:#ddd3c0; --muted:#5c6656; --err:#8c2f2f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink)}
+  .wrap{max-width:880px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  header.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--bronze);padding-bottom:1rem;margin-bottom:2rem}
+  .mark{font-size:1.35rem;letter-spacing:.14em;color:var(--deep)}
+  .mark small{display:block;font-family:Helvetica,Arial,sans-serif;font-size:.62rem;letter-spacing:.34em;color:var(--bronze-text);margin-top:.3rem}
+  h1{font-weight:normal;font-size:1.9rem;color:var(--deep);margin:.2rem 0 1rem}
+  h2{font-weight:normal;font-size:1.25rem;color:var(--deep);border-bottom:1px solid var(--line);padding-bottom:.4rem;margin:2rem 0 1rem}
+  p,li{line-height:1.55}
+  .small{font-family:Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--muted);line-height:1.5}
+  .caps{font-family:Helvetica,Arial,sans-serif;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze-text)}
+  label{display:block;font-family:Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-text);margin:1rem 0 .35rem}
+  input[type=email],input[type=password],input[type=text],textarea,select{
+    width:100%;padding:.65rem .8rem;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-family:Helvetica,Arial,sans-serif;font-size:.95rem;border-radius:2px}
+  textarea{min-height:90px;resize:vertical}
+  button{font-family:Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    background:none;border:1px solid var(--ink);color:var(--ink);padding:.7rem 1.4rem;cursor:pointer;border-radius:2px;margin-top:1.2rem}
+  button:hover{border-color:var(--bronze);color:var(--bronze-text)}
+  button.quiet{border-color:var(--line);margin-top:0}
+  button.danger:hover{border-color:var(--err);color:var(--err)}
+  .tabs{display:flex;gap:1.6rem;border-bottom:1px solid var(--line);margin:1.5rem 0 .5rem;flex-wrap:wrap}
+  .tabs a{font-family:Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding-bottom:.5rem;cursor:pointer}
+  .tabs a.on{color:var(--deep);border-bottom:2px solid var(--bronze)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th{font-family:Helvetica,Arial,sans-serif;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-text);text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--bronze)}
+  td{padding:.6rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+  .msg{border-bottom:1px solid var(--line);padding:.7rem 0}
+  .msg .who{font-family:Helvetica,Arial,sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-text)}
+  .msg .when{font-family:Helvetica,Arial,sans-serif;font-size:.7rem;color:var(--muted)}
+  .err{color:var(--err);font-family:Helvetica,Arial,sans-serif;font-size:.85rem;margin-top:.8rem;min-height:1.2em}
+  .note{border:1px solid var(--line);background:#fff;padding:1rem 1.2rem;margin:1.2rem 0}
+  .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end}
+  .row>div{flex:1;min-width:180px}
+  .hidden{display:none}
+  footer{margin-top:3.5rem;border-top:1px solid var(--line);padding-top:1rem}
+  a{color:var(--bronze-text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark">MARLOK<small>GLOBAL ADVISORY — CLIENT ACCESS</small></div>
+    <div class="small" id="whoami"></div>
+  </header>
+
+  <!-- ============ AUTH ============ -->
+  <section id="authView">
+    <p class="caps">By invitation only</p>
+    <h1>Client Access</h1>
+    <p>This area is reserved for clients of the house. Access credentials are issued personally by the Office of the Principal. If you have received credentials, sign in below.</p>
+
+    <form id="loginForm">
+      <label for="li_email">Email</label>
+      <input type="email" id="li_email" autocomplete="username" required>
+      <label for="li_pass">Password</label>
+      <input type="password" id="li_pass" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+
+    <div class="note">
+      <p class="small" style="margin:0">No credentials? The Office issues them directly — write to <a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a> or call (754) 202-8477.</p>
+    </div>
+
+    <p class="small"><a href="#" id="showSetup">Office setup</a> — first-time registration for the Office only.</p>
+    <form id="setupForm" class="hidden">
+      <label for="su_email">Office email</label>
+      <input type="email" id="su_email" autocomplete="email" required>
+      <label for="su_pass">Choose a password</label>
+      <input type="password" id="su_pass" autocomplete="new-password" required>
+      <label for="su_name">Display name</label>
+      <input type="text" id="su_name" placeholder="Office of the Principal">
+      <button type="submit">Register office account</button>
+      <div class="err" id="setupErr"></div>
+      <p class="small">Registration may require confirming the email address before the first sign-in.</p>
+    </form>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="appView" class="hidden">
+    <p class="caps" id="roomLabel">Your room</p>
+    <h1 id="roomTitle">Welcome</h1>
+    <p class="small" id="roomSub"></p>
+
+    <nav class="tabs">
+      <a data-tab="overview" class="on">Overview</a>
+      <a data-tab="documents">Documents</a>
+      <a data-tab="messages">Messages</a>
+      <a data-tab="clients" id="clientsTab" class="hidden">Clients (Office)</a>
+      <a id="signOut" style="margin-left:auto">Sign out</a>
+    </nav>
+
+    <!-- Overview -->
+    <div id="tab-overview">
+      <h2>Your matters</h2>
+      <div id="mattersList"><p class="small">Loading…</p></div>
+      <div class="note">
+        <p class="small" style="margin:0">Office of the Principal — Miami Beach · <a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a> · (754) 202-8477. Enquiries are answered within one business day.</p>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div id="tab-documents" class="hidden">
+      <h2>Document repository</h2>
+      <p class="small">Files here are private to this room. Only you and the Office can see them.</p>
+      <div class="row">
+        <div><label for="docFile">Add a document</label><input type="file" id="docFile"></div>
+        <div style="flex:0"><button id="docUpload" class="quiet">Upload</button></div>
+      </div>
+      <div class="err" id="docErr"></div>
+      <div id="docsList" style="margin-top:1rem"><p class="small">Loading…</p></div>
+    </div>
+
+    <!-- Messages -->
+    <div id="tab-messages" class="hidden">
+      <h2>Messages with the Office</h2>
+      <div id="msgList"><p class="small">Loading…</p></div>
+      <label for="msgBody">Write to the Office</label>
+      <textarea id="msgBody"></textarea>
+      <button id="msgSend">Send</button>
+      <div class="err" id="msgErr"></div>
+    </div>
+
+    <!-- Admin: clients -->
+    <div id="tab-clients" class="hidden">
+      <h2>Client rooms</h2>
+      <div id="clientList"><p class="small">Loading…</p></div>
+
+      <div id="roomAdmin" class="hidden">
+        <h2 id="raTitle">Room</h2>
+        <p class="caps">Matters</p>
+        <div id="raMatters"></div>
+        <div class="row">
+          <div><label>Matter title</label><input type="text" id="mTitle"></div>
+          <div><label>Stage</label><input type="text" id="mStage" placeholder="Active"></div>
+        </div>
+        <label>Note</label><input type="text" id="mNote">
+        <button id="mAdd">Add matter</button>
+        <div class="err" id="raErr"></div>
+
+        <p class="caps" style="margin-top:2rem">Documents in this room</p>
+        <div class="row">
+          <div><label for="raFile">Add a document</label><input type="file" id="raFile"></div>
+          <div style="flex:0"><button id="raUpload" class="quiet">Upload</button></div>
+        </div>
+        <div id="raDocs" style="margin-top:1rem"></div>
+
+        <p class="caps" style="margin-top:2rem">Messages</p>
+        <div id="raMsgs"></div>
+        <label>Reply</label><textarea id="raBody"></textarea>
+        <button id="raSend">Send reply</button>
+      </div>
+
+      <h2>Open a new room</h2>
+      <p class="small">First create the client's login in the Supabase dashboard (Authentication → Users → Add user) and copy their user ID. Then register their room here.</p>
+      <div class="row">
+        <div><label>Client user ID</label><input type="text" id="ncId" placeholder="00000000-0000-0000-0000-000000000000"></div>
+        <div><label>Display name</label><input type="text" id="ncName"></div>
+        <div><label>Company</label><input type="text" id="ncCompany"></div>
+      </div>
+      <button id="ncAdd">Register room</button>
+      <div class="err" id="ncErr"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="small">Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = "https://eajngxxdofrzrioxibni.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cVGnI-_J0m9qd9pFRiCcKA_BLhdVyDc";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let me = null;        // auth user
+let myRow = null;     // my clients row
+let adminRoom = null; // client row currently open in admin view
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = t => new Date(t).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+const fmtSize = b => b > 1048576 ? (b/1048576).toFixed(1)+" MB" : Math.max(1,Math.round(b/1024))+" KB";
+
+/* ---------- auth ---------- */
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginErr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email: $("li_email").value.trim(), password: $("li_pass").value });
+  if (error) $("loginErr").textContent = error.message;
+});
+$("showSetup").addEventListener("click", e => { e.preventDefault(); $("setupForm").classList.toggle("hidden"); });
+$("setupForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("setupErr").textContent = "";
+  const { data, error } = await sb.auth.signUp({ email: $("su_email").value.trim(), password: $("su_pass").value });
+  if (error) { $("setupErr").textContent = error.message; return; }
+  if (data.user) {
+    await sb.from("clients").insert({ id: data.user.id, display_name: $("su_name").value.trim() || "Office of the Principal" });
+  }
+  $("setupErr").style.color = "var(--bronze-text)";
+  $("setupErr").textContent = "Registered. If email confirmation is required, confirm from the inbox, then sign in.";
+});
+$("signOut").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
+
+sb.auth.onAuthStateChange(async (_evt, session) => {
+  if (session && session.user) { me = session.user; await enterApp(); }
+  else { me = null; $("authView").classList.remove("hidden"); $("appView").classList.add("hidden"); $("whoami").textContent = ""; }
+});
+
+/* ---------- app ---------- */
+async function enterApp() {
+  const { data } = await sb.from("clients").select("*").eq("id", me.id).maybeSingle();
+  myRow = data;
+  $("authView").classList.add("hidden"); $("appView").classList.remove("hidden");
+  $("whoami").textContent = me.email;
+  if (!myRow) {
+    $("roomTitle").textContent = "Your room is being prepared";
+    $("roomSub").textContent = "The Office has not finished opening this room yet. Please write to enquiries@marlokglobal.com.";
+    $("mattersList").innerHTML = "";
+    return;
+  }
+  const isAdmin = !!myRow.is_admin;
+  $("clientsTab").classList.toggle("hidden", !isAdmin);
+  $("roomLabel").textContent = isAdmin ? "Office view — your room" : "Your room";
+  $("roomTitle").textContent = myRow.display_name ? "Welcome, " + myRow.display_name : "Welcome";
+  $("roomSub").textContent = myRow.company || "";
+  loadMatters(me.id, $("mattersList"), false);
+  loadDocs(me.id, $("docsList"), true);
+  loadMsgs(me.id, $("msgList"));
+  if (isAdmin) loadClientList();
+}
+
+document.querySelectorAll(".tabs a[data-tab]").forEach(a => a.addEventListener("click", () => {
+  document.querySelectorAll(".tabs a[data-tab]").forEach(x => x.classList.remove("on"));
+  a.classList.add("on");
+  ["overview","documents","messages","clients"].forEach(t => $("tab-"+t).classList.toggle("hidden", t !== a.dataset.tab));
+}));
+
+/* ---------- matters ---------- */
+async function loadMatters(clientId, el, admin) {
+  const { data, error } = await sb.from("matters").select("*").eq("client_id", clientId).order("updated_at", { ascending:false });
+  if (error) { el.innerHTML = '<p class="err">'+esc(error.message)+"</p>"; return; }
+  if (!data.length) { el.innerHTML = '<p class="small">No matters recorded yet.</p>'; return; }
+  el.innerHTML = "<table><tr><th>Matter</th><th>Stage</th><th>Note</th><th>Updated</th>"+(admin?"<th></th>":"")+"</tr>" +
+    data.map(m => "<tr><td>"+esc(m.title)+"</td><td>"+esc(m.stage)+"</td><td>"+esc(m.note)+"</td><td class='small'>"+fmtDate(m.updated_at)+"</td>"+
+      (admin ? '<td><button class="quiet danger" data-del-matter="'+m.id+'">Delete</button></td>' : "")+"</tr>").join("") + "</table>";
+  if (admin) el.querySelectorAll("[data-del-matter]").forEach(b => b.addEventListener("click", async () => {
+    await sb.from("matters").delete().eq("id", b.dataset.delMatter); loadMatters(clientId, el, true);
+  }));
+}
+
+/* ---------- documents ---------- */
+async function uploadDoc(clientId, fileInput, errEl, listEl, admin) {
+  errEl.textContent = "";
+  const f = fileInput.files[0]; if (!f) { errEl.textContent = "Choose a file first."; return; }
+  const path = clientId + "/" + Date.now() + "-" + f.name.replace(/[^\w.\-]+/g, "_");
+  const up = await sb.storage.from("client-files").upload(path, f);
+  if (up.error) { errEl.textContent = up.error.message; return; }
+  const ins = await sb.from("documents").insert({ client_id: clientId, name: f.name, storage_path: path, size_bytes: f.size, uploaded_by: me.id });
+  if (ins.error) { errEl.textContent = ins.error.message; return; }
+  fileInput.value = ""; loadDocs(clientId, listEl, !admin ? true : true);
+}
+async function loadDocs(clientId, el, canDelete) {
+  const { data, error } = await sb.from("documents").select("*").eq("client_id", clientId).order("created_at", { ascending:false });
+  if (error) { el.innerHTML = '<p class="err">'+esc(error.message)+"</p>"; return; }
+  if (!data.length) { el.innerHTML = '<p class="small">No documents yet.</p>'; return; }
+  el.innerHTML = "<table><tr><th>Document</th><th>Size</th><th>Added</th><th></th></tr>" +
+    data.map(d => "<tr><td>"+esc(d.name)+"</td><td class='small'>"+fmtSize(d.size_bytes)+"</td><td class='small'>"+fmtDate(d.created_at)+"</td>"+
+      '<td><button class="quiet" data-dl="'+esc(d.storage_path)+'">Download</button> '+
+      (canDelete ? '<button class="quiet danger" data-del-doc="'+d.id+'" data-path="'+esc(d.storage_path)+'">Delete</button>' : "")+"</td></tr>").join("") + "</table>";
+  el.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", async () => {
+    const { data: s, error } = await sb.storage.from("client-files").createSignedUrl(b.dataset.dl, 3600);
+    if (!error && s) window.open(s.signedUrl, "_blank");
+  }));
+  el.querySelectorAll("[data-del-doc]").forEach(b => b.addEventListener("click", async () => {
+    await sb.storage.from("client-files").remove([b.dataset.path]);
+    await sb.from("documents").delete().eq("id", b.dataset.delDoc);
+    loadDocs(clientId, el, canDelete);
+  }));
+}
+$("docUpload").addEventListener("click", () => uploadDoc(me.id, $("docFile"), $("docErr"), $("docsList"), false));
+
+/* ---------- messages ---------- */
+async function loadMsgs(clientId, el) {
+  const { data, error } = await sb.from("messages").select("*").eq("client_id", clientId).order("created_at", { ascending:true });
+  if (error) { el.innerHTML = '<p class="err">'+esc(error.message)+"</p>"; return; }
+  if (!data.length) { el.innerHTML = '<p class="small">No messages yet.</p>'; return; }
+  el.innerHTML = data.map(m => '<div class="msg"><span class="who">'+(m.sender_id === clientId ? "You" : "The Office")+'</span> '+
+    '<span class="when">'+fmtDate(m.created_at)+'</span><p style="margin:.35rem 0 0">'+esc(m.body)+"</p></div>").join("");
+}
+async function sendMsg(clientId, bodyEl, errEl, listEl) {
+  errEl.textContent = "";
+  const body = bodyEl.value.trim(); if (!body) return;
+  const { error } = await sb.from("messages").insert({ client_id: clientId, sender_id: me.id, body });
+  if (error) { errEl.textContent = error.message; return; }
+  bodyEl.value = ""; loadMsgs(clientId, listEl);
+}
+$("msgSend").addEventListener("click", () => sendMsg(me.id, $("msgBody"), $("msgErr"), $("msgList")));
+
+/* ---------- admin ---------- */
+async function loadClientList() {
+  const { data, error } = await sb.from("clients").select("*").order("created_at", { ascending:true });
+  const el = $("clientList");
+  if (error) { el.innerHTML = '<p class="err">'+esc(error.message)+"</p>"; return; }
+  const others = data.filter(c => c.id !== me.id);
+  if (!others.length) { el.innerHTML = '<p class="small">No client rooms yet.</p>'; return; }
+  el.innerHTML = "<table><tr><th>Client</th><th>Company</th><th></th></tr>" +
+    others.map(c => "<tr><td>"+esc(c.display_name || "(unnamed)")+"</td><td>"+esc(c.company)+'</td><td><button class="quiet" data-open-room="'+c.id+'">Open room</button></td></tr>').join("") + "</table>";
+  el.querySelectorAll("[data-open-room]").forEach(b => b.addEventListener("click", () => openRoom(data.find(c => c.id === b.dataset.openRoom))));
+}
+function openRoom(client) {
+  adminRoom = client;
+  $("roomAdmin").classList.remove("hidden");
+  $("raTitle").textContent = "Room — " + (client.display_name || client.id) + (client.company ? " · " + client.company : "");
+  loadMatters(client.id, $("raMatters"), true);
+  loadDocs(client.id, $("raDocs"), true);
+  loadMsgs(client.id, $("raMsgs"));
+  $("roomAdmin").scrollIntoView({ behavior:"smooth" });
+}
+$("mAdd").addEventListener("click", async () => {
+  if (!adminRoom) return; $("raErr").textContent = "";
+  const { error } = await sb.from("matters").insert({ client_id: adminRoom.id, title: $("mTitle").value.trim(), stage: $("mStage").value.trim() || "Active", note: $("mNote").value.trim() });
+  if (error) { $("raErr").textContent = error.message; return; }
+  $("mTitle").value = ""; $("mNote").value = ""; loadMatters(adminRoom.id, $("raMatters"), true);
+});
+$("raUpload").addEventListener("click", () => { if (adminRoom) uploadDoc(adminRoom.id, $("raFile"), $("raErr"), $("raDocs"), true); });
+$("raSend").addEventListener("click", () => { if (adminRoom) sendMsg(adminRoom.id, $("raBody"), $("raErr"), $("raMsgs")); });
+$("ncAdd").addEventListener("click", async () => {
+  $("ncErr").textContent = "";
+  const { error } = await sb.from("clients").insert({ id: $("ncId").value.trim(), display_name: $("ncName").value.trim(), company: $("ncCompany").value.trim() });
+  if (error) { $("ncErr").textContent = error.message; return; }
+  $("ncId").value = ""; $("ncName").value = ""; $("ncCompany").value = ""; loadClientList();
+});
+</script>
+</body>
+</html>
