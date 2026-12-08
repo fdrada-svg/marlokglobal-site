@@ -1866,24 +1866,12 @@
             <div class="portal-card reveal">
               <h3 data-i18n="portal_h3">Sign in, clients of the house</h3>
               <p data-i18n="portal_p">
-                Portal access is issued personally by Marlok to each client — a private user
-                ID and credentials, generated for you alone and never sold, shared or opened
-                to the public. If the house has issued your credentials, sign in here.
+                Access is issued personally by the Office of the Principal to each client of
+                the house — by invitation only, never sold, shared or opened to the public.
               </p>
-              <form class="login" id="loginForm" novalidate>
-                <label for="lUser">
-                  <span data-i18n="portal_user">Client user ID</span>
-                  <input type="text" id="lUser" autocomplete="username" placeholder="e.g. MLK-0000" />
-                </label>
-                <label for="lPass">
-                  <span data-i18n="portal_pass">Password</span>
-                  <input type="password" id="lPass" autocomplete="current-password" />
-                </label>
-                <div>
-                  <button class="btn solid" type="submit" data-i18n="portal_btn">Enter the Portal</button>
-                </div>
-                <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
-              </form>
+              <p>
+                <a class="btn" href="portal.html" data-i18n="portal_btn">Enter Client Access</a>
+              </p>
               <ul class="portal-inside">
                 <li>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" /><path d="M9 21h6M12 17v4" /></svg>
@@ -1910,7 +1898,7 @@
             </div>
           </div>
           <p class="reveal" style="max-width:44rem; margin-top:2.2rem">
-            Not yet a client, or credentials not yet issued? Access is arranged personally,
+            Not yet a client? Access is arranged personally,
             as part of an engagement — write to the house through the
             <a href="#enquire">enquiries office</a> and it will be taken care of.
           </p>
@@ -2138,20 +2126,6 @@
             + '&body=' + encodeURIComponent(lines.join('\n'));
           status.textContent = 'Your mail application is opening with the enquiry addressed to the house.';
           window.location.href = href;
-        });
-
-        var loginForm = document.getElementById('loginForm');
-        var loginStatus = document.getElementById('loginStatus');
-        loginForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var user = document.getElementById('lUser').value.trim();
-          if (!user) {
-            loginStatus.textContent = 'Please enter the client user ID issued to you by the house.';
-            return;
-          }
-          loginStatus.textContent = 'The secure client portal opens with the launch of marlokglobal.com. '
-            + 'Your credentials are issued and verified personally by the house — if yours have not '
-            + 'yet been activated, write to enquiries@marlokglobal.com and it will be arranged.';
         });
 
         var cBtnAlt = document.getElementById('conciergeBtnAlt');
@@ -2991,8 +2965,8 @@
             std_label: 'Estándares y Seguridad', std_h2a: 'Seguro por diseño.', std_h2b: 'Discreto por principio.',
             portal_h2a: 'El portal privado', portal_h2b: 'del cliente.',
             portal_h3: 'Acceso para clientes de la casa',
-            portal_p: 'El acceso al portal lo emite Marlok personalmente a cada cliente — un ID de usuario y credenciales privados, generados solo para usted y nunca vendidos, compartidos ni abiertos al público. Si la casa le ha emitido sus credenciales, acceda aquí.',
-            portal_user: 'ID de cliente', portal_pass: 'Contraseña', portal_btn: 'Entrar al portal',
+            portal_p: 'El acceso lo emite personalmente la Oficina del Principal a cada cliente de la casa — solo por invitación, nunca vendido, compartido ni abierto al público.',
+            portal_btn: 'Entrar al Acceso de Clientes',
             mkt_h2a: 'Los mercados,', mkt_h2b: 'abiertos en el escritorio.',
             mkt_intro: 'Los instrumentos sobre los que gira nuestro trabajo — metales, energía y las divisas en que se liquida el comercio. Precios de TradingView, que pueden estar diferidos; se muestran como información general, no como oferta ni asesoramiento.',
             mkt_gold: 'Oro', mkt_oil: 'Petróleo crudo WTI', mkt_copper: 'Cobre', mkt_eurusd: 'Euro / Dólar',
@@ -3128,8 +3102,8 @@
             std_label: 'Padrões e Segurança', std_h2a: 'Seguro por desenho.', std_h2b: 'Discreto por princípio.',
             portal_h2a: 'O portal privado', portal_h2b: 'do cliente.',
             portal_h3: 'Acesso para clientes da casa',
-            portal_p: 'O acesso ao portal é emitido pessoalmente pela Marlok a cada cliente — um ID de usuário e credenciais privados, gerados só para você e nunca vendidos, compartilhados ou abertos ao público. Se a casa emitiu suas credenciais, acesse aqui.',
-            portal_user: 'ID de cliente', portal_pass: 'Senha', portal_btn: 'Entrar no portal',
+            portal_p: 'O acesso é emitido pessoalmente pelo Gabinete do Principal a cada cliente da casa — somente por convite, nunca vendido, compartilhado ou aberto ao público.',
+            portal_btn: 'Entrar no Acesso de Clientes',
             mkt_h2a: 'Os mercados,', mkt_h2b: 'abertos na mesa.',
             mkt_intro: 'Os instrumentos sobre os quais gira o nosso trabalho — metais, energia e as moedas em que o comércio se liquida. Preços da TradingView, que podem estar defasados; mostrados como informação geral, não como oferta nem aconselhamento.',
             mkt_gold: 'Ouro', mkt_oil: 'Petróleo bruto WTI', mkt_copper: 'Cobre', mkt_eurusd: 'Euro / Dólar',
@@ -3265,8 +3239,8 @@
             std_label: 'المعايير والأمن', std_h2a: 'آمن بالتصميم.', std_h2b: 'وسري بالمبدأ.',
             portal_h2a: 'بوابة العميل', portal_h2b: 'الخاصة.',
             portal_h3: 'الدخول لعملاء الدار',
-            portal_p: 'تصدر مارلوك بيانات الدخول إلى البوابة شخصياً لكل عميل — معرّف مستخدم وبيانات اعتماد خاصة، تُنشأ لك وحدك ولا تُباع ولا تُشارك ولا تُفتح للعامة. إذا أصدرت الدار بيانات اعتمادك، سجّل الدخول من هنا.',
-            portal_user: 'معرّف العميل', portal_pass: 'كلمة المرور', portal_btn: 'دخول البوابة',
+            portal_p: 'يُصدر مكتب الأصيل حق الدخول شخصياً لكل عميل من عملاء الدار — بدعوة فقط، ولا يُباع ولا يُشارك ولا يُفتح للعامة أبداً.',
+            portal_btn: 'الدخول إلى منطقة العملاء',
             mkt_h2a: 'الأسواق،', mkt_h2b: 'مفتوحة على المكتب.',
             mkt_intro: 'الأدوات التي يدور حولها عملنا — المعادن والطاقة والعملات التي تُسوّى بها التجارة. الأسعار من TradingView وقد تكون متأخرة؛ تُعرض كمعلومات عامة، لا كعرض أو مشورة.',
             mkt_gold: 'الذهب', mkt_oil: 'نفط خام غرب تكساس', mkt_copper: 'النحاس', mkt_eurusd: 'اليورو / الدولار',
@@ -3402,8 +3376,8 @@
             std_label: 'Standar & Keamanan', std_h2a: 'Aman sejak desain.', std_h2b: 'Rahasia sejak prinsip.',
             portal_h2a: 'Portal klien', portal_h2b: 'yang privat.',
             portal_h3: 'Masuk, klien rumah ini',
-            portal_p: 'Akses portal diterbitkan secara pribadi oleh Marlok kepada setiap klien — ID pengguna dan kredensial pribadi, dibuat khusus untuk Anda dan tidak pernah dijual, dibagikan, atau dibuka untuk umum. Jika rumah ini telah menerbitkan kredensial Anda, masuklah di sini.',
-            portal_user: 'ID pengguna klien', portal_pass: 'Kata sandi', portal_btn: 'Masuk ke Portal',
+            portal_p: 'Akses diterbitkan secara pribadi oleh Kantor Principal kepada setiap klien rumah ini — hanya dengan undangan, tidak pernah dijual, dibagikan, atau dibuka untuk umum.',
+            portal_btn: 'Masuk ke Akses Klien',
             mkt_h2a: 'Pasar,', mkt_h2b: 'terbuka di meja kami.',
             mkt_intro: 'Instrumen yang menjadi pusat pekerjaan kami — logam, energi, dan mata uang tempat perdagangan diselesaikan. Harga dari TradingView, mungkin tertunda; ditampilkan untuk informasi umum, bukan penawaran atau nasihat.',
             mkt_gold: 'Emas', mkt_oil: 'Minyak Mentah WTI', mkt_copper: 'Tembaga', mkt_eurusd: 'Euro / Dolar AS',
@@ -3537,8 +3511,8 @@
             std_label: '标准与安全', std_h2a: '安全源于设计。', std_h2b: '保密出于原则。',
             portal_h2a: '专属的', portal_h2b: '客户门户。',
             portal_h3: '本机构客户请登录',
-            portal_p: '门户访问权限由 Marlok 亲自向每位客户发放——专属的用户 ID 和凭证，仅为您生成，绝不出售、共享或向公众开放。如果本机构已向您发放凭证，请在此登录。',
-            portal_user: '客户用户 ID', portal_pass: '密码', portal_btn: '进入门户',
+            portal_p: '访问权限由负责人办公室亲自向本机构的每位客户发放——仅限受邀，绝不出售、共享或向公众开放。',
+            portal_btn: '进入客户专区',
             mkt_h2a: '市场，', mkt_h2b: '尽在案头。',
             mkt_intro: '我们工作所围绕的工具——金属、能源，以及贸易结算所用的货币。价格由 TradingView 提供，可能延迟；仅供一般参考，不构成要约或建议。',
             mkt_gold: '黄金', mkt_oil: 'WTI 原油', mkt_copper: '铜', mkt_eurusd: '欧元 / 美元',
