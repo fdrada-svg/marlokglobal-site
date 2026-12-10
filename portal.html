@@ -1006,7 +1006,9 @@ async function openRedact(clientId, docId, name) {
     const pdfjs = await import("https://esm.sh/pdfjs-dist@4.2.67");
     pdfjs.GlobalWorkerOptions.workerSrc = "https://esm.sh/pdfjs-dist@4.2.67/build/pdf.worker.mjs";
     const pdf = await pdfjs.getDocument({ data: buf }).promise;
+    const prevOv = document.getElementById("rdOverlay"); if (prevOv) prevOv.remove();
     const ov = document.createElement("div");
+    ov.id = "rdOverlay";
     ov.style.cssText = "position:fixed;inset:0;background:rgba(9,14,24,.94);z-index:80;overflow:auto;padding:1rem";
     ov.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f3ead9"><h2 style="color:#f3ead9">' + T("Redact") + " — " + esc(name) + '</h2>' +
       '<p class="small">' + T("Drag a black box over each part to hide. When you burn the redaction in, the pages are rebuilt as images — the hidden text is destroyed, not covered. The redacted copy becomes the current version; the original stays visible to the Office only, as an earlier version.") + '</p>' +
@@ -1064,11 +1066,14 @@ async function openRedact(clientId, docId, name) {
         for (const it of (pd.textItems || [])) {
           const s = it.str.toLowerCase(); let idx = s.indexOf(q);
           while (idx >= 0) {
-            const padX = Math.max(6, it.h * 0.9), padY = Math.max(3, it.h * 0.3);
+            const padY = Math.max(3, it.h * 0.3);
             let bx, bw;
             if (idx === 0 && q.length === it.str.length) { bx = it.x; bw = it.w; }
             else { bx = it.x + (idx / Math.max(1, it.str.length)) * it.w; bw = (q.length / Math.max(1, it.str.length)) * it.w; }
-            pd.rects.push({ x: Math.max(0, bx - padX), y: Math.max(0, it.y - padY), w: bw + padX * 2, h: it.h + padY * 2 });
+            const basePad = Math.max(6, it.h * 0.9);
+            const padL = basePad + 0.10 * Math.max(0, bx - it.x);
+            const padR = basePad + 0.10 * Math.max(0, (it.x + it.w) - (bx + bw));
+            pd.rects.push({ x: Math.max(0, bx - padL), y: Math.max(0, it.y - padY), w: bw + padL + padR, h: it.h + padY * 2 });
             n++; idx = s.indexOf(q, idx + 1);
           }
         }
