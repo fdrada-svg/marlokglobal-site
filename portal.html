@@ -1010,6 +1010,8 @@ async function openRedact(clientId, docId, name) {
     ov.style.cssText = "position:fixed;inset:0;background:rgba(9,14,24,.94);z-index:80;overflow:auto;padding:1rem";
     ov.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f3ead9"><h2 style="color:#f3ead9">' + T("Redact") + " — " + esc(name) + '</h2>' +
       '<p class="small">' + T("Drag a black box over each part to hide. When you burn the redaction in, the pages are rebuilt as images — the hidden text is destroyed, not covered. The redacted copy becomes the current version; the original stays visible to the Office only, as an earlier version.") + '</p>' +
+      '<p class="small">' + T("Easiest: type the exact words to hide and press the button — the boxes are drawn for you. Or drag on a page, or tap two opposite corners of the area.") + '</p>' +
+      '<p><input id="rdQuery" type="text" placeholder="' + T("Words to hide") + '" style="min-width:260px"> <button id="rdFind" class="quiet">' + T("Hide this text") + '</button> <button id="rdClear" class="quiet">' + T("Clear boxes") + '</button></p>' +
       '<p><button id="rdBurn" class="quiet">' + T("Burn in redaction") + '</button> <button id="rdCancel" class="quiet">' + T("Cancel") + '</button> <span id="rdMsg" class="small"></span></p><div id="rdPages"></div></div>';
     document.body.appendChild(ov);
     const pagesEl = ov.querySelector("#rdPages");
@@ -1025,21 +1027,53 @@ async function openRedact(clientId, docId, name) {
       pagesEl.appendChild(view);
       const pd = { base, view, rects: [], vpW: vp.width, vpH: vp.height };
       pageData.push(pd);
+      try {
+        const tc = await page.getTextContent();
+        pd.textItems = [];
+        for (const it of tc.items) {
+          if (!it.str) continue;
+          const tx = pdfjs.Util.transform(vp.transform, it.transform);
+          const hh = Math.hypot(tx[2], tx[3]) || 10;
+          pd.textItems.push({ str: it.str, x: tx[4], y: tx[5] - hh, w: (it.width || 0) * SCALE, h: hh });
+        }
+      } catch (e) { pd.textItems = []; }
       const draw = cur => {
         const ctx = view.getContext("2d");
         ctx.drawImage(base, 0, 0);
         ctx.fillStyle = "#000";
         for (const rc of pd.rects) ctx.fillRect(rc.x, rc.y, rc.w, rc.h);
         if (cur) ctx.fillRect(cur.x, cur.y, cur.w, cur.h);
+        if (pd.pending) { ctx.strokeStyle = "#c00"; ctx.lineWidth = 2; ctx.strokeRect(pd.pending.x - 6, pd.pending.y - 6, 12, 12); }
       };
+      pd.draw = draw; pd.pending = null;
       draw(null);
       let start = null;
       const posOf = e => { const b = view.getBoundingClientRect(); return { x: (e.clientX - b.left) * (view.width / b.width), y: (e.clientY - b.top) * (view.height / b.height) }; };
       view.addEventListener("pointerdown", e => { start = posOf(e); view.setPointerCapture(e.pointerId); });
       view.addEventListener("pointermove", e => { if (!start) return; const p = posOf(e); draw({ x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) }); });
-      view.addEventListener("pointerup", e => { if (!start) return; const p = posOf(e); const rc = { x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) }; if (rc.w > 4 && rc.h > 4) pd.rects.push(rc); start = null; draw(null); });
+      view.addEventListener("pointerup", e => { if (!start) return; const p = posOf(e); const rc = { x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) }; start = null; if (rc.w > 4 && rc.h > 4) { pd.rects.push(rc); pd.pending = null; } else if (pd.pending) { const r2 = { x: Math.min(pd.pending.x, p.x), y: Math.min(pd.pending.y, p.y), w: Math.abs(p.x - pd.pending.x), h: Math.abs(p.y - pd.pending.y) }; if (r2.w > 4 && r2.h > 4) pd.rects.push(r2); pd.pending = null; } else { pd.pending = p; } draw(null); });
     }
     ov.querySelector("#rdCancel").addEventListener("click", () => ov.remove());
+    ov.querySelector("#rdClear").addEventListener("click", () => { for (const pd of pageData) { pd.rects = []; pd.pending = null; if (pd.draw) pd.draw(null); } ov.querySelector("#rdMsg").textContent = ""; });
+    ov.querySelector("#rdFind").addEventListener("click", () => {
+      const q = ov.querySelector("#rdQuery").value.trim().toLowerCase();
+      const msg = ov.querySelector("#rdMsg");
+      if (!q) { msg.textContent = T("Type the words to hide first."); return; }
+      let n = 0;
+      for (const pd of pageData) {
+        for (const it of (pd.textItems || [])) {
+          const s = it.str.toLowerCase(); let idx = s.indexOf(q);
+          while (idx >= 0) {
+            const x0 = it.x + (idx / Math.max(1, it.str.length)) * it.w;
+            const w0 = (q.length / Math.max(1, it.str.length)) * it.w;
+            pd.rects.push({ x: Math.max(0, x0 - 3), y: Math.max(0, it.y - 2), w: w0 + 6, h: it.h + 4 });
+            n++; idx = s.indexOf(q, idx + 1);
+          }
+        }
+        if (pd.draw) pd.draw(null);
+      }
+      msg.textContent = n ? (n + T(" box(es) placed — check them, then burn.")) : T("That text was not found in the document.");
+    });
     ov.querySelector("#rdBurn").addEventListener("click", async () => {
       const msg = ov.querySelector("#rdMsg");
       if (!pageData.some(pd => pd.rects.length)) { msg.textContent = T("Draw at least one box first."); return; }
