@@ -1064,9 +1064,11 @@ async function openRedact(clientId, docId, name) {
         for (const it of (pd.textItems || [])) {
           const s = it.str.toLowerCase(); let idx = s.indexOf(q);
           while (idx >= 0) {
-            const x0 = it.x + (idx / Math.max(1, it.str.length)) * it.w;
-            const w0 = (q.length / Math.max(1, it.str.length)) * it.w;
-            pd.rects.push({ x: Math.max(0, x0 - 3), y: Math.max(0, it.y - 2), w: w0 + 6, h: it.h + 4 });
+            const padX = Math.max(6, it.h * 0.9), padY = Math.max(3, it.h * 0.3);
+            let bx, bw;
+            if (idx === 0 && q.length === it.str.length) { bx = it.x; bw = it.w; }
+            else { bx = it.x + (idx / Math.max(1, it.str.length)) * it.w; bw = (q.length / Math.max(1, it.str.length)) * it.w; }
+            pd.rects.push({ x: Math.max(0, bx - padX), y: Math.max(0, it.y - padY), w: bw + padX * 2, h: it.h + padY * 2 });
             n++; idx = s.indexOf(q, idx + 1);
           }
         }
