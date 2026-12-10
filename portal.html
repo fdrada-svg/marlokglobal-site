@@ -71,10 +71,20 @@
       <button type="submit" data-i18n>Sign in</button>
       <div class="err" id="loginErr"></div>
     </form>
+    <p class="small"><a href="#" id="forgotPw" data-i18n>Forgot your password?</a></p>
+    <div class="err" id="forgotMsg"></div>
 
     <div class="note">
       <p class="small" style="margin:0"><span data-i18n>No credentials? The Office issues them directly — write to</span> <a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a> <span data-i18n>or call (754) 202-8477.</span></p>
     </div>
+
+    <div class="note">
+      <p class="small" style="margin:0" data-i18n>Office of the Principal — Miami Beach. The Office answers enquiries within one business day, Monday to Friday. For help entering your room, write to enquiries@marlokglobal.com or call (754) 202-8477.</p>
+    </div>
+    <details class="note">
+      <summary class="small" style="cursor:pointer" data-i18n>How to enter your room</summary>
+      <p class="small" data-i18n>1. Enter the email address and the password the Office gave you, exactly as given. 2. On your first visit you will be asked to read and sign a confidentiality agreement — scroll to the end, type your full legal name, draw your signature and sign. 3. If the sign-in email or a password message does not arrive, check your spam or junk folder for a message from Marlok or Supabase before writing to the Office. 4. If your password is lost, use "Forgot your password?" above — a reset link will be emailed to you.</p>
+    </details>
 
     <p class="small"><a href="#" id="showSetup" data-i18n>Office setup</a> <span data-i18n>— first-time registration for the Office only.</span></p>
     <form id="setupForm" class="hidden">
@@ -99,6 +109,9 @@
     <p class="small" data-i18n>Scroll to the end of the agreement to enable signing.</p>
     <label for="ndaName" data-i18n>Type your full legal name</label>
     <input type="text" id="ndaName" autocomplete="name" disabled>
+    <label data-i18n>Draw your signature</label>
+    <div><canvas id="sigPad" width="520" height="140" style="border:1px solid #d8d2c4;background:#fff;max-width:100%;touch-action:none"></canvas></div>
+    <p class="small"><a href="#" id="sigClear" data-i18n>Clear signature</a></p>
     <button id="ndaSign" disabled data-i18n>Sign and enter</button>
     <div class="err" id="ndaErr"></div>
     <p class="small"><span id="ndaVersion"></span> · <a href="#" id="ndaSignOut" data-i18n>Sign out</a></p>
@@ -114,6 +127,7 @@
       <a data-tab="overview" class="on" data-i18n>Overview</a>
       <a data-tab="documents" data-i18n>Documents</a>
       <a data-tab="messages" data-i18n>Messages</a>
+      <a data-tab="notifications"><span data-i18n>Notifications</span> <span id="notifBadge" class="hidden" style="background:var(--bronze,#B08D57);color:#fff;border-radius:999px;padding:0 .45rem;font-size:.72rem"></span></a>
       <a data-tab="clients" id="clientsTab" class="hidden" data-i18n>Clients (Office)</a>
       <a id="signOut" style="margin-left:auto" data-i18n>Sign out</a>
     </nav>
@@ -127,10 +141,42 @@
       <div class="err" id="cpErr"></div>
     </div>
 
+    <p class="small"><a href="#" id="secToggle" data-i18n>Security &amp; notifications</a></p>
+    <div id="secBox" class="hidden">
+      <p class="caps" data-i18n>Two-factor authentication</p>
+      <div id="mfaState"><p class="small" data-i18n>Loading…</p></div>
+      <div id="mfaEnroll" class="hidden">
+        <p class="small" data-i18n>Scan this code with your authenticator app, then enter the six-digit code it shows.</p>
+        <div id="mfaQr" style="background:#fff;padding:.6rem;display:inline-block"></div>
+        <p class="small" id="mfaSecret" style="font-family:ui-monospace,Menlo,monospace"></p>
+        <div class="row">
+          <div><label data-i18n>Code</label><input type="text" id="mfaCode" inputmode="numeric" autocomplete="one-time-code"></div>
+          <div style="flex:0"><button id="mfaVerify" class="quiet" data-i18n>Verify &amp; enable</button></div>
+        </div>
+      </div>
+      <div class="err" id="mfaErr"></div>
+      <p class="caps" style="margin-top:1.2rem" data-i18n>Email notifications</p>
+      <div class="row">
+        <div><label data-i18n>Send me room activity by email</label>
+          <select id="notifyPref">
+            <option value="instant" data-i18n>Immediately</option>
+            <option value="digest" data-i18n>Once a day (digest)</option>
+            <option value="off" data-i18n>Never</option>
+          </select></div>
+        <div style="flex:0"><button id="notifySave" class="quiet" data-i18n>Save</button></div>
+      </div>
+      <div class="err" id="notifyErr"></div>
+    </div>
+
+    <div id="sessionWarn" class="note hidden">
+      <p class="small" style="margin:0"><span data-i18n>For your security you will be signed out soon after a period of inactivity.</span> <a href="#" id="sessionStay" data-i18n>Stay signed in</a></p>
+    </div>
+
     <!-- Overview -->
     <div id="tab-overview">
       <h2 data-i18n>Your matters</h2>
       <div id="mattersList"><p class="small" data-i18n>Loading…</p></div>
+      <p class="small"><a href="#" id="ndaCopy" data-i18n>Download a copy of your signed confidentiality agreement</a></p>
       <div class="note">
         <p class="small" style="margin:0"><span data-i18n>Office of the Principal — Miami Beach ·</span> <a href="mailto:enquiries@marlokglobal.com">enquiries@marlokglobal.com</a> <span data-i18n>· (754) 202-8477. Enquiries are answered within one business day.</span></p>
       </div>
@@ -141,11 +187,27 @@
       <h2 data-i18n>Document repository</h2>
       <p class="small" data-i18n>Files here are private to this room. Only you and the Office can see them.</p>
       <div class="row">
-        <div><label for="docFile" data-i18n>Add a document</label><input type="file" id="docFile"></div>
+        <div><label for="docSearch" data-i18n>Search documents</label><input type="text" id="docSearch"></div>
+        <div style="flex:0"><label class="small"><input type="checkbox" id="docNewOnly" style="width:auto"> <span data-i18n>Only new / updated</span></label></div>
+      </div>
+      <div class="row">
+        <div><label for="docFile" data-i18n>Add documents</label><input type="file" id="docFile" multiple></div>
+        <div><label for="docFolder" data-i18n>…or a whole folder</label><input type="file" id="docFolder" webkitdirectory></div>
         <div style="flex:0"><button id="docUpload" class="quiet" data-i18n>Upload</button></div>
       </div>
       <div class="err" id="docErr"></div>
+      <div id="upProgress"></div>
       <div id="docsList" style="margin-top:1rem"><p class="small" data-i18n>Loading…</p></div>
+      <div id="annotBox" class="hidden" style="margin-top:1.5rem">
+        <p class="caps"><span data-i18n>Notes on</span> <span id="annotDocName"></span></p>
+        <div id="annotList"></div>
+        <div class="row">
+          <div><label data-i18n>Page (optional)</label><input type="number" id="annotPage" min="1" style="max-width:6rem"></div>
+          <div><label data-i18n>Your note</label><input type="text" id="annotBody"></div>
+          <div style="flex:0"><button id="annotAdd" class="quiet" data-i18n>Add note</button></div>
+        </div>
+        <div class="err" id="annotErr"></div>
+      </div>
     </div>
 
     <!-- Messages -->
@@ -155,7 +217,15 @@
       <label for="msgBody" data-i18n>Write to the Office</label>
       <textarea id="msgBody"></textarea>
       <button id="msgSend" data-i18n>Send</button>
+      <button id="qaExport" class="quiet" data-i18n>Export questions &amp; answers (CSV)</button>
       <div class="err" id="msgErr"></div>
+      <p class="small" id="qaContext" style="display:none"></p>
+    </div>
+
+    <!-- Notifications -->
+    <div id="tab-notifications" class="hidden">
+      <h2 data-i18n>Notifications</h2>
+      <div id="notifList"><p class="small" data-i18n>Loading…</p></div>
     </div>
 
     <!-- Admin: clients -->
@@ -187,10 +257,39 @@
 
         <p class="caps" style="margin-top:2rem" data-i18n>Access log</p>
         <div id="raLog"></div>
+        <p><button id="raLogCsv" class="quiet">Export access log (CSV)</button></p>
+
+        <p class="caps" style="margin-top:2rem">Activity in this room</p>
+        <div id="raActivity"><p class="small">Loading…</p></div>
+
+        <p class="caps" style="margin-top:2rem">Room controls</p>
+        <div class="row">
+          <div><label>Access expires on</label><input type="date" id="raExpiry"></div>
+          <div style="flex:0"><button id="raExpirySave" class="quiet">Save expiry</button></div>
+          <div style="flex:0"><button id="raExpiryClear" class="quiet">Clear</button></div>
+        </div>
+        <div class="row">
+          <div style="flex:0"><button id="raLockIndex" class="quiet">Lock document index</button></div>
+          <div style="flex:0"><button id="raFormulas" class="quiet">Toggle formula view</button></div>
+          <div style="flex:0"><button id="raResetPw" class="quiet">Send password reset email</button></div>
+        </div>
+        <p class="small" id="raControlState"></p>
+        <div class="row">
+          <div style="flex:0"><button id="raViewAs" class="quiet">View as client</button></div>
+          <div style="flex:0"><button id="raArchive" class="quiet danger">Archive this room (closing)</button></div>
+        </div>
+        <div id="raViewAsBox" class="hidden">
+          <p class="caps">What the client sees</p>
+          <div id="raViewAsContent"></div>
+        </div>
+
         <p style="margin-top:2rem"><button id="raRevoke" class="quiet danger" data-i18n>Revoke access</button></p>
         <label data-i18n>Reply</label><textarea id="raBody"></textarea>
         <button id="raSend" data-i18n>Send reply</button>
       </div>
+
+      <h2>Before you invite a client — checklist</h2>
+      <div class="note"><p class="small" style="margin:0">1. Confidentiality agreement text is the current version. &nbsp;2. The welcome message for the room is written. &nbsp;3. Access expiry is set for the engagement. &nbsp;4. You have opened the room yourself with the test login. &nbsp;5. Credentials go to the client directly — never by a channel the client has not confirmed.</p></div>
 
       <h2 data-i18n>Create a client login</h2>
       <p class="small" data-i18n>The Office creates the login and the room in one step. The password is shown once — give it to the client directly. The client can change it after signing in.</p>
@@ -224,12 +323,34 @@
     </div>
   </section>
 
+  <!-- ============ MFA CHALLENGE ============ -->
+  <section id="mfaView" class="hidden">
+    <p class="caps" data-i18n>By invitation only</p>
+    <h1 data-i18n>Two-factor authentication</h1>
+    <p data-i18n>Enter the six-digit code from your authenticator app to finish signing in.</p>
+    <label data-i18n>Code</label>
+    <input type="text" id="mfaChallengeCode" inputmode="numeric" autocomplete="one-time-code">
+    <button id="mfaChallengeGo" data-i18n>Verify</button>
+    <div class="err" id="mfaChallengeErr"></div>
+    <p class="small"><a href="#" id="mfaSignOut" data-i18n>Sign out</a></p>
+  </section>
+
+  <!-- ============ ARCHIVED ============ -->
+  <section id="archivedView" class="hidden">
+    <p class="caps" data-i18n>By invitation only</p>
+    <h1 data-i18n>This room has been archived</h1>
+    <p data-i18n>The engagement recorded in this room has closed and the room is now read-only in the Office archive. If you need anything from it, write to enquiries@marlokglobal.com or call (754) 202-8477.</p>
+    <p class="small"><a href="#" id="archSignOut" data-i18n>Sign out</a></p>
+  </section>
+
   <footer>
     <p class="small" data-i18n>Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.</p>
   </footer>
 </div>
 
 
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F2A44">
 <style>
 #viewer:not(.hidden){display:flex}
 .docpage{background:#fff;color:#1c2733;padding:2rem 2.2rem;max-width:880px;margin:0 auto;height:100%;overflow:auto;line-height:1.55}
@@ -241,6 +362,13 @@
 .sheettabs button.on{background:var(--navy,#0F2A44);color:#fff}
 .sheetbody{overflow:auto;flex:1;padding:.6rem}
 .slidewrap{height:100%;overflow:auto;background:#fdfcf9;padding:.6rem}
+#viewerMark.light{opacity:.45}
+.badge{display:inline-block;background:var(--bronze,#B08D57);color:#fff;border-radius:999px;padding:0 .5rem;font-size:.68rem;letter-spacing:.04em;margin-left:.4rem}
+.badge.grey{background:#8a8378}
+.msg .status{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze-text,#7a6248)}
+.formulabar{background:#0F2A44;color:#f3ead9;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;padding:.45rem .7rem;margin-bottom:.5rem;white-space:nowrap;overflow-x:auto}
+.sheetbody td{cursor:cell}
+.prow{display:flex;justify-content:space-between;font-size:.8rem;padding:.25rem 0;border-bottom:1px solid #eee7d8}
 #viewerMark{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:34%;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 #viewerMark span{display:flex;align-items:center;justify-content:center;transform:rotate(-24deg);color:rgba(122,102,72,.34);font-family:Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.06em;white-space:nowrap}
 @media print{#viewer{display:none !important}}
@@ -248,13 +376,23 @@
 <div id="viewer" class="hidden" style="position:fixed;inset:0;background:rgba(9,14,24,.9);z-index:60;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;color:#f3ead9">
     <span id="viewerName" class="small"></span>
-    <button id="viewerClose" class="quiet" data-i18n>Close</button>
+    <span>
+      <input type="text" id="viewerFind" placeholder="Find" style="width:8rem;padding:.3rem .5rem">
+      <button id="viewerFindGo" class="quiet">Find</button>
+      <button id="viewerPrevDoc" class="quiet">← Doc</button>
+      <button id="viewerNextDoc" class="quiet">Doc →</button>
+      <button id="viewerPrevSlide" class="quiet hidden">← Slide</button>
+      <button id="viewerNextSlide" class="quiet hidden">Slide →</button>
+      <span id="viewerSlideCount" class="small"></span>
+      <button id="viewerClose" class="quiet" data-i18n>Close</button>
+    </span>
   </div>
   <div style="position:relative;flex:1;margin:0 1rem 1rem;background:#fff;overflow:hidden">
     <div id="viewerFrame" style="position:absolute;inset:0"></div>
     <div id="viewerMark"></div>
   </div>
 </div>
+<input type="file" id="replaceFile" class="hidden">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL = "https://eajngxxdofrzrioxibni.supabase.co";
@@ -291,6 +429,7 @@ This Agreement is entered into between Marlok Global Advisory, LLC ("Marlok") an
 
 12. General. This is the entire agreement between the parties regarding the Room and Confidential Information. If any provision is held unenforceable, the remaining provisions continue in full force. This Agreement may be amended only in a writing signed by Marlok.`;
 
+let prevVisit = 0;    // last_visit_at captured at entry (badge logic)
 let me = null;        // auth user
 let myRow = null;     // my clients row
 let adminRoom = null; // client row currently open in admin view
@@ -307,6 +446,13 @@ $("loginForm").addEventListener("submit", async e => {
   if (error) $("loginErr").textContent = error.message;
 });
 $("showSetup").addEventListener("click", e => { e.preventDefault(); $("setupForm").classList.toggle("hidden"); });
+$("forgotPw").addEventListener("click", async e => {
+  e.preventDefault();
+  const email = $("li_email").value.trim();
+  if (!email) { $("forgotMsg").textContent = T("Enter your email above first."); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: "https://marlokglobal.com/portal.html" });
+  $("forgotMsg").textContent = error ? error.message : T("If that email has a room, a reset link is on its way. Check your spam folder too.");
+});
 $("setupForm").addEventListener("submit", async e => {
   e.preventDefault(); $("setupErr").textContent = "";
   const { data, error } = await sb.auth.signUp({ email: $("su_email").value.trim(), password: $("su_pass").value });
@@ -320,6 +466,13 @@ $("setupForm").addEventListener("submit", async e => {
 
 /* ---------- language ---------- */
 const PORTAL_I18N = {"es": {"Registered. If email confirmation is required, confirm from the inbox, then sign in.": "Registrado. Si se requiere confirmación por correo, confírmela desde la bandeja de entrada y después inicie sesión.", "Display name": "Nombre visible", "Messages with the Office": "Mensajes con la Oficina", "— first-time registration for the Office only.": "— registro por primera vez, solo para la Oficina.", "Note": "Nota", "Send reply": "Enviar respuesta", "Room": "Sala", "Client Access": "Acceso de Clientes", "Office setup": "Configuración de la Oficina", "or call (754) 202-8477.": "o llame al (754) 202-8477.", "Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.": "Marlok Global Advisory — Miami Beach. La financiación se origina y se estructura; Marlok nunca es el prestamista. Este portal es privado: su contenido es visible solo para el cliente que ha iniciado sesión y para la Oficina.", "No documents yet.": "Aún no hay documentos.", "This area is reserved for clients of the house. Access credentials are issued personally by the Office of the Principal. If you have received credentials, sign in below.": "Esta área está reservada para clientes de la casa. Las credenciales de acceso las emite personalmente la Oficina del Principal. Si ha recibido credenciales, inicie sesión a continuación.", "Upload": "Subir", "No matters recorded yet.": "Aún no hay asuntos registrados.", "Company": "Empresa", "Open room": "Abrir sala", "Matters": "Asuntos", "Download": "Descargar", "Register room": "Registrar sala", "Added": "Añadido", "Password": "Contraseña", "Add matter": "Añadir asunto", "Stage": "Etapa", "Office email": "Correo de la Oficina", "Documents": "Documentos", "No credentials? The Office issues them directly — write to": "¿Sin credenciales? La Oficina las emite directamente — escriba a", "Sign out": "Cerrar sesión", "Client user ID": "ID de usuario del cliente", "Your room": "Su sala", "GLOBAL ADVISORY — CLIENT ACCESS": "GLOBAL ADVISORY — ACCESO DE CLIENTES", "Loading…": "Cargando…", "Document": "Documento", "Write to the Office": "Escribir a la Oficina", "Registration may require confirming the email address before the first sign-in.": "El registro puede requerir confirmar la dirección de correo antes del primer inicio de sesión.", "The Office has not finished opening this room yet. Please write to enquiries@marlokglobal.com.": "La Oficina aún no ha terminado de abrir esta sala. Escriba a enquiries@marlokglobal.com.", "First create the client's login in the Supabase dashboard (Authentication → Users → Add user) and copy their user ID. Then register their room here.": "Primero cree el acceso del cliente en el panel de Supabase (Authentication → Users → Add user) y copie su ID de usuario. Después registre su sala aquí.", "By invitation only": "Solo por invitación", "Register office account": "Registrar cuenta de la Oficina", "You": "Usted", "Client Access — Marlok Global Advisory": "Acceso de Clientes — Marlok Global Advisory", "Matter title": "Título del asunto", "Delete": "Eliminar", "Reply": "Responder", "(unnamed)": "(sin nombre)", "Your matters": "Sus asuntos", "Send": "Enviar", "No messages yet.": "Aún no hay mensajes.", "Sign in": "Iniciar sesión", "Matter": "Asunto", "Updated": "Actualizado", "Documents in this room": "Documentos en esta sala", "Open a new room": "Abrir una sala nueva", "Choose a file first.": "Elija primero un archivo.", "Size": "Tamaño", "Your room is being prepared": "Su sala se está preparando", "The Office": "La Oficina", "Office of the Principal — Miami Beach ·": "Oficina del Principal — Miami Beach ·", "Document repository": "Repositorio de documentos", "Overview": "Resumen", "Clients (Office)": "Clientes (Oficina)", "Office view — your room": "Vista de la Oficina — su sala", "Client rooms": "Salas de clientes", "Messages": "Mensajes", "· (754) 202-8477. Enquiries are answered within one business day.": "· (754) 202-8477. Las consultas se responden en el plazo de un día laborable.", "No client rooms yet.": "Aún no hay salas de clientes.", "Client": "Cliente", "Choose a password": "Elija una contraseña", "Add a document": "Añadir un documento", "Welcome": "Bienvenido", "Files here are private to this room. Only you and the Office can see them.": "Los archivos aquí son privados de esta sala. Solo usted y la Oficina pueden verlos.", "Email": "Correo electrónico", "Create a client login": "Crear un acceso de cliente", "The Office creates the login and the room in one step. The password is shown once — give it to the client directly. The client can change it after signing in.": "La Oficina crea el acceso y la sala en un solo paso. La contraseña se muestra una sola vez — entréguela directamente al cliente. El cliente puede cambiarla después de iniciar sesión.", "Client email": "Correo del cliente", "Generate": "Generar", "Create login & open room": "Crear acceso y abrir sala", "Login created — give these credentials to the client:": "Acceso creado — entregue estas credenciales al cliente:", "The password is shown only here. It is not stored in the portal, and the client can change it after signing in.": "La contraseña se muestra solo aquí. No se guarda en el portal, y el cliente puede cambiarla después de iniciar sesión.", "Copy credentials": "Copiar credenciales", "Copied.": "Copiado.", "Already created the login in the Supabase dashboard instead? Register its room here with the user ID.": "¿Ya creó el acceso en el panel de Supabase? Registre su sala aquí con el ID de usuario.", "Change password": "Cambiar contraseña", "New password": "Nueva contraseña", "Save": "Guardar", "Password updated.": "Contraseña actualizada.", "Creating…": "Creando…", "Enter the client's email, name and a password of at least 10 characters.": "Ingrese el correo del cliente, su nombre y una contraseña de al menos 10 caracteres.", "Password must be at least 10 characters.": "La contraseña debe tener al menos 10 caracteres.", "View": "Ver", "Close": "Cerrar", "Preparing view…": "Preparando la vista…", "This file type cannot be previewed in the portal. Please ask the Office for a copy.": "Este tipo de archivo no se puede previsualizar en el portal. Pida una copia a la Oficina.", "Access log": "Registro de accesos", "Viewer": "Usuario", "Viewed": "Fecha y hora", "No access recorded yet.": "Aún no se ha registrado ningún acceso.", "Revoke access": "Revocar el acceso", "Revoke this client's access? Their room, matters, documents list and messages will be removed. The files stay in storage, visible only to the Office.": "¿Revocar el acceso de este cliente? Se eliminarán su sala, sus asuntos, su lista de documentos y sus mensajes. Los archivos permanecen en el almacenamiento, visibles solo para la Oficina.", "Confidentiality Agreement": "Acuerdo de confidencialidad", "Before entering the room, read this agreement in full and sign it. It is presented once; a signed record is kept by the Office.": "Antes de entrar en la sala, lea este acuerdo completo y fírmelo. Se presenta una sola vez; la Oficina conserva un registro firmado.", "Scroll to the end of the agreement to enable signing.": "Desplácese hasta el final del acuerdo para habilitar la firma.", "Type your full legal name": "Escriba su nombre legal completo", "Sign and enter": "Firmar y entrar", "Location": "Ubicación", "This is a Google link file, not the document itself. Please upload the document exported from Google (PDF or Office format).": "Este es un archivo de enlace de Google, no el documento en sí. Suba el documento exportado desde Google (PDF o formato Office).", "Legacy format: this file cannot be rendered in the portal. Please ask the Office to re-save it in the modern format or as a PDF.": "Formato heredado: este archivo no se puede mostrar en el portal. Pida a la Oficina que lo vuelva a guardar en el formato moderno o como PDF.", "Could not render this file in the portal. Please ask the Office for a copy.": "No se pudo mostrar este archivo en el portal. Pida una copia a la Oficina."}, "pt": {"Registered. If email confirmation is required, confirm from the inbox, then sign in.": "Registrado. Se for necessária a confirmação por e-mail, confirme a partir da caixa de entrada e depois entre.", "Display name": "Nome de exibição", "Messages with the Office": "Mensagens com o Gabinete", "— first-time registration for the Office only.": "— registro inicial somente para o Gabinete.", "Note": "Nota", "Send reply": "Enviar resposta", "Room": "Sala", "Client Access": "Acesso de Clientes", "Office setup": "Configuração do Gabinete", "or call (754) 202-8477.": "ou ligue para (754) 202-8477.", "Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.": "Marlok Global Advisory — Miami Beach. O financiamento é originado e estruturado; a Marlok nunca é a credora. Este portal é privado: seu conteúdo é visível apenas para o cliente conectado e para o Gabinete.", "No documents yet.": "Ainda não há documentos.", "This area is reserved for clients of the house. Access credentials are issued personally by the Office of the Principal. If you have received credentials, sign in below.": "Esta área é reservada a clientes da casa. As credenciais de acesso são emitidas pessoalmente pelo Gabinete do Principal. Se você recebeu credenciais, entre abaixo.", "Upload": "Enviar arquivo", "No matters recorded yet.": "Ainda não há assuntos registrados.", "Company": "Empresa", "Open room": "Abrir sala", "Matters": "Assuntos", "Download": "Baixar", "Register room": "Registrar sala", "Added": "Adicionado", "Password": "Senha", "Add matter": "Adicionar assunto", "Stage": "Etapa", "Office email": "E-mail do Gabinete", "Documents": "Documentos", "No credentials? The Office issues them directly — write to": "Sem credenciais? O Gabinete as emite diretamente — escreva para", "Sign out": "Sair", "Client user ID": "ID de usuário do cliente", "Your room": "Sua sala", "GLOBAL ADVISORY — CLIENT ACCESS": "GLOBAL ADVISORY — ACESSO DE CLIENTES", "Loading…": "Carregando…", "Document": "Documento", "Write to the Office": "Escrever ao Gabinete", "Registration may require confirming the email address before the first sign-in.": "O registro pode exigir a confirmação do endereço de e-mail antes do primeiro acesso.", "The Office has not finished opening this room yet. Please write to enquiries@marlokglobal.com.": "O Gabinete ainda não concluiu a abertura desta sala. Escreva para enquiries@marlokglobal.com.", "First create the client's login in the Supabase dashboard (Authentication → Users → Add user) and copy their user ID. Then register their room here.": "Primeiro crie o login do cliente no painel do Supabase (Authentication → Users → Add user) e copie o ID de usuário. Depois registre a sala aqui.", "By invitation only": "Somente por convite", "Register office account": "Registrar conta do Gabinete", "You": "Você", "Client Access — Marlok Global Advisory": "Acesso de Clientes — Marlok Global Advisory", "Matter title": "Título do assunto", "Delete": "Excluir", "Reply": "Responder", "(unnamed)": "(sem nome)", "Your matters": "Seus assuntos", "Send": "Enviar", "No messages yet.": "Ainda não há mensagens.", "Sign in": "Entrar", "Matter": "Assunto", "Updated": "Atualizado", "Documents in this room": "Documentos nesta sala", "Open a new room": "Abrir uma nova sala", "Choose a file first.": "Escolha um arquivo primeiro.", "Size": "Tamanho", "Your room is being prepared": "Sua sala está sendo preparada", "The Office": "O Gabinete", "Office of the Principal — Miami Beach ·": "Gabinete do Principal — Miami Beach ·", "Document repository": "Repositório de documentos", "Overview": "Visão geral", "Clients (Office)": "Clientes (Gabinete)", "Office view — your room": "Vista do Gabinete — sua sala", "Client rooms": "Salas de clientes", "Messages": "Mensagens", "· (754) 202-8477. Enquiries are answered within one business day.": "· (754) 202-8477. As consultas são respondidas no prazo de um dia útil.", "No client rooms yet.": "Ainda não há salas de clientes.", "Client": "Cliente", "Choose a password": "Escolha uma senha", "Add a document": "Adicionar um documento", "Welcome": "Bem-vindo", "Files here are private to this room. Only you and the Office can see them.": "Os arquivos aqui são privados desta sala. Somente você e o Gabinete podem vê-los.", "Email": "E-mail", "Create a client login": "Criar um login de cliente", "The Office creates the login and the room in one step. The password is shown once — give it to the client directly. The client can change it after signing in.": "O Gabinete cria o login e a sala em uma única etapa. A senha é exibida uma única vez — entregue-a diretamente ao cliente. O cliente pode alterá-la depois de entrar.", "Client email": "E-mail do cliente", "Generate": "Gerar", "Create login & open room": "Criar login e abrir sala", "Login created — give these credentials to the client:": "Login criado — entregue estas credenciais ao cliente:", "The password is shown only here. It is not stored in the portal, and the client can change it after signing in.": "A senha é exibida apenas aqui. Ela não fica guardada no portal, e o cliente pode alterá-la depois de entrar.", "Copy credentials": "Copiar credenciais", "Copied.": "Copiado.", "Already created the login in the Supabase dashboard instead? Register its room here with the user ID.": "Já criou o login no painel do Supabase? Registre a sala aqui com o ID de usuário.", "Change password": "Alterar senha", "New password": "Nova senha", "Save": "Salvar", "Password updated.": "Senha atualizada.", "Creating…": "Criando…", "Enter the client's email, name and a password of at least 10 characters.": "Informe o e-mail do cliente, o nome e uma senha de pelo menos 10 caracteres.", "Password must be at least 10 characters.": "A senha deve ter pelo menos 10 caracteres.", "View": "Ver", "Close": "Fechar", "Preparing view…": "Preparando a visualização…", "This file type cannot be previewed in the portal. Please ask the Office for a copy.": "Este tipo de arquivo não pode ser visualizado no portal. Peça uma cópia ao Gabinete.", "Access log": "Registro de acessos", "Viewer": "Usuário", "Viewed": "Data e hora", "No access recorded yet.": "Nenhum acesso registrado ainda.", "Revoke access": "Revogar o acesso", "Revoke this client's access? Their room, matters, documents list and messages will be removed. The files stay in storage, visible only to the Office.": "Revogar o acesso deste cliente? A sala, os assuntos, a lista de documentos e as mensagens serão removidos. Os arquivos permanecem no armazenamento, visíveis apenas para o Gabinete.", "Confidentiality Agreement": "Acordo de confidencialidade", "Before entering the room, read this agreement in full and sign it. It is presented once; a signed record is kept by the Office.": "Antes de entrar na sala, leia este acordo na íntegra e assine-o. Ele é apresentado uma única vez; o Gabinete mantém um registro assinado.", "Scroll to the end of the agreement to enable signing.": "Role até o final do acordo para habilitar a assinatura.", "Type your full legal name": "Digite seu nome legal completo", "Sign and enter": "Assinar e entrar", "Location": "Localização", "This is a Google link file, not the document itself. Please upload the document exported from Google (PDF or Office format).": "Este é um arquivo de link do Google, não o documento em si. Envie o documento exportado do Google (PDF ou formato Office).", "Legacy format: this file cannot be rendered in the portal. Please ask the Office to re-save it in the modern format or as a PDF.": "Formato legado: este arquivo não pode ser exibido no portal. Peça ao Gabinete que o salve novamente no formato moderno ou como PDF.", "Could not render this file in the portal. Please ask the Office for a copy.": "Não foi possível exibir este arquivo no portal. Peça uma cópia ao Gabinete."}, "ar": {"Registered. If email confirmation is required, confirm from the inbox, then sign in.": "تم التسجيل. إذا كان تأكيد البريد الإلكتروني مطلوباً، أكّد من صندوق الوارد، ثم سجّل دخولك.", "Display name": "اسم العرض", "Messages with the Office": "الرسائل مع المكتب", "— first-time registration for the Office only.": "— تسجيل لأول مرة للمكتب فقط.", "Note": "ملاحظة", "Send reply": "أرسل الرد", "Room": "غرفة", "Client Access": "دخول العملاء", "Office setup": "إعداد المكتب", "or call (754) 202-8477.": "أو اتصل بـ (754) 202-8477.", "Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.": "Marlok Global Advisory — Miami Beach. يُستقطع التمويل ويُنظَّم؛ Marlok ليست المقرض أبداً. هذه البوابة خاصة: محتوياتها مرئية فقط للعميل المسجل دخوله والمكتب.", "No documents yet.": "لا مستندات بعد.", "This area is reserved for clients of the house. Access credentials are issued personally by the Office of the Principal. If you have received credentials, sign in below.": "هذه المنطقة مخصصة لعملاء الدار. تُصدر بيانات اعتماد الدخول شخصياً من مكتب الأصيل. إذا تلقيت بيانات اعتماد، سجّل دخولك أدناه.", "Upload": "رفع", "No matters recorded yet.": "لا مسائل مسجلة بعد.", "Company": "الشركة", "Open room": "افتح الغرفة", "Matters": "المسائل", "Download": "تنزيل", "Register room": "سجّل الغرفة", "Added": "أُضيف", "Password": "كلمة المرور", "Add matter": "أضف مسألة", "Stage": "المرحلة", "Office email": "بريد المكتب الإلكتروني", "Documents": "المستندات", "No credentials? The Office issues them directly — write to": "لا بيانات اعتماد؟ يصدرها المكتب مباشرة — راسل", "Sign out": "تسجيل الخروج", "Client user ID": "معرّف مستخدم العميل", "Your room": "غرفتك", "GLOBAL ADVISORY — CLIENT ACCESS": "GLOBAL ADVISORY — دخول العملاء", "Loading…": "جارٍ التحميل…", "Document": "مستند", "Write to the Office": "راسل المكتب", "Registration may require confirming the email address before the first sign-in.": "قد يتطلب التسجيل تأكيد عنوان البريد الإلكتروني قبل أول تسجيل دخول.", "The Office has not finished opening this room yet. Please write to enquiries@marlokglobal.com.": "لم يكمل المكتب فتح هذه الغرفة بعد. راسل enquiries@marlokglobal.com.", "First create the client's login in the Supabase dashboard (Authentication → Users → Add user) and copy their user ID. Then register their room here.": "أنشئ أولاً دخول العميل في لوحة Supabase (Authentication → Users → Add user) وانسخ معرّف مستخدمه. ثم سجّل غرفته هنا.", "By invitation only": "بدعوة فقط", "Register office account": "سجّل حساب المكتب", "You": "أنت", "Client Access — Marlok Global Advisory": "دخول العملاء — Marlok Global Advisory", "Matter title": "عنوان المسألة", "Delete": "حذف", "Reply": "رد", "(unnamed)": "(دون اسم)", "Your matters": "مسائلك", "Send": "أرسل", "No messages yet.": "لا رسائل بعد.", "Sign in": "تسجيل الدخول", "Matter": "مسألة", "Updated": "حُدّث", "Documents in this room": "المستندات في هذه الغرفة", "Open a new room": "افتح غرفة جديدة", "Choose a file first.": "اختر ملفاً أولاً.", "Size": "الحجم", "Your room is being prepared": "غرفتك قيد التحضير", "The Office": "المكتب", "Office of the Principal — Miami Beach ·": "مكتب الأصيل — Miami Beach ·", "Document repository": "مستودع المستندات", "Overview": "نظرة عامة", "Clients (Office)": "العملاء (المكتب)", "Office view — your room": "عرض المكتب — غرفتك", "Client rooms": "غرف العملاء", "Messages": "الرسائل", "· (754) 202-8477. Enquiries are answered within one business day.": "· (754) 202-8477. يُرد على الاستفسارات خلال يوم عمل واحد.", "No client rooms yet.": "لا غرف عملاء بعد.", "Client": "عميل", "Choose a password": "اختر كلمة مرور", "Add a document": "أضف مستنداً", "Welcome": "مرحباً", "Files here are private to this room. Only you and the Office can see them.": "الملفات هنا خاصة بهذه الغرفة. أنت والمكتب فقط تستطيعان رؤيتها.", "Email": "البريد الإلكتروني", "Create a client login": "إنشاء دخول عميل", "The Office creates the login and the room in one step. The password is shown once — give it to the client directly. The client can change it after signing in.": "ينشئ المكتب الدخول والغرفة في خطوة واحدة. تُعرض كلمة المرور مرة واحدة فقط — سلّمها إلى العميل مباشرة. ويمكن للعميل تغييرها بعد تسجيل الدخول.", "Client email": "بريد العميل الإلكتروني", "Generate": "إنشاء", "Create login & open room": "إنشاء الدخول وفتح الغرفة", "Login created — give these credentials to the client:": "تم إنشاء الدخول — سلّم بيانات الاعتماد هذه إلى العميل:", "The password is shown only here. It is not stored in the portal, and the client can change it after signing in.": "تُعرض كلمة المرور هنا فقط. لا تُحفظ في البوابة، ويمكن للعميل تغييرها بعد تسجيل الدخول.", "Copy credentials": "نسخ بيانات الاعتماد", "Copied.": "تم النسخ.", "Already created the login in the Supabase dashboard instead? Register its room here with the user ID.": "هل أنشأت الدخول في لوحة Supabase بدلاً من ذلك؟ سجّل غرفته هنا بمعرّف المستخدم.", "Change password": "تغيير كلمة المرور", "New password": "كلمة المرور الجديدة", "Save": "حفظ", "Password updated.": "تم تحديث كلمة المرور.", "Creating…": "جارٍ الإنشاء…", "Enter the client's email, name and a password of at least 10 characters.": "أدخل بريد العميل الإلكتروني واسمه وكلمة مرور من 10 أحرف على الأقل.", "Password must be at least 10 characters.": "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل.", "View": "عرض", "Close": "إغلاق", "Preparing view…": "جارٍ تجهيز العرض…", "This file type cannot be previewed in the portal. Please ask the Office for a copy.": "لا يمكن معاينة هذا النوع من الملفات في البوابة. اطلب نسخة من المكتب.", "Access log": "سجل الوصول", "Viewer": "المشاهد", "Viewed": "التاريخ والوقت", "No access recorded yet.": "لم يُسجَّل أي وصول بعد.", "Revoke access": "إلغاء الوصول", "Revoke this client's access? Their room, matters, documents list and messages will be removed. The files stay in storage, visible only to the Office.": "إلغاء وصول هذا العميل؟ ستُزال غرفته ومسائله وقائمة مستنداته ورسائله. تبقى الملفات في التخزين، مرئية للمكتب فقط.", "Confidentiality Agreement": "اتفاقية السرية", "Before entering the room, read this agreement in full and sign it. It is presented once; a signed record is kept by the Office.": "قبل دخول الغرفة، اقرأ هذه الاتفاقية كاملة ووقّعها. تُعرض مرة واحدة فقط؛ ويحتفظ المكتب بسجل موقّع.", "Scroll to the end of the agreement to enable signing.": "مرّر إلى نهاية الاتفاقية لتفعيل التوقيع.", "Type your full legal name": "اكتب اسمك القانوني الكامل", "Sign and enter": "وقّع وادخل", "Location": "الموقع", "This is a Google link file, not the document itself. Please upload the document exported from Google (PDF or Office format).": "هذا ملف رابط من Google، وليس المستند نفسه. يرجى تحميل المستند المُصدَّر من Google (بصيغة PDF أو Office).", "Legacy format: this file cannot be rendered in the portal. Please ask the Office to re-save it in the modern format or as a PDF.": "تنسيق قديم: لا يمكن عرض هذا الملف في البوابة. اطلب من المكتب إعادة حفظه بالتنسيق الحديث أو كملف PDF.", "Could not render this file in the portal. Please ask the Office for a copy.": "تعذّرت معاينة هذا الملف في البوابة. اطلب نسخة من المكتب."}, "id": {"Registered. If email confirmation is required, confirm from the inbox, then sign in.": "Terdaftar. Jika konfirmasi email diperlukan, konfirmasikan dari kotak masuk, kemudian masuk.", "Display name": "Nama tampilan", "Messages with the Office": "Pesan dengan Kantor", "— first-time registration for the Office only.": "— pendaftaran pertama kali hanya untuk Kantor.", "Note": "Catatan", "Send reply": "Kirim balasan", "Room": "Ruang", "Client Access": "Akses Klien", "Office setup": "Pengaturan kantor", "or call (754) 202-8477.": "atau telepon (754) 202-8477.", "Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.": "Marlok Global Advisory — Miami Beach. Pembiayaan dicarikan dan disusun; Marlok tidak pernah menjadi pemberi pinjaman. Portal ini bersifat privat: isinya hanya terlihat oleh klien yang masuk dan Kantor.", "No documents yet.": "Belum ada dokumen.", "This area is reserved for clients of the house. Access credentials are issued personally by the Office of the Principal. If you have received credentials, sign in below.": "Area ini diperuntukkan bagi klien rumah ini. Kredensial akses diterbitkan secara pribadi oleh Kantor Principal. Jika Anda telah menerima kredensial, masuklah di bawah ini.", "Upload": "Unggah", "No matters recorded yet.": "Belum ada perkara yang dicatat.", "Company": "Perusahaan", "Open room": "Buka ruang", "Matters": "Perkara", "Download": "Unduh", "Register room": "Daftarkan ruang", "Added": "Ditambahkan", "Password": "Kata sandi", "Add matter": "Tambah perkara", "Stage": "Tahap", "Office email": "Email kantor", "Documents": "Dokumen", "No credentials? The Office issues them directly — write to": "Tidak ada kredensial? Kantor menerbitkannya secara langsung — tulislah ke", "Sign out": "Keluar", "Client user ID": "ID pengguna klien", "Your room": "Ruang Anda", "GLOBAL ADVISORY — CLIENT ACCESS": "GLOBAL ADVISORY — AKSES KLIEN", "Loading…": "Memuat…", "Document": "Dokumen", "Write to the Office": "Tulis ke Kantor", "Registration may require confirming the email address before the first sign-in.": "Pendaftaran mungkin memerlukan konfirmasi alamat email sebelum masuk pertama kali.", "The Office has not finished opening this room yet. Please write to enquiries@marlokglobal.com.": "Kantor belum selesai membuka ruang ini. Silakan tulis ke enquiries@marlokglobal.com.", "First create the client's login in the Supabase dashboard (Authentication → Users → Add user) and copy their user ID. Then register their room here.": "Pertama buat login klien di dasbor Supabase (Authentication → Users → Add user) dan salin ID pengguna mereka. Kemudian daftarkan ruang mereka di sini.", "By invitation only": "Hanya dengan undangan", "Register office account": "Daftarkan akun kantor", "You": "Anda", "Client Access — Marlok Global Advisory": "Akses Klien — Marlok Global Advisory", "Matter title": "Judul perkara", "Delete": "Hapus", "Reply": "Balas", "(unnamed)": "(tanpa nama)", "Your matters": "Perkara Anda", "Send": "Kirim", "No messages yet.": "Belum ada pesan.", "Sign in": "Masuk", "Matter": "Perkara", "Updated": "Diperbarui", "Documents in this room": "Dokumen di ruang ini", "Open a new room": "Buka ruang baru", "Choose a file first.": "Pilih berkas terlebih dahulu.", "Size": "Ukuran", "Your room is being prepared": "Ruang Anda sedang disiapkan", "The Office": "Kantor", "Office of the Principal — Miami Beach ·": "Kantor Principal — Miami Beach ·", "Document repository": "Repositori dokumen", "Overview": "Ringkasan", "Clients (Office)": "Klien (Kantor)", "Office view — your room": "Tampilan kantor — ruang Anda", "Client rooms": "Ruang klien", "Messages": "Pesan", "· (754) 202-8477. Enquiries are answered within one business day.": "· (754) 202-8477. Pertanyaan dijawab dalam satu hari kerja.", "No client rooms yet.": "Belum ada ruang klien.", "Client": "Klien", "Choose a password": "Pilih kata sandi", "Add a document": "Tambah dokumen", "Welcome": "Selamat datang", "Files here are private to this room. Only you and the Office can see them.": "Berkas di sini bersifat privat untuk ruang ini. Hanya Anda dan Kantor yang dapat melihatnya.", "Email": "Email", "Create a client login": "Buat login klien", "The Office creates the login and the room in one step. The password is shown once — give it to the client directly. The client can change it after signing in.": "Kantor membuat login dan ruang dalam satu langkah. Kata sandi ditampilkan satu kali — berikan langsung kepada klien. Klien dapat mengubahnya setelah masuk.", "Client email": "Email klien", "Generate": "Buat", "Create login & open room": "Buat login & buka ruang", "Login created — give these credentials to the client:": "Login dibuat — berikan kredensial ini kepada klien:", "The password is shown only here. It is not stored in the portal, and the client can change it after signing in.": "Kata sandi hanya ditampilkan di sini. Kata sandi tidak disimpan di portal, dan klien dapat mengubahnya setelah masuk.", "Copy credentials": "Salin kredensial", "Copied.": "Disalin.", "Already created the login in the Supabase dashboard instead? Register its room here with the user ID.": "Sudah membuat login di dasbor Supabase? Daftarkan ruangnya di sini dengan ID pengguna.", "Change password": "Ubah kata sandi", "New password": "Kata sandi baru", "Save": "Simpan", "Password updated.": "Kata sandi diperbarui.", "Creating…": "Membuat…", "Enter the client's email, name and a password of at least 10 characters.": "Masukkan email klien, nama, dan kata sandi minimal 10 karakter.", "Password must be at least 10 characters.": "Kata sandi harus minimal 10 karakter.", "View": "Lihat", "Close": "Tutup", "Preparing view…": "Menyiapkan tampilan…", "This file type cannot be previewed in the portal. Please ask the Office for a copy.": "Jenis berkas ini tidak dapat dipratinjau di portal. Mintalah salinannya kepada Kantor.", "Access log": "Log akses", "Viewer": "Pengakses", "Viewed": "Waktu", "No access recorded yet.": "Belum ada akses yang tercatat.", "Revoke access": "Cabut akses", "Revoke this client's access? Their room, matters, documents list and messages will be removed. The files stay in storage, visible only to the Office.": "Cabut akses klien ini? Ruang, perkara, daftar dokumen, dan pesannya akan dihapus. Berkas tetap berada di penyimpanan, hanya terlihat oleh Kantor.", "Confidentiality Agreement": "Perjanjian Kerahasiaan", "Before entering the room, read this agreement in full and sign it. It is presented once; a signed record is kept by the Office.": "Sebelum memasuki ruang, bacalah perjanjian ini selengkapnya dan tandatangani. Perjanjian ini ditampilkan satu kali; Kantor menyimpan catatan yang telah ditandatangani.", "Scroll to the end of the agreement to enable signing.": "Gulir ke akhir perjanjian untuk mengaktifkan penandatanganan.", "Type your full legal name": "Ketik nama legal lengkap Anda", "Sign and enter": "Tandatangani dan masuk", "Location": "Lokasi", "This is a Google link file, not the document itself. Please upload the document exported from Google (PDF or Office format).": "Ini adalah file tautan Google, bukan dokumennya sendiri. Unggah dokumen yang diekspor dari Google (format PDF atau Office).", "Legacy format: this file cannot be rendered in the portal. Please ask the Office to re-save it in the modern format or as a PDF.": "Format lama: file ini tidak dapat ditampilkan di portal. Minta Kantor untuk menyimpannya kembali dalam format modern atau sebagai PDF.", "Could not render this file in the portal. Please ask the Office for a copy.": "File ini tidak dapat ditampilkan di portal. Minta salinan kepada Kantor."}, "zh": {"Registered. If email confirmation is required, confirm from the inbox, then sign in.": "已注册。如需确认电子邮件，请从收件箱确认，然后登录。", "Display name": "显示名称", "Messages with the Office": "与办公室的消息", "— first-time registration for the Office only.": "——仅供办公室首次注册。", "Note": "备注", "Send reply": "发送回复", "Room": "空间", "Client Access": "客户登录", "Office setup": "办公室设置", "or call (754) 202-8477.": "或致电 (754) 202-8477。", "Marlok Global Advisory — Miami Beach. Financing is sourced and structured; Marlok is never the lender. This portal is private: its contents are visible only to the signed-in client and the Office.": "Marlok Global Advisory — Miami Beach。融资由我们寻找并构建；Marlok 绝不是贷款方。本门户为私人门户：其内容仅对已登录的客户和办公室可见。", "No documents yet.": "尚无文件。", "This area is reserved for clients of the house. Access credentials are issued personally by the Office of the Principal. If you have received credentials, sign in below.": "此区域仅供本机构的客户使用。访问凭证由负责人办公室亲自发放。如果您已收到凭证，请在下方登录。", "Upload": "上传", "No matters recorded yet.": "尚无记录的事务。", "Company": "公司", "Open room": "打开空间", "Matters": "事务", "Download": "下载", "Register room": "注册空间", "Added": "已添加", "Password": "密码", "Add matter": "添加事务", "Stage": "阶段", "Office email": "办公室电子邮件", "Documents": "文件", "No credentials? The Office issues them directly — write to": "没有凭证？办公室直接发放——请写信至", "Sign out": "退出登录", "Client user ID": "客户用户 ID", "Your room": "您的专属空间", "GLOBAL ADVISORY — CLIENT ACCESS": "GLOBAL ADVISORY — 客户登录", "Loading…": "加载中…", "Document": "文件", "Write to the Office": "写信给办公室", "Registration may require confirming the email address before the first sign-in.": "注册可能需要在首次登录前确认电子邮件地址。", "The Office has not finished opening this room yet. Please write to enquiries@marlokglobal.com.": "办公室尚未完成本空间的开设。请写信至 enquiries@marlokglobal.com。", "First create the client's login in the Supabase dashboard (Authentication → Users → Add user) and copy their user ID. Then register their room here.": "请先在 Supabase 仪表板中创建客户的登录（Authentication → Users → Add user），并复制其用户 ID。然后在此处注册其专属空间。", "By invitation only": "仅限受邀", "Register office account": "注册办公室账户", "You": "您", "Client Access — Marlok Global Advisory": "客户登录 — Marlok Global Advisory", "Matter title": "事务标题", "Delete": "删除", "Reply": "回复", "(unnamed)": "(未命名)", "Your matters": "您的事务", "Send": "发送", "No messages yet.": "尚无消息。", "Sign in": "登录", "Matter": "事务", "Updated": "已更新", "Documents in this room": "本空间内的文件", "Open a new room": "开设新空间", "Choose a file first.": "请先选择文件。", "Size": "大小", "Your room is being prepared": "您的专属空间正在准备中", "The Office": "办公室", "Office of the Principal — Miami Beach ·": "负责人办公室 — Miami Beach ·", "Document repository": "文件库", "Overview": "概览", "Clients (Office)": "客户（办公室）", "Office view — your room": "办公室视图——您的专属空间", "Client rooms": "客户专属空间", "Messages": "消息", "· (754) 202-8477. Enquiries are answered within one business day.": "· (754) 202-8477。咨询在一个工作日内回复。", "No client rooms yet.": "尚无客户专属空间。", "Client": "客户", "Choose a password": "选择密码", "Add a document": "添加文件", "Welcome": "欢迎", "Files here are private to this room. Only you and the Office can see them.": "此处的文件仅限本空间内可见。只有您和办公室可以查看。", "Email": "电子邮件", "Create a client login": "创建客户登录", "The Office creates the login and the room in one step. The password is shown once — give it to the client directly. The client can change it after signing in.": "办公室一步创建登录和专属空间。密码仅显示一次——请直接交给客户。客户登录后可以更改密码。", "Client email": "客户电子邮件", "Generate": "生成", "Create login & open room": "创建登录并开设空间", "Login created — give these credentials to the client:": "登录已创建——请将以下凭证交给客户：", "The password is shown only here. It is not stored in the portal, and the client can change it after signing in.": "密码仅在此处显示。门户不保存该密码，客户登录后可以更改。", "Copy credentials": "复制凭证", "Copied.": "已复制。", "Already created the login in the Supabase dashboard instead? Register its room here with the user ID.": "已在 Supabase 仪表板中创建登录？在此使用用户 ID 注册其空间。", "Change password": "更改密码", "New password": "新密码", "Save": "保存", "Password updated.": "密码已更新。", "Creating…": "创建中…", "Enter the client's email, name and a password of at least 10 characters.": "请输入客户的电子邮件、姓名和至少 10 个字符的密码。", "Password must be at least 10 characters.": "密码必须至少为 10 个字符。", "View": "查看", "Close": "关闭", "Preparing view…": "正在准备查看…", "This file type cannot be previewed in the portal. Please ask the Office for a copy.": "此文件类型无法在门户中预览。请向办公室索取副本。", "Access log": "访问日志", "Viewer": "查看者", "Viewed": "时间", "No access recorded yet.": "尚无访问记录。", "Revoke access": "撤销访问权限", "Revoke this client's access? Their room, matters, documents list and messages will be removed. The files stay in storage, visible only to the Office.": "撤销此客户的访问权限？其专属空间、事务、文件列表和消息将被删除。文件保留在存储中，仅办公室可见。", "Confidentiality Agreement": "保密协议", "Before entering the room, read this agreement in full and sign it. It is presented once; a signed record is kept by the Office.": "进入专属空间前，请完整阅读本协议并签署。本协议仅展示一次；办公室将保留签署记录。", "Scroll to the end of the agreement to enable signing.": "滚动至协议末尾以启用签署。", "Type your full legal name": "输入您的完整法定姓名", "Sign and enter": "签署并进入", "Location": "位置", "This is a Google link file, not the document itself. Please upload the document exported from Google (PDF or Office format).": "这是 Google 链接文件，并非文档本身。请上传从 Google 导出的文档（PDF 或 Office 格式）。", "Legacy format: this file cannot be rendered in the portal. Please ask the Office to re-save it in the modern format or as a PDF.": "旧版格式：此文件无法在门户中显示。请让办公室将其重新保存为现代格式或 PDF。", "Could not render this file in the portal. Please ask the Office for a copy.": "无法在门户中显示此文件。请向办公室索取副本。"}};
+
+/* ---------- v7 strings ---------- */
+const I18N_V7 = {"es": {"Forgot your password?": "¿Olvidó su contraseña?", "Enter your email above first.": "Ingrese primero su correo arriba.", "If that email has a room, a reset link is on its way. Check your spam folder too.": "Si ese correo tiene una sala, un enlace de restablecimiento va en camino. Revise también su carpeta de spam.", "Office of the Principal — Miami Beach. The Office answers enquiries within one business day, Monday to Friday. For help entering your room, write to enquiries@marlokglobal.com or call (754) 202-8477.": "Oficina del Principal — Miami Beach. La Oficina responde las consultas en el plazo de un día laborable, de lunes a viernes. Para ayuda para entrar en su sala, escriba a enquiries@marlokglobal.com o llame al (754) 202-8477.", "How to enter your room": "Cómo entrar en su sala", "1. Enter the email address and the password the Office gave you, exactly as given. 2. On your first visit you will be asked to read and sign a confidentiality agreement — scroll to the end, type your full legal name, draw your signature and sign. 3. If the sign-in email or a password message does not arrive, check your spam or junk folder for a message from Marlok or Supabase before writing to the Office. 4. If your password is lost, use \"Forgot your password?\" above — a reset link will be emailed to you.": "1. Ingrese el correo y la contraseña que le dio la Oficina, exactamente como se los dieron. 2. En su primera visita se le pedirá leer y firmar un acuerdo de confidencialidad: desplácese hasta el final, escriba su nombre legal completo, dibuje su firma y firme. 3. Si no llega un correo de acceso o de contraseña, revise su carpeta de spam o correo no deseado buscando un mensaje de Marlok o Supabase antes de escribir a la Oficina. 4. Si pierde su contraseña, use «¿Olvidó su contraseña?» arriba: se le enviará un enlace de restablecimiento.", "Draw your signature": "Dibuje su firma", "Clear signature": "Borrar firma", "Please draw your signature in the box.": "Dibuje su firma en el recuadro.", "Security & notifications": "Seguridad y notificaciones", "Two-factor authentication": "Autenticación de dos factores", "Code": "Código", "Verify & enable": "Verificar y activar", "Scan this code with your authenticator app, then enter the six-digit code it shows.": "Escanee este código con su aplicación de autenticación e ingrese el código de seis dígitos que muestra.", "Email notifications": "Notificaciones por correo", "Send me room activity by email": "Enviarme la actividad de la sala por correo", "Immediately": "Inmediatamente", "Once a day (digest)": "Una vez al día (resumen)", "Never": "Nunca", "Saved.": "Guardado.", "Two-factor authentication is ON for your account.": "La autenticación de dos factores está ACTIVADA en su cuenta.", "Two-factor authentication is off. Turn it on to protect your room with an authenticator app.": "La autenticación de dos factores está desactivada. Actívela para proteger su sala con una aplicación de autenticación.", "Turn on": "Activar", "Turn off": "Desactivar", "Enter the six-digit code from your authenticator app to finish signing in.": "Ingrese el código de seis dígitos de su aplicación de autenticación para terminar de iniciar sesión.", "Verify": "Verificar", "No authenticator is set up on this account.": "No hay ningún autenticador configurado en esta cuenta.", "For your security you will be signed out soon after a period of inactivity.": "Por su seguridad, su sesión se cerrará pronto tras un período de inactividad.", "Stay signed in": "Seguir conectado", "Download a copy of your signed confidentiality agreement": "Descargar una copia de su acuerdo de confidencialidad firmado", "No signed agreement is on record yet.": "Aún no hay un acuerdo firmado registrado.", "Your access has ended": "Su acceso ha terminado", "The access period for this room has ended. Please write to enquiries@marlokglobal.com.": "El período de acceso a esta sala ha terminado. Escriba a enquiries@marlokglobal.com.", "This room has been archived": "Esta sala ha sido archivada", "The engagement recorded in this room has closed and the room is now read-only in the Office archive. If you need anything from it, write to enquiries@marlokglobal.com or call (754) 202-8477.": "El encargo registrado en esta sala ha concluido y la sala es ahora de solo lectura en el archivo de la Oficina. Si necesita algo de ella, escriba a enquiries@marlokglobal.com o llame al (754) 202-8477.", "Search documents": "Buscar documentos", "Only new / updated": "Solo nuevos / actualizados", "Add documents": "Añadir documentos", "…or a whole folder": "…o una carpeta completa", "Notes on": "Notas sobre", "Page (optional)": "Página (opcional)", "Your note": "Su nota", "Add note": "Añadir nota", "No notes yet.": "Aún no hay notas.", "Page": "Página", "Resolved": "Resuelto", "Mark resolved": "Marcar resuelto", "Notifications": "Notificaciones", "No notifications yet.": "Aún no hay notificaciones.", "Mark all as read": "Marcar todo como leído", "Open document": "Abrir documento", "New document:": "Documento nuevo:", "Updated document:": "Documento actualizado:", "New message in the room": "Mensaje nuevo en la sala", "Room access expires in": "El acceso a la sala vence en", "days": "días", "New": "Nuevo", "Ask": "Preguntar", "Notes": "Notas", "Replace": "Reemplazar", "Versions": "Versiones", "Earlier versions of": "Versiones anteriores de", "What changed in this version? (one line, shown to the client)": "¿Qué cambió en esta versión? (una línea, visible para el cliente)", "Delete this document?": "¿Eliminar este documento?", "Releases": "Se publica el", "Expired": "Venció el", "Uploading…": "Subiendo…", "Indexing for search…": "Indexando para la búsqueda…", "Failed": "Falló", "Done": "Listo", "Waiting": "En espera", "Updated to version": "Actualizado a la versión", "Some files failed:": "Algunos archivos fallaron:", "Question about": "Pregunta sobre", "a document": "un documento", "Answered": "Respondida", "Closed": "Cerrada", "Open": "Abierta", "Mark answered": "Marcar respondida", "Close question": "Cerrar pregunta", "Reopen": "Reabrir", "Edit": "Editar", "edited": "editado", "Asking about:": "Pregunta sobre:", "Export questions & answers (CSV)": "Exportar preguntas y respuestas (CSV)", "Client": "Cliente", "Select a cell to see its formula.": "Seleccione una celda para ver su fórmula.", "Formula view is off in this room.": "La vista de fórmulas está desactivada en esta sala.", "This document has not been released yet.": "Este documento aún no se ha publicado.", "This document is no longer available.": "Este documento ya no está disponible.", "Redact": "Redactar", "Drag a black box over each part to hide. When you burn the redaction in, the pages are rebuilt as images — the hidden text is destroyed, not covered. The redacted copy becomes the current version; the original stays visible to the Office only, as an earlier version.": "Arrastre un recuadro negro sobre cada parte que quiera ocultar. Al aplicar la redacción, las páginas se reconstruyen como imágenes: el texto oculto se destruye, no se cubre. La copia redactada pasa a ser la versión actual; el original queda visible solo para la Oficina, como versión anterior.", "Burn in redaction": "Aplicar redacción", "Cancel": "Cancelar", "Draw at least one box first.": "Dibuje primero al menos un recuadro.", "Burning in…": "Aplicando…", "Done — the redacted copy is now the current version.": "Listo: la copia redactada es ahora la versión actual.", "Upload failed.": "La subida falló.", "Could not load the document for redaction.": "No se pudo cargar el documento para redactarlo.", "Edit your message": "Edite su mensaje"}, "pt": {"Forgot your password?": "Esqueceu sua senha?", "Enter your email above first.": "Informe primeiro seu e-mail acima.", "If that email has a room, a reset link is on its way. Check your spam folder too.": "Se esse e-mail tiver uma sala, um link de redefinição está a caminho. Verifique também sua pasta de spam.", "Office of the Principal — Miami Beach. The Office answers enquiries within one business day, Monday to Friday. For help entering your room, write to enquiries@marlokglobal.com or call (754) 202-8477.": "Gabinete do Principal — Miami Beach. O Gabinete responde às consultas no prazo de um dia útil, de segunda a sexta. Para ajuda para entrar na sua sala, escreva para enquiries@marlokglobal.com ou ligue para (754) 202-8477.", "How to enter your room": "Como entrar na sua sala", "1. Enter the email address and the password the Office gave you, exactly as given. 2. On your first visit you will be asked to read and sign a confidentiality agreement — scroll to the end, type your full legal name, draw your signature and sign. 3. If the sign-in email or a password message does not arrive, check your spam or junk folder for a message from Marlok or Supabase before writing to the Office. 4. If your password is lost, use \"Forgot your password?\" above — a reset link will be emailed to you.": "1. Informe o e-mail e a senha que o Gabinete lhe deu, exatamente como foram dados. 2. Na primeira visita, você deverá ler e assinar um acordo de confidencialidade — role até o final, digite seu nome legal completo, desenhe sua assinatura e assine. 3. Se um e-mail de acesso ou de senha não chegar, verifique sua pasta de spam ou lixo eletrônico procurando uma mensagem da Marlok ou do Supabase antes de escrever ao Gabinete. 4. Se perder sua senha, use «Esqueceu sua senha?» acima — um link de redefinição será enviado por e-mail.", "Draw your signature": "Desenhe sua assinatura", "Clear signature": "Limpar assinatura", "Please draw your signature in the box.": "Desenhe sua assinatura na caixa.", "Security & notifications": "Segurança e notificações", "Two-factor authentication": "Autenticação de dois fatores", "Code": "Código", "Verify & enable": "Verificar e ativar", "Scan this code with your authenticator app, then enter the six-digit code it shows.": "Escaneie este código com seu aplicativo autenticador e informe o código de seis dígitos exibido.", "Email notifications": "Notificações por e-mail", "Send me room activity by email": "Enviar-me a atividade da sala por e-mail", "Immediately": "Imediatamente", "Once a day (digest)": "Uma vez ao dia (resumo)", "Never": "Nunca", "Saved.": "Salvo.", "Two-factor authentication is ON for your account.": "A autenticação de dois fatores está ATIVADA na sua conta.", "Two-factor authentication is off. Turn it on to protect your room with an authenticator app.": "A autenticação de dois fatores está desativada. Ative-a para proteger sua sala com um aplicativo autenticador.", "Turn on": "Ativar", "Turn off": "Desativar", "Enter the six-digit code from your authenticator app to finish signing in.": "Informe o código de seis dígitos do seu aplicativo autenticador para concluir o acesso.", "Verify": "Verificar", "No authenticator is set up on this account.": "Nenhum autenticador está configurado nesta conta.", "For your security you will be signed out soon after a period of inactivity.": "Para sua segurança, sua sessão será encerrada em breve após um período de inatividade.", "Stay signed in": "Continuar conectado", "Download a copy of your signed confidentiality agreement": "Baixar uma cópia do seu acordo de confidencialidade assinado", "No signed agreement is on record yet.": "Ainda não há um acordo assinado registrado.", "Your access has ended": "Seu acesso terminou", "The access period for this room has ended. Please write to enquiries@marlokglobal.com.": "O período de acesso a esta sala terminou. Escreva para enquiries@marlokglobal.com.", "This room has been archived": "Esta sala foi arquivada", "The engagement recorded in this room has closed and the room is now read-only in the Office archive. If you need anything from it, write to enquiries@marlokglobal.com or call (754) 202-8477.": "O trabalho registrado nesta sala foi concluído e a sala agora é somente leitura no arquivo do Gabinete. Se precisar de algo dela, escreva para enquiries@marlokglobal.com ou ligue para (754) 202-8477.", "Search documents": "Pesquisar documentos", "Only new / updated": "Somente novos / atualizados", "Add documents": "Adicionar documentos", "…or a whole folder": "…ou uma pasta inteira", "Notes on": "Notas sobre", "Page (optional)": "Página (opcional)", "Your note": "Sua nota", "Add note": "Adicionar nota", "No notes yet.": "Ainda não há notas.", "Page": "Página", "Resolved": "Resolvido", "Mark resolved": "Marcar como resolvido", "Notifications": "Notificações", "No notifications yet.": "Ainda não há notificações.", "Mark all as read": "Marcar tudo como lido", "Open document": "Abrir documento", "New document:": "Novo documento:", "Updated document:": "Documento atualizado:", "New message in the room": "Nova mensagem na sala", "Room access expires in": "O acesso à sala expira em", "days": "dias", "New": "Novo", "Ask": "Perguntar", "Notes": "Notas", "Replace": "Substituir", "Versions": "Versões", "Earlier versions of": "Versões anteriores de", "What changed in this version? (one line, shown to the client)": "O que mudou nesta versão? (uma linha, visível para o cliente)", "Delete this document?": "Excluir este documento?", "Releases": "Publicação em", "Expired": "Expirou em", "Uploading…": "Enviando…", "Indexing for search…": "Indexando para pesquisa…", "Failed": "Falhou", "Done": "Concluído", "Waiting": "Aguardando", "Updated to version": "Atualizado para a versão", "Some files failed:": "Alguns arquivos falharam:", "Question about": "Pergunta sobre", "a document": "um documento", "Answered": "Respondida", "Closed": "Fechada", "Open": "Aberta", "Mark answered": "Marcar como respondida", "Close question": "Fechar pergunta", "Reopen": "Reabrir", "Edit": "Editar", "edited": "editado", "Asking about:": "Pergunta sobre:", "Export questions & answers (CSV)": "Exportar perguntas e respostas (CSV)", "Client": "Cliente", "Select a cell to see its formula.": "Selecione uma célula para ver sua fórmula.", "Formula view is off in this room.": "A visualização de fórmulas está desativada nesta sala.", "This document has not been released yet.": "Este documento ainda não foi liberado.", "This document is no longer available.": "Este documento não está mais disponível.", "Redact": "Tarjar", "Drag a black box over each part to hide. When you burn the redaction in, the pages are rebuilt as images — the hidden text is destroyed, not covered. The redacted copy becomes the current version; the original stays visible to the Office only, as an earlier version.": "Arraste uma caixa preta sobre cada parte a ocultar. Ao aplicar a tarja, as páginas são reconstruídas como imagens — o texto oculto é destruído, não coberto. A cópia tarjada torna-se a versão atual; o original permanece visível apenas para o Gabinete, como versão anterior.", "Burn in redaction": "Aplicar tarja", "Cancel": "Cancelar", "Draw at least one box first.": "Desenhe pelo menos uma caixa primeiro.", "Burning in…": "Aplicando…", "Done — the redacted copy is now the current version.": "Concluído — a cópia tarjada é agora a versão atual.", "Upload failed.": "O envio falhou.", "Could not load the document for redaction.": "Não foi possível carregar o documento para tarjar.", "Edit your message": "Edite sua mensagem"}, "ar": {"Forgot your password?": "هل نسيت كلمة المرور؟", "Enter your email above first.": "أدخل بريدك الإلكتروني أعلاه أولاً.", "If that email has a room, a reset link is on its way. Check your spam folder too.": "إذا كان لهذا البريد غرفة، فإن رابط إعادة التعيين في طريقه إليك. تحقق أيضاً من مجلد البريد غير المرغوب فيه.", "How to enter your room": "كيفية دخول غرفتك", "Draw your signature": "ارسم توقيعك", "Clear signature": "مسح التوقيع", "Please draw your signature in the box.": "يرجى رسم توقيعك في المربع.", "Security & notifications": "الأمان والإشعارات", "Two-factor authentication": "المصادقة الثنائية", "Code": "الرمز", "Verify & enable": "تحقق وفعّل", "Email notifications": "إشعارات البريد الإلكتروني", "Send me room activity by email": "أرسل لي نشاط الغرفة بالبريد الإلكتروني", "Immediately": "فوراً", "Once a day (digest)": "مرة واحدة في اليوم (ملخص)", "Never": "أبداً", "Saved.": "تم الحفظ.", "Turn on": "تفعيل", "Turn off": "إيقاف", "Verify": "تحقق", "Stay signed in": "البقاء مسجلاً", "Your access has ended": "انتهى وصولك", "This room has been archived": "تمت أرشفة هذه الغرفة", "Search documents": "بحث في المستندات", "Only new / updated": "الجديد / المحدث فقط", "Add documents": "إضافة مستندات", "…or a whole folder": "…أو مجلد كامل", "Notes on": "ملاحظات على", "Page (optional)": "الصفحة (اختياري)", "Your note": "ملاحظتك", "Add note": "إضافة ملاحظة", "No notes yet.": "لا ملاحظات بعد.", "Page": "الصفحة", "Resolved": "تم الحل", "Mark resolved": "وضع علامة تم الحل", "Notifications": "الإشعارات", "No notifications yet.": "لا إشعارات بعد.", "Mark all as read": "وضع علامة مقروء على الكل", "Open document": "افتح المستند", "New document:": "مستند جديد:", "Updated document:": "مستند محدّث:", "New message in the room": "رسالة جديدة في الغرفة", "Room access expires in": "ينتهي الوصول إلى الغرفة خلال", "days": "أيام", "New": "جديد", "Ask": "اسأل", "Notes": "ملاحظات", "Replace": "استبدال", "Versions": "الإصدارات", "Delete this document?": "حذف هذا المستند؟", "Uploading…": "جارٍ الرفع…", "Failed": "فشل", "Done": "تم", "Waiting": "في الانتظار", "Question about": "سؤال حول", "a document": "مستند", "Answered": "تمت الإجابة", "Closed": "مغلق", "Open": "مفتوح", "Mark answered": "وضع علامة تمت الإجابة", "Close question": "إغلاق السؤال", "Reopen": "إعادة فتح", "Edit": "تحرير", "edited": "تم التحرير", "Asking about:": "سؤال حول:", "Export questions & answers (CSV)": "تصدير الأسئلة والأجوبة (CSV)", "Client": "العميل", "Cancel": "إلغاء", "Edit your message": "حرّر رسالتك"}, "id": {"Forgot your password?": "Lupa kata sandi Anda?", "Enter your email above first.": "Masukkan email Anda di atas terlebih dahulu.", "If that email has a room, a reset link is on its way. Check your spam folder too.": "Jika email tersebut memiliki ruang, tautan pengaturan ulang sedang dikirim. Periksa juga folder spam Anda.", "How to enter your room": "Cara masuk ke ruang Anda", "Draw your signature": "Gambar tanda tangan Anda", "Clear signature": "Hapus tanda tangan", "Please draw your signature in the box.": "Gambarlah tanda tangan Anda di dalam kotak.", "Security & notifications": "Keamanan & notifikasi", "Two-factor authentication": "Autentikasi dua faktor", "Code": "Kode", "Verify & enable": "Verifikasi & aktifkan", "Email notifications": "Notifikasi email", "Send me room activity by email": "Kirimkan aktivitas ruang kepada saya melalui email", "Immediately": "Segera", "Once a day (digest)": "Sekali sehari (ringkasan)", "Never": "Tidak pernah", "Saved.": "Tersimpan.", "Turn on": "Aktifkan", "Turn off": "Nonaktifkan", "Verify": "Verifikasi", "Stay signed in": "Tetap masuk", "Your access has ended": "Akses Anda telah berakhir", "This room has been archived": "Ruang ini telah diarsipkan", "Search documents": "Cari dokumen", "Only new / updated": "Hanya baru / diperbarui", "Add documents": "Tambah dokumen", "…or a whole folder": "…atau satu folder penuh", "Notes on": "Catatan tentang", "Page (optional)": "Halaman (opsional)", "Your note": "Catatan Anda", "Add note": "Tambah catatan", "No notes yet.": "Belum ada catatan.", "Page": "Halaman", "Resolved": "Selesai", "Mark resolved": "Tandai selesai", "Notifications": "Notifikasi", "No notifications yet.": "Belum ada notifikasi.", "Mark all as read": "Tandai semua sebagai dibaca", "Open document": "Buka dokumen", "New document:": "Dokumen baru:", "Updated document:": "Dokumen diperbarui:", "New message in the room": "Pesan baru di ruang", "Room access expires in": "Akses ruang berakhir dalam", "days": "hari", "New": "Baru", "Ask": "Tanya", "Notes": "Catatan", "Replace": "Ganti", "Versions": "Versi", "Delete this document?": "Hapus dokumen ini?", "Uploading…": "Mengunggah…", "Failed": "Gagal", "Done": "Selesai", "Waiting": "Menunggu", "Question about": "Pertanyaan tentang", "a document": "sebuah dokumen", "Answered": "Terjawab", "Closed": "Ditutup", "Open": "Terbuka", "Mark answered": "Tandai terjawab", "Close question": "Tutup pertanyaan", "Reopen": "Buka kembali", "Edit": "Edit", "edited": "diedit", "Asking about:": "Bertanya tentang:", "Export questions & answers (CSV)": "Ekspor pertanyaan & jawaban (CSV)", "Client": "Klien", "Cancel": "Batal", "Edit your message": "Edit pesan Anda"}, "zh": {"Forgot your password?": "忘记密码？", "Enter your email above first.": "请先在上方输入您的电子邮件。", "If that email has a room, a reset link is on its way. Check your spam folder too.": "如果该电子邮件拥有专属空间，重置链接正在发送中。也请检查您的垃圾邮件文件夹。", "How to enter your room": "如何进入您的专属空间", "Draw your signature": "绘制您的签名", "Clear signature": "清除签名", "Please draw your signature in the box.": "请在框内绘制您的签名。", "Security & notifications": "安全与通知", "Two-factor authentication": "双重身份验证", "Code": "验证码", "Verify & enable": "验证并启用", "Email notifications": "电子邮件通知", "Send me room activity by email": "通过电子邮件向我发送空间动态", "Immediately": "立即", "Once a day (digest)": "每天一次（摘要）", "Never": "从不", "Saved.": "已保存。", "Turn on": "开启", "Turn off": "关闭", "Verify": "验证", "Stay signed in": "保持登录", "Your access has ended": "您的访问权限已结束", "This room has been archived": "此空间已归档", "Search documents": "搜索文件", "Only new / updated": "仅新的/已更新的", "Add documents": "添加文件", "…or a whole folder": "…或整个文件夹", "Notes on": "关于以下文件的备注", "Page (optional)": "页码（可选）", "Your note": "您的备注", "Add note": "添加备注", "No notes yet.": "尚无备注。", "Page": "页", "Resolved": "已解决", "Mark resolved": "标记为已解决", "Notifications": "通知", "No notifications yet.": "尚无通知。", "Mark all as read": "全部标记为已读", "Open document": "打开文件", "New document:": "新文件：", "Updated document:": "已更新文件：", "New message in the room": "空间内有新消息", "Room access expires in": "空间访问权限将在以下时间后到期", "days": "天", "New": "新", "Ask": "提问", "Notes": "备注", "Replace": "替换", "Versions": "版本", "Delete this document?": "删除此文件？", "Uploading…": "上传中…", "Failed": "失败", "Done": "完成", "Waiting": "等待中", "Question about": "关于以下文件的问题", "a document": "一份文件", "Answered": "已回答", "Closed": "已关闭", "Open": "开放", "Mark answered": "标记为已回答", "Close question": "关闭问题", "Reopen": "重新打开", "Edit": "编辑", "edited": "已编辑", "Asking about:": "提问对象：", "Export questions & answers (CSV)": "导出问答 (CSV)", "Client": "客户", "Cancel": "取消", "Edit your message": "编辑您的消息"}};
+for (const L in I18N_V7) { PORTAL_I18N[L] = Object.assign(PORTAL_I18N[L] || {}, I18N_V7[L]); }
+
+const I18N_V7B = {"ar": {"Office of the Principal — Miami Beach. The Office answers enquiries within one business day, Monday to Friday. For help entering your room, write to enquiries@marlokglobal.com or call (754) 202-8477.": "مكتب الأصيل — Miami Beach. يرد المكتب على الاستفسارات خلال يوم عمل واحد، من الاثنين إلى الجمعة. للمساعدة في دخول غرفتك، راسل enquiries@marlokglobal.com أو اتصل بـ (754) 202-8477.", "1. Enter the email address and the password the Office gave you, exactly as given. 2. On your first visit you will be asked to read and sign a confidentiality agreement — scroll to the end, type your full legal name, draw your signature and sign. 3. If the sign-in email or a password message does not arrive, check your spam or junk folder for a message from Marlok or Supabase before writing to the Office. 4. If your password is lost, use \"Forgot your password?\" above — a reset link will be emailed to you.": "1. أدخل عنوان البريد الإلكتروني وكلمة المرور التي أعطاك إياها المكتب، تماماً كما أُعطيا لك. 2. في زيارتك الأولى سيُطلب منك قراءة اتفاقية سرية وتوقيعها — مرّر إلى النهاية، واكتب اسمك القانوني الكامل، وارسم توقيعك ووقّع. 3. إذا لم يصلك بريد الدخول أو رسالة كلمة المرور، تحقق من مجلد البريد غير المرغوب فيه بحثاً عن رسالة من Marlok أو Supabase قبل مراسلة المكتب. 4. إذا فقدت كلمة المرور، استخدم «هل نسيت كلمة المرور؟» أعلاه — سيُرسل إليك رابط إعادة تعيين بالبريد الإلكتروني.", "The access period for this room has ended. Please write to enquiries@marlokglobal.com.": "انتهت فترة الوصول إلى هذه الغرفة. يرجى مراسلة enquiries@marlokglobal.com.", "The engagement recorded in this room has closed and the room is now read-only in the Office archive. If you need anything from it, write to enquiries@marlokglobal.com or call (754) 202-8477.": "أُغلق العمل المسجل في هذه الغرفة وأصبحت الآن للقراءة فقط في أرشيف المكتب. إذا احتجت أي شيء منها، راسل enquiries@marlokglobal.com أو اتصل بـ (754) 202-8477.", "Download a copy of your signed confidentiality agreement": "تنزيل نسخة من اتفاقية السرية الموقعة", "For your security you will be signed out soon after a period of inactivity.": "لأمانك، سيتم تسجيل خروجك قريباً بعد فترة من عدم النشاط."}, "id": {"Office of the Principal — Miami Beach. The Office answers enquiries within one business day, Monday to Friday. For help entering your room, write to enquiries@marlokglobal.com or call (754) 202-8477.": "Kantor Principal — Miami Beach. Kantor menjawab pertanyaan dalam satu hari kerja, Senin sampai Jumat. Untuk bantuan masuk ke ruang Anda, tulis ke enquiries@marlokglobal.com atau telepon (754) 202-8477.", "1. Enter the email address and the password the Office gave you, exactly as given. 2. On your first visit you will be asked to read and sign a confidentiality agreement — scroll to the end, type your full legal name, draw your signature and sign. 3. If the sign-in email or a password message does not arrive, check your spam or junk folder for a message from Marlok or Supabase before writing to the Office. 4. If your password is lost, use \"Forgot your password?\" above — a reset link will be emailed to you.": "1. Masukkan alamat email dan kata sandi yang diberikan Kantor kepada Anda, persis seperti yang diberikan. 2. Pada kunjungan pertama, Anda akan diminta membaca dan menandatangani perjanjian kerahasiaan — gulir ke akhir, ketik nama legal lengkap Anda, gambar tanda tangan Anda, lalu tandatangani. 3. Jika email masuk atau pesan kata sandi tidak tiba, periksa folder spam atau sampah Anda untuk pesan dari Marlok atau Supabase sebelum menulis ke Kantor. 4. Jika kata sandi Anda hilang, gunakan «Lupa kata sandi Anda?» di atas — tautan pengaturan ulang akan dikirim melalui email.", "The access period for this room has ended. Please write to enquiries@marlokglobal.com.": "Masa akses ke ruang ini telah berakhir. Silakan tulis ke enquiries@marlokglobal.com.", "The engagement recorded in this room has closed and the room is now read-only in the Office archive. If you need anything from it, write to enquiries@marlokglobal.com or call (754) 202-8477.": "Pekerjaan yang tercatat di ruang ini telah selesai dan ruang ini sekarang hanya-baca di arsip Kantor. Jika Anda memerlukan sesuatu darinya, tulis ke enquiries@marlokglobal.com atau telepon (754) 202-8477.", "Download a copy of your signed confidentiality agreement": "Unduh salinan perjanjian kerahasiaan Anda yang telah ditandatangani", "For your security you will be signed out soon after a period of inactivity.": "Demi keamanan Anda, Anda akan dikeluarkan segera setelah beberapa saat tidak aktif."}, "zh": {"Office of the Principal — Miami Beach. The Office answers enquiries within one business day, Monday to Friday. For help entering your room, write to enquiries@marlokglobal.com or call (754) 202-8477.": "负责人办公室 — Miami Beach。办公室在周一至周五的一个工作日内回复咨询。如需帮助进入您的专属空间，请写信至 enquiries@marlokglobal.com 或致电 (754) 202-8477。", "1. Enter the email address and the password the Office gave you, exactly as given. 2. On your first visit you will be asked to read and sign a confidentiality agreement — scroll to the end, type your full legal name, draw your signature and sign. 3. If the sign-in email or a password message does not arrive, check your spam or junk folder for a message from Marlok or Supabase before writing to the Office. 4. If your password is lost, use \"Forgot your password?\" above — a reset link will be emailed to you.": "1. 输入办公室给您的电子邮件地址和密码，必须与提供的内容完全一致。2. 首次访问时，系统会要求您阅读并签署保密协议——滚动至末尾，输入您的完整法定姓名，绘制您的签名并签署。3. 如果登录电子邮件或密码消息未送达，请先在垃圾邮件文件夹中查找来自 Marlok 或 Supabase 的消息，再联系办公室。4. 如果密码丢失，请使用上方的“忘记密码？”——重置链接将通过电子邮件发送给您。", "The access period for this room has ended. Please write to enquiries@marlokglobal.com.": "此空间的访问期限已结束。请写信至 enquiries@marlokglobal.com。", "The engagement recorded in this room has closed and the room is now read-only in the Office archive. If you need anything from it, write to enquiries@marlokglobal.com or call (754) 202-8477.": "此空间记录的业务已经结束，该空间现为办公室档案中的只读状态。如果您需要其中的任何内容，请写信至 enquiries@marlokglobal.com 或致电 (754) 202-8477。", "Download a copy of your signed confidentiality agreement": "下载您已签署的保密协议副本", "For your security you will be signed out soon after a period of inactivity.": "为了您的安全，在一段时间无操作后，系统将很快为您退出登录。"}};
+for (const L in I18N_V7B) { PORTAL_I18N[L] = Object.assign(PORTAL_I18N[L] || {}, I18N_V7B[L]); }
 let curLang = "en";
 function T(en) { const d = PORTAL_I18N[curLang] || {}; return d[en] || en; }
 const i18nEls = [];
@@ -346,10 +499,29 @@ function setLang(lang) {
 document.querySelectorAll("#langBar a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); setLang(a.dataset.lang); }));
 $("signOut").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
 
+if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/sw.js"); } catch (e) {} }
+
 sb.auth.onAuthStateChange(async (_evt, session) => {
   if (session && session.user) { me = session.user; await gateThenEnter(); }
   else { me = null; $("authView").classList.remove("hidden"); $("appView").classList.add("hidden"); $("whoami").textContent = ""; }
 });
+
+/* ---------- session timeout (30 min idle, warning at 25) ---------- */
+let lastAct = Date.now(), sessionTimer = null;
+["click", "keydown", "scroll", "touchstart"].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); const w = $("sessionWarn"); if (w) w.classList.add("hidden"); }, { passive: true }));
+function startSessionWatch() {
+  if (sessionTimer) return;
+  sessionTimer = setInterval(async () => {
+    if (!me) return;
+    const idle = Date.now() - lastAct;
+    if (idle > 25 * 60 * 1000 && idle <= 30 * 60 * 1000) $("sessionWarn").classList.remove("hidden");
+    if (idle > 30 * 60 * 1000) {
+      try { const on = document.querySelector(".tabs a.on"); sessionStorage.setItem("mlk_return", on ? on.dataset.tab : "overview"); } catch (e) {}
+      await sb.auth.signOut(); location.reload();
+    }
+  }, 30000);
+}
+$("sessionStay").addEventListener("click", e => { e.preventDefault(); lastAct = Date.now(); $("sessionWarn").classList.add("hidden"); });
 
 /* ---------- app ---------- */
 async function enterApp() {
@@ -363,8 +535,23 @@ async function enterApp() {
     $("mattersList").innerHTML = "";
     return;
   }
+  if (myRow.archived_at && !myRow.is_admin) {
+    $("appView").classList.add("hidden"); $("archivedView").classList.remove("hidden");
+    $("whoami").textContent = me.email; return;
+  }
+  prevVisit = myRow.last_visit_at ? new Date(myRow.last_visit_at).getTime() : 0;
+  sb.from("clients").update({ last_visit_at: new Date().toISOString() }).eq("id", me.id);
+  startSessionWatch(); loadNotifs(); maybeExpiryReminders(myRow);
+  try { const rt = sessionStorage.getItem("mlk_return"); if (rt) { sessionStorage.removeItem("mlk_return"); const a = document.querySelector('.tabs a[data-tab="' + rt + '"]'); if (a) a.click(); } } catch (e) {}
   const isAdmin = !!myRow.is_admin;
   $("clientsTab").classList.toggle("hidden", !isAdmin);
+  if (myRow.access_expires_at && !isAdmin && Date.now() > new Date(myRow.access_expires_at).getTime()) {
+    $("roomTitle").textContent = T("Your access has ended");
+    $("roomSub").textContent = T("The access period for this room has ended. Please write to enquiries@marlokglobal.com.");
+    $("mattersList").innerHTML = ""; $("docsList").innerHTML = ""; $("msgList").innerHTML = "";
+    document.querySelector(".tabs").style.display = "none";
+    return;
+  }
   $("roomLabel").textContent = isAdmin ? T("Office view — your room") : T("Your room");
   $("roomTitle").textContent = myRow.display_name ? T("Welcome") + ", " + myRow.display_name : T("Welcome");
   $("roomSub").textContent = myRow.company || "";
@@ -377,7 +564,8 @@ async function enterApp() {
 document.querySelectorAll(".tabs a[data-tab]").forEach(a => a.addEventListener("click", () => {
   document.querySelectorAll(".tabs a[data-tab]").forEach(x => x.classList.remove("on"));
   a.classList.add("on");
-  ["overview","documents","messages","clients"].forEach(t => $("tab-"+t).classList.toggle("hidden", t !== a.dataset.tab));
+  ["overview","documents","messages","notifications","clients"].forEach(t => $("tab-"+t).classList.toggle("hidden", t !== a.dataset.tab));
+  if (a.dataset.tab === "notifications") loadNotifs();
 }));
 
 /* ---------- matters ---------- */
@@ -394,54 +582,496 @@ async function loadMatters(clientId, el, admin) {
 }
 
 /* ---------- documents ---------- */
-async function uploadDoc(clientId, fileInput, errEl, listEl, admin) {
+/* ---------- documents v7 ---------- */
+let roomDocs = {};       // clientId -> [doc rows]
+let roomMeta = {};       // clientId -> clients row (index lock, formulas)
+let docFilter = { q: "", newOnly: false };
+async function getRoomMeta(clientId) {
+  if (roomMeta[clientId]) return roomMeta[clientId];
+  const { data } = await sb.from("clients").select("*").eq("id", clientId).maybeSingle();
+  roomMeta[clientId] = data || {};
+  return roomMeta[clientId];
+}
+function nextIndex(clientId) {
+  const nums = (roomDocs[clientId] || []).map(d => parseInt(d.index_no, 10)).filter(n => !isNaN(n));
+  return String((nums.length ? Math.max(...nums) : 0) + 1);
+}
+async function extractText(file) {
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  try {
+    if (ext === "txt" || ext === "csv") return (await file.text()).slice(0, 80000);
+    if (ext === "rtf") return rtfToText(await file.text()).slice(0, 80000);
+    const buf = await file.arrayBuffer();
+    if (ext === "docx") {
+      const m = await import("https://esm.sh/mammoth@1.8.0");
+      const out = await m.extractRawText({ arrayBuffer: buf });
+      return (out.value || "").slice(0, 80000);
+    }
+    if (ext === "xlsx" || ext === "xls") {
+      const X = await import("https://esm.sh/xlsx@0.18.5");
+      const wb = X.read(buf);
+      return wb.SheetNames.map(n => X.utils.sheet_to_csv(wb.Sheets[n])).join("\n").slice(0, 80000);
+    }
+    if (ext === "pptx" || ext === "odt" || ext === "ods" || ext === "odp") {
+      const JSZip = (await import("https://esm.sh/jszip@3.10.1")).default;
+      const zip = await JSZip.loadAsync(buf);
+      let names = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+      if (!names.length && zip.files["content.xml"]) names = ["content.xml"];
+      let text = "";
+      for (const n of names) {
+        const xml = await zip.files[n].async("text");
+        text += xml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") + "\n";
+      }
+      return text.slice(0, 80000);
+    }
+    if (ext === "pdf") {
+      const pdfjs = await import("https://esm.sh/pdfjs-dist@4.2.67");
+      pdfjs.GlobalWorkerOptions.workerSrc = "https://esm.sh/pdfjs-dist@4.2.67/build/pdf.worker.mjs";
+      const pdf = await pdfjs.getDocument({ data: buf }).promise;
+      let text = "";
+      for (let p = 1; p <= Math.min(pdf.numPages, 30); p++) {
+        const page = await pdf.getPage(p);
+        const tc = await page.getTextContent();
+        text += tc.items.map(i => i.str).join(" ") + "\n";
+      }
+      return text.slice(0, 80000);
+    }
+    if (["png", "jpg", "jpeg"].includes(ext)) {
+      const Tesseract = (await import("https://esm.sh/tesseract.js@5.0.5")).default;
+      const res = await Tesseract.recognize(file, "eng");
+      return (res.data.text || "").slice(0, 80000);
+    }
+  } catch (e) { /* extraction is best-effort; search still works by name */ }
+  return "";
+}
+async function uploadWarnings(file) {
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  const warns = [];
+  try {
+    if (ext === "xlsx" || ext === "xls") {
+      const X = await import("https://esm.sh/xlsx@0.18.5");
+      const wb = X.read(await file.arrayBuffer());
+      const hidden = (wb.Workbook?.Sheets || []).filter(s => s.Hidden).map(s => s.name);
+      if (hidden.length) warns.push("Hidden sheet(s): " + hidden.join(", "));
+    }
+  } catch (e) {}
+  return warns.join("; ");
+}
+async function notifyRoom(clientId, kind, payload) {
+  try { await sb.from("notify_events").insert({ client_id: clientId, kind, payload: { ...payload, actor_id: me.id } }); } catch (e) {}
+}
+async function uploadOne(clientId, file, statusEl) {
+  const set = t => { if (statusEl) statusEl.textContent = t; };
+  const existing = (roomDocs[clientId] || []).find(d => d.name === file.name);
+  const path = clientId + "/" + Date.now() + "-" + file.name.replace(/[^\w.\-]+/g, "_");
+  set(T("Uploading…"));
+  const up = await sb.storage.from("client-files").upload(path, file);
+  if (up.error) { set(T("Failed") + ": " + up.error.message); return false; }
+  set(T("Indexing for search…"));
+  const [text, warns] = await Promise.all([extractText(file), uploadWarnings(file)]);
+  if (existing) {
+    const priors = Array.isArray(existing.prior_paths) ? existing.prior_paths : [];
+    const { error } = await sb.from("documents").update({
+      storage_path: path, size_bytes: file.size, uploaded_by: me.id,
+      prior_paths: [...priors, existing.storage_path],
+      version: (existing.version || 1) + 1, updated_at: new Date().toISOString(),
+      search_text: text, upload_warnings: warns,
+    }).eq("id", existing.id);
+    if (error) { set(T("Failed") + ": " + error.message); return false; }
+    set(T("Updated to version") + " " + ((existing.version || 1) + 1) + (warns ? " — " + warns : ""));
+    notifyRoom(clientId, "doc_replaced", { doc_id: existing.id, doc_name: file.name });
+    return true;
+  }
+  const meta = await getRoomMeta(clientId);
+  const ins = await sb.from("documents").insert({
+    client_id: clientId, name: file.name, storage_path: path, size_bytes: file.size,
+    uploaded_by: me.id, index_no: nextIndex(clientId), search_text: text, upload_warnings: warns,
+  }).select("id").single();
+  if (ins.error) { set(T("Failed") + ": " + ins.error.message); return false; }
+  set(T("Done") + (warns ? " — " + warns : ""));
+  notifyRoom(clientId, "doc_new", { doc_id: ins.data.id, doc_name: file.name });
+  return true;
+}
+async function uploadFiles(clientId, files, errEl, listEl, progressEl) {
   errEl.textContent = "";
-  const f = fileInput.files[0]; if (!f) { errEl.textContent = T("Choose a file first."); return; }
-  const path = clientId + "/" + Date.now() + "-" + f.name.replace(/[^\w.\-]+/g, "_");
-  const up = await sb.storage.from("client-files").upload(path, f);
-  if (up.error) { errEl.textContent = up.error.message; return; }
-  const ins = await sb.from("documents").insert({ client_id: clientId, name: f.name, storage_path: path, size_bytes: f.size, uploaded_by: me.id });
-  if (ins.error) { errEl.textContent = ins.error.message; return; }
-  fileInput.value = ""; loadDocs(clientId, listEl, !admin ? true : true);
+  if (!files.length) { errEl.textContent = T("Choose a file first."); return; }
+  await loadDocsData(clientId);
+  if (progressEl) progressEl.innerHTML = "";
+  const failed = [];
+  for (const f of files) {
+    let row = null;
+    if (progressEl) {
+      row = document.createElement("div"); row.className = "prow";
+      row.innerHTML = "<span>" + esc(f.name) + '</span><span class="st">' + T("Waiting") + "</span>";
+      progressEl.appendChild(row);
+    }
+    const ok = await uploadOne(clientId, f, row ? row.querySelector(".st") : null);
+    if (!ok) failed.push(f.name);
+  }
+  if (failed.length) errEl.textContent = T("Some files failed:") + " " + failed.join(", ");
+  loadDocs(clientId, listEl, true);
+}
+async function uploadDoc(clientId, fileInput, errEl, listEl, admin) {
+  await uploadFiles(clientId, Array.from(fileInput.files || []), errEl, listEl, $("upProgress"));
+  fileInput.value = "";
+}
+async function loadDocsData(clientId) {
+  const { data } = await sb.from("documents").select("*").eq("client_id", clientId).order("created_at", { ascending: true });
+  roomDocs[clientId] = data || [];
+  return roomDocs[clientId];
 }
 async function loadDocs(clientId, el, canDelete) {
-  const { data, error } = await sb.from("documents").select("*").eq("client_id", clientId).order("created_at", { ascending:false });
-  if (error) { el.innerHTML = '<p class="err">'+esc(error.message)+"</p>"; return; }
-  if (!data.length) { el.innerHTML = '<p class="small">' + T('No documents yet.') + '</p>'; return; }
-  el.innerHTML = "<table><tr><th>" + T("Document") + "</th><th>" + T("Size") + "</th><th>" + T("Added") + "</th><th></th></tr>" +
-    data.map(d => "<tr><td>"+esc(d.name)+"</td><td class='small'>"+fmtSize(d.size_bytes)+"</td><td class='small'>"+fmtDate(d.created_at)+"</td>"+
-      '<td><button class="quiet" data-view="'+d.id+'" data-name="'+esc(d.name)+'">' + T("View") + '</button> '+
-      ((myRow && myRow.is_admin) ? '<button class="quiet" data-dl="'+esc(d.storage_path)+'">' + T("Download") + '</button> ' : "")+
-      (canDelete ? '<button class="quiet danger" data-del-doc="'+d.id+'" data-path="'+esc(d.storage_path)+'">' + T("Delete") + '</button>' : "")+"</td></tr>").join("") + "</table>";
-  el.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => openViewer(b.dataset.view, b.dataset.name)));
+  const { error } = await loadDocsData(clientId).then(() => ({}), e => ({ error: e }));
+  if (error) { el.innerHTML = '<p class="err">' + esc(error.message) + "</p>"; return; }
+  renderDocs(clientId, el, canDelete);
+}
+function docBadges(d) {
+  let b = "";
+  if ((d.version || 1) > 1) b += '<span class="badge grey">v' + d.version + "</span>";
+  if (prevVisit && new Date(d.created_at).getTime() > prevVisit) b += '<span class="badge">' + T("New") + "</span>";
+  else if (prevVisit && d.updated_at && new Date(d.updated_at).getTime() > prevVisit && d.updated_at !== d.created_at) b += '<span class="badge">' + T("Updated") + "</span>";
+  return b;
+}
+function renderDocs(clientId, el, canDelete) {
+  let data = (roomDocs[clientId] || []).slice().sort((a, b) => (parseInt(a.index_no, 10) || 9999) - (parseInt(b.index_no, 10) || 9999));
+  const q = docFilter.q.trim().toLowerCase();
+  if (q) data = data.filter(d => d.name.toLowerCase().includes(q) || (d.search_text || "").toLowerCase().includes(q));
+  if (docFilter.newOnly) data = data.filter(d => prevVisit && (new Date(d.created_at).getTime() > prevVisit || (d.updated_at && new Date(d.updated_at).getTime() > prevVisit)));
+  if (!data.length) { el.innerHTML = '<p class="small">' + T('No documents yet.') + "</p>"; return; }
+  const isAdmin = !!(myRow && myRow.is_admin);
+  el.innerHTML = "<table><tr><th>#</th><th>" + T("Document") + "</th><th>" + T("Size") + "</th><th>" + T("Added") + "</th><th></th></tr>" +
+    data.map(d => {
+      const staged = d.released_at && new Date(d.released_at).getTime() > Date.now();
+      const expired = d.expires_at && new Date(d.expires_at).getTime() < Date.now();
+      return "<tr><td class='small'>" + esc(d.index_no || "") + "</td><td>" + esc(d.name) + docBadges(d) +
+        (d.change_note ? "<br><span class='small'>" + esc(d.change_note) + "</span>" : "") +
+        (d.upload_warnings ? "<br><span class='small' style='color:#9a3b2e'>⚠ " + esc(d.upload_warnings) + "</span>" : "") +
+        (staged ? "<br><span class='small'>" + T("Releases") + " " + fmtDate(d.released_at) + "</span>" : "") +
+        (expired ? "<br><span class='small'>" + T("Expired") + " " + fmtDate(d.expires_at) + "</span>" : "") +
+        "</td><td class='small'>" + fmtSize(d.size_bytes) + "</td><td class='small'>" + fmtDate(d.created_at) + "</td>" +
+        '<td style="white-space:nowrap"><button class="quiet" data-view="' + d.id + '" data-name="' + esc(d.name) + '">' + T("View") + '</button> ' +
+        '<button class="quiet" data-ask="' + d.id + '" data-name="' + esc(d.name) + '">' + T("Ask") + '</button> ' +
+        '<button class="quiet" data-notes="' + d.id + '" data-name="' + esc(d.name) + '">' + T("Notes") + '</button> ' +
+        '<button class="quiet" data-replace="' + d.id + '">' + T("Replace") + '</button> ' +
+        (isAdmin && /\.pdf$/i.test(d.name) ? '<button class="quiet" data-redact="' + d.id + '" data-name="' + esc(d.name) + '">' + T("Redact") + '</button> ' : "") +
+        (isAdmin && Array.isArray(d.prior_paths) && d.prior_paths.length ? '<button class="quiet" data-versions="' + d.id + '">' + T("Versions") + '</button> ' : "") +
+        (isAdmin ? '<button class="quiet" data-dl="' + esc(d.storage_path) + '">' + T("Download") + '</button> ' : "") +
+        (canDelete ? '<button class="quiet danger" data-del-doc="' + d.id + '" data-path="' + esc(d.storage_path) + '">' + T("Delete") + '</button>' : "") + "</td></tr>";
+    }).join("") + "</table>" + '<div id="versionsBox"></div>';
+  el.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => openViewer(b.dataset.view, b.dataset.name, undefined, clientId)));
   el.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", async () => {
     const { data: s, error } = await sb.storage.from("client-files").createSignedUrl(b.dataset.dl, 3600);
     if (!error && s) window.open(s.signedUrl, "_blank");
   }));
   el.querySelectorAll("[data-del-doc]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm(T("Delete this document?"))) return;
     await sb.storage.from("client-files").remove([b.dataset.path]);
     await sb.from("documents").delete().eq("id", b.dataset.delDoc);
     loadDocs(clientId, el, canDelete);
   }));
+  el.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => startDocQuestion(clientId, b.dataset.ask, b.dataset.name)));
+  el.querySelectorAll("[data-notes]").forEach(b => b.addEventListener("click", () => openAnnot(clientId, b.dataset.notes, b.dataset.name)));
+  el.querySelectorAll("[data-replace]").forEach(b => b.addEventListener("click", () => startReplace(clientId, b.dataset.replace, el, canDelete)));
+  el.querySelectorAll("[data-redact]").forEach(b => b.addEventListener("click", () => openRedact(clientId, b.dataset.redact, b.dataset.name)));
+  el.querySelectorAll("[data-versions]").forEach(b => b.addEventListener("click", () => showVersions(clientId, b.dataset.versions, el, canDelete)));
 }
-$("docUpload").addEventListener("click", () => uploadDoc(me.id, $("docFile"), $("docErr"), $("docsList"), false));
+function showVersions(clientId, docId, el, canDelete) {
+  const d = (roomDocs[clientId] || []).find(x => x.id === docId);
+  const box = el.querySelector("#versionsBox");
+  if (!d || !box) return;
+  const priors = Array.isArray(d.prior_paths) ? d.prior_paths : [];
+  box.innerHTML = '<div class="note"><p class="small" style="margin:0 0 .4rem">' + T("Earlier versions of") + " " + esc(d.name) + ' (Office only):</p>' +
+    priors.map((p, i) => '<p class="small" style="margin:.2rem 0">v' + (i + 1) + ' <button class="quiet" data-vview="' + esc(p) + '">' + T("View") + "</button></p>").join("") + "</div>";
+  box.querySelectorAll("[data-vview]").forEach(b => b.addEventListener("click", () => openViewer(docId, d.name, b.dataset.vview, clientId)));
+}
+let replaceCtx = null;
+function startReplace(clientId, docId, el, canDelete) {
+  replaceCtx = { clientId, docId, el, canDelete };
+  $("replaceFile").click();
+}
+async function doReplace(file) {
+  if (!replaceCtx || !file) return;
+  const { clientId, docId, el, canDelete } = replaceCtx; replaceCtx = null;
+  await loadDocsData(clientId);
+  const d = (roomDocs[clientId] || []).find(x => x.id === docId);
+  if (!d) return;
+  const note = prompt(T("What changed in this version? (one line, shown to the client)"), "") || "";
+  const renamed = new File([file], d.name, { type: file.type });
+  roomDocs[clientId] = roomDocs[clientId].filter(x => x.id !== docId);
+  roomDocs[clientId].push({ ...d });
+  const ok = await uploadOne(clientId, renamed, null);
+  if (ok) await sb.from("documents").update({ change_note: note }).eq("id", docId);
+  loadDocs(clientId, el, canDelete);
+}
+$("docUpload").addEventListener("click", async () => {
+  const files = [...Array.from($("docFile").files || []), ...Array.from($("docFolder").files || [])];
+  await uploadFiles(me.id, files, $("docErr"), $("docsList"), $("upProgress"));
+  $("docFile").value = ""; $("docFolder").value = "";
+});
+$("docSearch").addEventListener("input", () => { docFilter.q = $("docSearch").value; renderDocs(me.id, $("docsList"), true); });
+$("docNewOnly").addEventListener("change", () => { docFilter.newOnly = $("docNewOnly").checked; renderDocs(me.id, $("docsList"), true); });
+
+/* ---------- annotations ---------- */
+let annotCtx = null;
+function openAnnot(clientId, docId, name) {
+  annotCtx = { clientId, docId };
+  $("annotBox").classList.remove("hidden");
+  $("annotDocName").textContent = name;
+  loadAnnots();
+  $("annotBox").scrollIntoView({ behavior: "smooth" });
+}
+async function loadAnnots() {
+  if (!annotCtx) return;
+  const { data, error } = await sb.from("annotations").select("*").eq("document_id", annotCtx.docId).order("created_at", { ascending: true });
+  const el = $("annotList");
+  if (error) { el.innerHTML = '<p class="err">' + esc(error.message) + "</p>"; return; }
+  if (!data.length) { el.innerHTML = '<p class="small">' + T("No notes yet.") + "</p>"; return; }
+  el.innerHTML = data.map(a => '<div class="msg"><span class="who">' + esc(a.author_email) + "</span> " +
+    '<span class="when">' + fmtDate(a.created_at) + (a.page ? " · " + T("Page") + " " + a.page : "") + "</span>" +
+    (a.resolved ? ' <span class="status">' + T("Resolved") + "</span>" : "") +
+    '<p style="margin:.35rem 0 0">' + esc(a.body) + "</p>" +
+    (!a.resolved ? '<p style="margin:.3rem 0 0"><button class="quiet" data-resolve="' + a.id + '">' + T("Mark resolved") + "</button></p>" : "") + "</div>").join("");
+  el.querySelectorAll("[data-resolve]").forEach(b => b.addEventListener("click", async () => {
+    await sb.from("annotations").update({ resolved: true }).eq("id", b.dataset.resolve);
+    loadAnnots();
+  }));
+}
+$("annotAdd").addEventListener("click", async () => {
+  if (!annotCtx) return;
+  $("annotErr").textContent = "";
+  const body = $("annotBody").value.trim(); if (!body) return;
+  const { error } = await sb.from("annotations").insert({
+    document_id: annotCtx.docId, client_id: annotCtx.clientId,
+    author_id: me.id, author_email: me.email,
+    page: $("annotPage").value ? parseInt($("annotPage").value, 10) : null, body,
+  });
+  if (error) { $("annotErr").textContent = error.message; return; }
+  $("annotBody").value = ""; $("annotPage").value = "";
+  loadAnnots();
+});
 
 /* ---------- messages ---------- */
+/* ---------- messages + Q&A threads ---------- */
+let roomMsgs = {};
+let qaCtx = null;   // { clientId, docId, name } when asking about a document
+function startDocQuestion(clientId, docId, name) {
+  qaCtx = { clientId, docId, name };
+  if (clientId === me.id) {
+    document.querySelector('.tabs a[data-tab="messages"]').click();
+    $("qaContext").style.display = "";
+    $("qaContext").textContent = T("Asking about:") + " " + name;
+    $("msgBody").focus();
+  } else {
+    $("raBody").focus();
+    $("raErr").textContent = T("Asking about:") + " " + name;
+  }
+}
 async function loadMsgs(clientId, el) {
-  const { data, error } = await sb.from("messages").select("*").eq("client_id", clientId).order("created_at", { ascending:true });
-  if (error) { el.innerHTML = '<p class="err">'+esc(error.message)+"</p>"; return; }
-  if (!data.length) { el.innerHTML = '<p class="small">' + T('No messages yet.') + '</p>'; return; }
-  el.innerHTML = data.map(m => '<div class="msg"><span class="who">'+(m.sender_id === clientId ? T("You") : T("The Office"))+'</span> '+
-    '<span class="when">'+fmtDate(m.created_at)+'</span><p style="margin:.35rem 0 0">'+esc(m.body)+"</p></div>").join("");
+  const { data, error } = await sb.from("messages").select("*").eq("client_id", clientId).order("created_at", { ascending: true });
+  if (error) { el.innerHTML = '<p class="err">' + esc(error.message) + "</p>"; return; }
+  roomMsgs[clientId] = data || [];
+  if (!(roomDocs[clientId] || []).length) { try { await loadDocsData(clientId); } catch (e) {} }
+  renderMsgs(clientId, el);
+}
+function msgWho(m, clientId) {
+  if (m.sender_id === me.id) return T("You");
+  if (m.sender_id === clientId) return T("Client");
+  return T("The Office");
+}
+function msgHtml(m, clientId, canEdit) {
+  return '<div class="msg"><span class="who">' + msgWho(m, clientId) + '</span> ' +
+    '<span class="when">' + fmtDate(m.created_at) + (m.edited_at ? " · " + T("edited") : "") + '</span>' +
+    '<p style="margin:.35rem 0 0">' + esc(m.body) + "</p>" +
+    (canEdit ? '<p style="margin:.3rem 0 0"><button class="quiet" data-edit-msg="' + m.id + '">' + T("Edit") + "</button></p>" : "") + "</div>";
+}
+function renderMsgs(clientId, el) {
+  const data = roomMsgs[clientId] || [];
+  if (!data.length) { el.innerHTML = '<p class="small">' + T('No messages yet.') + "</p>"; return; }
+  const docName = id => { const d = (roomDocs[clientId] || []).find(x => x.id === id); return d ? d.name : T("a document"); };
+  const isAdmin = !!(myRow && myRow.is_admin);
+  let html = "";
+  const seen = new Set();
+  for (const m of data) {
+    if (m.doc_id) {
+      if (seen.has(m.doc_id)) continue;
+      seen.add(m.doc_id);
+      const thread = data.filter(x => x.doc_id === m.doc_id);
+      const head = thread[0];
+      const status = head.status || "open";
+      const statusLabel = status === "answered" ? T("Answered") : status === "closed" ? T("Closed") : T("Open");
+      html += '<div style="border-left:3px solid var(--bronze,#B08D57);padding-left:.8rem;margin:.9rem 0"><p class="status" style="margin:0">' +
+        T("Question about") + " " + esc(docName(m.doc_id)) + " — " + statusLabel + "</p>" +
+        thread.map(t => msgHtml(t, clientId, t.id === head.id && t.sender_id === me.id && status === "open")).join("") +
+        (isAdmin ? '<p style="margin:.2rem 0 0">' +
+          (status !== "answered" ? '<button class="quiet" data-qstatus="answered" data-head="' + head.id + '">' + T("Mark answered") + "</button> " : "") +
+          (status !== "closed" ? '<button class="quiet" data-qstatus="closed" data-head="' + head.id + '">' + T("Close question") + "</button> " : "") +
+          (status === "closed" ? '<button class="quiet" data-qstatus="open" data-head="' + head.id + '">' + T("Reopen") + "</button>" : "") + "</p>" : "") +
+        "</div>";
+    } else {
+      html += msgHtml(m, clientId, m.sender_id === me.id);
+    }
+  }
+  el.innerHTML = html;
+  el.querySelectorAll("[data-edit-msg]").forEach(b => b.addEventListener("click", async () => {
+    const m = (roomMsgs[clientId] || []).find(x => x.id === b.dataset.editMsg);
+    if (!m) return;
+    const v = prompt(T("Edit your message"), m.body);
+    if (v === null || !v.trim()) return;
+    const { error } = await sb.from("messages").update({ body: v.trim(), edited_at: new Date().toISOString() }).eq("id", m.id);
+    if (!error) loadMsgs(clientId, el);
+  }));
+  el.querySelectorAll("[data-qstatus]").forEach(b => b.addEventListener("click", async () => {
+    const { error } = await sb.from("messages").update({ status: b.dataset.qstatus }).eq("id", b.dataset.head);
+    if (!error) loadMsgs(clientId, el);
+  }));
 }
 async function sendMsg(clientId, bodyEl, errEl, listEl) {
   errEl.textContent = "";
   const body = bodyEl.value.trim(); if (!body) return;
-  const { error } = await sb.from("messages").insert({ client_id: clientId, sender_id: me.id, body });
+  const docId = qaCtx && qaCtx.clientId === clientId ? qaCtx.docId : null;
+  const { error } = await sb.from("messages").insert({ client_id: clientId, sender_id: me.id, body, doc_id: docId });
   if (error) { errEl.textContent = error.message; return; }
-  bodyEl.value = ""; loadMsgs(clientId, listEl);
+  bodyEl.value = "";
+  qaCtx = null; const qc = $("qaContext"); if (qc) qc.style.display = "none";
+  notifyRoom(clientId, "message", {});
+  loadMsgs(clientId, listEl);
 }
+$("qaExport").addEventListener("click", () => {
+  const data = roomMsgs[me.id] || [];
+  const docName = id => { const d = (roomDocs[me.id] || []).find(x => x.id === id); return d ? d.name : ""; };
+  const rows = [["Date", "From", "Document", "Status", "Message"]];
+  for (const m of data) rows.push([new Date(m.created_at).toISOString(), msgWho(m, me.id), m.doc_id ? docName(m.doc_id) : "", m.doc_id ? (m.status || "open") : "", m.body]);
+  const csv = rows.map(r => r.map(c => '"' + String(c ?? "").replace(/"/g, '""') + '"').join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "marlok-questions-answers.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
 $("msgSend").addEventListener("click", () => sendMsg(me.id, $("msgBody"), $("msgErr"), $("msgList")));
+
+/* ---------- notifications centre ---------- */
+async function loadNotifs() {
+  const el = $("notifList"); if (!el) return;
+  const { data, error } = await sb.from("notify_events").select("*").order("created_at", { ascending: false }).limit(100);
+  if (error) { el.innerHTML = '<p class="err">' + esc(error.message) + "</p>"; return; }
+  const mine = (data || []).filter(ev => (ev.payload?.actor_id || "") !== me.id);
+  const unread = mine.filter(ev => !ev.read_at);
+  const badge = $("notifBadge");
+  if (unread.length) { badge.textContent = String(unread.length); badge.classList.remove("hidden"); }
+  else badge.classList.add("hidden");
+  if (!mine.length) { el.innerHTML = '<p class="small">' + T("No notifications yet.") + "</p>"; return; }
+  const label = ev => {
+    const p = ev.payload || {};
+    if (ev.kind === "doc_new") return T("New document:") + " " + (p.doc_name || "");
+    if (ev.kind === "doc_replaced") return T("Updated document:") + " " + (p.doc_name || "");
+    if (ev.kind === "message") return T("New message in the room");
+    if (ev.kind === "expiry_soon") return T("Room access expires in") + " " + (p.days ?? "") + " " + T("days");
+    return ev.kind;
+  };
+  el.innerHTML = '<p><button id="notifReadAll" class="quiet">' + T("Mark all as read") + "</button></p>" +
+    mine.map(ev => '<div class="msg"' + (ev.read_at ? "" : ' style="border-left:3px solid var(--bronze,#B08D57);padding-left:.6rem"') + '>' +
+      '<span class="when">' + fmtDate(ev.created_at) + '</span><p style="margin:.3rem 0 0">' + esc(label(ev)) + "</p>" +
+      (ev.payload?.doc_id ? '<p style="margin:.3rem 0 0"><button class="quiet" data-notif-open="' + ev.payload.doc_id + '" data-notif-room="' + ev.client_id + '">' + T("Open document") + "</button></p>" : "") + "</div>").join("");
+  $("notifReadAll").addEventListener("click", async () => {
+    await sb.from("notify_events").update({ read_at: new Date().toISOString() }).is("read_at", null);
+    loadNotifs();
+  });
+  el.querySelectorAll("[data-notif-open]").forEach(b => b.addEventListener("click", async () => {
+    const roomId = b.dataset.notifRoom, docId = b.dataset.notifOpen;
+    await sb.from("notify_events").update({ read_at: new Date().toISOString() }).eq("client_id", roomId).is("read_at", null);
+    if (roomId === me.id) {
+      document.querySelector('.tabs a[data-tab="documents"]').click();
+      await loadDocsData(me.id);
+      const d = (roomDocs[me.id] || []).find(x => x.id === docId);
+      if (d) openViewer(d.id, d.name, undefined, me.id);
+    } else if (myRow && myRow.is_admin) {
+      const { data: room } = await sb.from("clients").select("*").eq("id", roomId).maybeSingle();
+      if (room) { document.querySelector('.tabs a[data-tab="clients"]').click(); openRoom(room); await loadDocsData(roomId); const d = (roomDocs[roomId] || []).find(x => x.id === docId); if (d) openViewer(d.id, d.name, undefined, roomId); }
+    }
+    loadNotifs();
+  }));
+}
+
+/* ---------- PDF redaction (Office) ---------- */
+async function openRedact(clientId, docId, name) {
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(SUPABASE_URL + "/functions/v1/view-doc", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + session.access_token },
+      body: JSON.stringify({ document_id: docId }),
+    });
+    if (!r.ok) { alert(T("Could not load the document for redaction.")); return; }
+    const buf = await r.arrayBuffer();
+    const pdfjs = await import("https://esm.sh/pdfjs-dist@4.2.67");
+    pdfjs.GlobalWorkerOptions.workerSrc = "https://esm.sh/pdfjs-dist@4.2.67/build/pdf.worker.mjs";
+    const pdf = await pdfjs.getDocument({ data: buf }).promise;
+    const ov = document.createElement("div");
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(9,14,24,.94);z-index:80;overflow:auto;padding:1rem";
+    ov.innerHTML = '<div style="max-width:900px;margin:0 auto;color:#f3ead9"><h2 style="color:#f3ead9">' + T("Redact") + " — " + esc(name) + '</h2>' +
+      '<p class="small">' + T("Drag a black box over each part to hide. When you burn the redaction in, the pages are rebuilt as images — the hidden text is destroyed, not covered. The redacted copy becomes the current version; the original stays visible to the Office only, as an earlier version.") + '</p>' +
+      '<p><button id="rdBurn" class="quiet">' + T("Burn in redaction") + '</button> <button id="rdCancel" class="quiet">' + T("Cancel") + '</button> <span id="rdMsg" class="small"></span></p><div id="rdPages"></div></div>';
+    document.body.appendChild(ov);
+    const pagesEl = ov.querySelector("#rdPages");
+    const SCALE = 1.5;
+    const pageData = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const vp = page.getViewport({ scale: SCALE });
+      const base = document.createElement("canvas"); base.width = vp.width; base.height = vp.height;
+      await page.render({ canvasContext: base.getContext("2d"), viewport: vp }).promise;
+      const view = document.createElement("canvas"); view.width = vp.width; view.height = vp.height;
+      view.style.cssText = "max-width:100%;background:#fff;margin:0 0 1rem;cursor:crosshair;display:block";
+      pagesEl.appendChild(view);
+      const pd = { base, view, rects: [], vpW: vp.width, vpH: vp.height };
+      pageData.push(pd);
+      const draw = cur => {
+        const ctx = view.getContext("2d");
+        ctx.drawImage(base, 0, 0);
+        ctx.fillStyle = "#000";
+        for (const rc of pd.rects) ctx.fillRect(rc.x, rc.y, rc.w, rc.h);
+        if (cur) ctx.fillRect(cur.x, cur.y, cur.w, cur.h);
+      };
+      draw(null);
+      let start = null;
+      const posOf = e => { const b = view.getBoundingClientRect(); return { x: (e.clientX - b.left) * (view.width / b.width), y: (e.clientY - b.top) * (view.height / b.height) }; };
+      view.addEventListener("pointerdown", e => { start = posOf(e); view.setPointerCapture(e.pointerId); });
+      view.addEventListener("pointermove", e => { if (!start) return; const p = posOf(e); draw({ x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) }); });
+      view.addEventListener("pointerup", e => { if (!start) return; const p = posOf(e); const rc = { x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) }; if (rc.w > 4 && rc.h > 4) pd.rects.push(rc); start = null; draw(null); });
+    }
+    ov.querySelector("#rdCancel").addEventListener("click", () => ov.remove());
+    ov.querySelector("#rdBurn").addEventListener("click", async () => {
+      const msg = ov.querySelector("#rdMsg");
+      if (!pageData.some(pd => pd.rects.length)) { msg.textContent = T("Draw at least one box first."); return; }
+      msg.textContent = T("Burning in…");
+      try {
+        const { PDFDocument } = await import("https://esm.sh/pdf-lib@1.17.1");
+        const out = await PDFDocument.create();
+        for (const pd of pageData) {
+          const flat = document.createElement("canvas"); flat.width = pd.vpW; flat.height = pd.vpH;
+          const ctx = flat.getContext("2d");
+          ctx.drawImage(pd.base, 0, 0); ctx.fillStyle = "#000";
+          for (const rc of pd.rects) ctx.fillRect(rc.x, rc.y, rc.w, rc.h);
+          const blob = await new Promise(res => flat.toBlob(res, "image/png"));
+          const img = await out.embedPng(await blob.arrayBuffer());
+          const pg = out.addPage([pd.vpW / SCALE, pd.vpH / SCALE]);
+          pg.drawImage(img, { x: 0, y: 0, width: pd.vpW / SCALE, height: pd.vpH / SCALE });
+        }
+        const bytes = await out.save();
+        await loadDocsData(clientId);
+        const file = new File([bytes], name, { type: "application/pdf" });
+        const ok = await uploadOne(clientId, file, null);
+        if (ok) {
+          await sb.from("documents").update({ change_note: "Redacted copy" }).eq("client_id", clientId).eq("name", name);
+          msg.textContent = T("Done — the redacted copy is now the current version.");
+          if (adminRoom && adminRoom.id === clientId) loadDocs(clientId, $("raDocs"), true);
+          else loadDocs(clientId, $("docsList"), true);
+          setTimeout(() => ov.remove(), 1200);
+        } else msg.textContent = T("Upload failed.");
+      } catch (e) { msg.textContent = e.message; }
+    });
+  } catch (e) { alert(e.message); }
+}
 
 /* ---------- admin ---------- */
 async function loadClientList() {
@@ -462,6 +1092,7 @@ function openRoom(client) {
   loadDocs(client.id, $("raDocs"), true);
   loadMsgs(client.id, $("raMsgs"));
   loadAccessLog(client.id);
+  loadRoomControls(client);
   $("roomAdmin").scrollIntoView({ behavior:"smooth" });
 }
 $("mAdd").addEventListener("click", async () => {
@@ -510,11 +1141,111 @@ $("ccCreate").addEventListener("click", async () => {
   } catch (e) { $("ccErr").textContent = e.message; }
   finally { btn.disabled = false; btn.textContent = btnText; }
 });
+$("replaceFile").addEventListener("change", () => { const f = $("replaceFile").files[0]; $("replaceFile").value = ""; doReplace(f); });
+
 $("ccCopy").addEventListener("click", async () => {
   const d = $("ccDone").dataset;
   const text = "Marlok Global Advisory — Client Access\nPortal: https://marlokglobal.com/portal.html\nEmail: " + d.email + "\nPassword: " + d.pass;
   try { await navigator.clipboard.writeText(text); $("ccCopy").textContent = T("Copied."); setTimeout(() => { $("ccCopy").textContent = T("Copy credentials"); }, 2000); } catch (e) {}
 });
+
+/* ---------- security box: MFA enrolment + notification preference ---------- */
+$("secToggle").addEventListener("click", e => { e.preventDefault(); $("secBox").classList.toggle("hidden"); refreshMfaState(); if (myRow) $("notifyPref").value = myRow.notify_pref || "digest"; });
+async function refreshMfaState() {
+  const el = $("mfaState");
+  try {
+    const { data } = await sb.auth.mfa.listFactors();
+    const totp = (data?.totp || []).filter(f => f.status === "verified");
+    const unv = (data?.totp || []).filter(f => f.status === "unverified");
+    for (const u of unv) { try { await sb.auth.mfa.unenroll({ factorId: u.id }); } catch (e) {} }
+    if (totp.length) {
+      el.innerHTML = '<p class="small">' + T("Two-factor authentication is ON for your account.") + '</p><button id="mfaOff" class="quiet">' + T("Turn off") + '</button>';
+      $("mfaOff").addEventListener("click", async () => { await sb.auth.mfa.unenroll({ factorId: totp[0].id }); refreshMfaState(); });
+    } else {
+      el.innerHTML = '<p class="small">' + T("Two-factor authentication is off. Turn it on to protect your room with an authenticator app.") + '</p><button id="mfaOn" class="quiet">' + T("Turn on") + '</button>';
+      $("mfaOn").addEventListener("click", startMfaEnroll);
+    }
+  } catch (e) { el.innerHTML = '<p class="err">' + esc(e.message) + "</p>"; }
+}
+let enrollId = null;
+async function startMfaEnroll() {
+  $("mfaErr").textContent = "";
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Marlok portal" });
+  if (error) { $("mfaErr").textContent = error.message; return; }
+  enrollId = data.id;
+  $("mfaQr").innerHTML = data.totp.qr_code;
+  $("mfaSecret").textContent = data.totp.secret;
+  $("mfaEnroll").classList.remove("hidden");
+}
+$("mfaVerify").addEventListener("click", async () => {
+  $("mfaErr").textContent = "";
+  const { data, error } = await sb.auth.mfa.challenge({ factorId: enrollId });
+  if (error) { $("mfaErr").textContent = error.message; return; }
+  const { error: ve } = await sb.auth.mfa.verify({ factorId: enrollId, challengeId: data.id, code: $("mfaCode").value.trim() });
+  if (ve) { $("mfaErr").textContent = ve.message; return; }
+  $("mfaEnroll").classList.add("hidden");
+  refreshMfaState();
+});
+$("notifySave").addEventListener("click", async () => {
+  $("notifyErr").textContent = "";
+  const { error } = await sb.from("clients").update({ notify_pref: $("notifyPref").value }).eq("id", me.id);
+  if (error) { $("notifyErr").textContent = error.message; return; }
+  if (myRow) myRow.notify_pref = $("notifyPref").value;
+  $("notifyErr").style.color = "var(--bronze-text)"; $("notifyErr").textContent = T("Saved.");
+});
+
+/* ---------- signed agreement copy ---------- */
+$("ndaCopy").addEventListener("click", async e => {
+  e.preventDefault();
+  const { data } = await sb.from("nda_signatures").select("*").eq("user_id", me.id).eq("version", NDA_VERSION).maybeSingle();
+  if (!data) { alert(T("No signed agreement is on record yet.")); return; }
+  try {
+    const { PDFDocument, StandardFonts, rgb } = await import("https://esm.sh/pdf-lib@1.17.1");
+    const pdf = await PDFDocument.create();
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
+    let page = pdf.addPage([595, 842]); let y = 790;
+    const line = (t, f, s) => { page.drawText(t, { x: 50, y, size: s || 10, font: f || font, color: rgb(0.1, 0.16, 0.27) }); y -= (s || 10) + 8; };
+    line("Marlok Global Advisory — Signed Agreement Record", bold, 13);
+    line("Agreement: Confidentiality and Non-Circumvention, version " + data.version);
+    line("Signed by: " + data.signed_name);
+    line("Account: " + data.user_email);
+    line("Signed at: " + new Date(data.signed_at || data.created_at).toISOString() + " (UTC)");
+    line("IP address: " + (data.ip_address || ""));
+    line("Location (from IP): " + [data.ip_city, data.ip_region, data.ip_country].filter(Boolean).join(", "));
+    y -= 6; line("Agreement text:", bold, 11);
+    for (const para of NDA_TEXT.split("\n\n")) {
+      for (const chunk of para.replace(/\n/g, " ").match(/.{1,88}(\s|$)/g) || []) {
+        if (y < 90) { page = pdf.addPage([595, 842]); y = 790; }
+        line(chunk.trim(), font, 8.5);
+      }
+      y -= 4;
+    }
+    if (data.signature_image) {
+      try {
+        const png = await pdf.embedPng(data.signature_image);
+        if (y < 200) { page = pdf.addPage([595, 842]); y = 790; }
+        page.drawText("Signature:", { x: 50, y: y - 6, size: 10, font: bold });
+        page.drawImage(png, { x: 50, y: y - 90, width: 260, height: 70 });
+      } catch (err) {}
+    }
+    const bytes = await pdf.save();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    a.download = "Marlok-signed-agreement-" + data.version + ".pdf"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (err) { alert(err.message); }
+});
+
+/* ---------- expiry reminders (7d / 1d, once per day) ---------- */
+async function maybeExpiryReminders(row) {
+  if (!row.access_expires_at || row.is_admin) return;
+  const days = Math.ceil((new Date(row.access_expires_at).getTime() - Date.now()) / 864e5);
+  if (days !== 7 && days !== 1 && days !== 0) return;
+  const key = "mlk_expiry_" + days + "_" + new Date().toISOString().slice(0, 10);
+  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (e) {}
+  await sb.from("notify_events").insert({ client_id: row.id, kind: "expiry_soon", payload: { days, actor_id: "system" } });
+}
 
 /* ---------- change password ---------- */
 $("cpToggle").addEventListener("click", e => { e.preventDefault(); $("cpBox").classList.toggle("hidden"); });
@@ -530,10 +1261,22 @@ $("cpSave").addEventListener("click", async () => {
 
 /* ---------- VDR viewer ---------- */
 let viewerUrl = null;
-function buildMark() {
+let viewerCtx = null;   // { clientId, docId, name }
+function buildMark(light) {
   const t = (me ? me.email : "") + " · " + new Date().toLocaleString();
   let h = ""; for (let i = 0; i < 30; i++) h += "<span>" + esc(t) + "</span>";
   $("viewerMark").innerHTML = h;
+  $("viewerMark").classList.toggle("light", !!light);
+}
+function wireScrollResume(container) {
+  if (!container || !viewerCtx) return;
+  const key = "mlk_scroll_" + viewerCtx.docId;
+  try {
+    const saved = parseInt(localStorage.getItem(key) || "0", 10);
+    if (saved) setTimeout(() => { container.scrollTop = saved; }, 60);
+    let t = null;
+    container.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(key, String(container.scrollTop)); } catch (e) {} }, 250); });
+  } catch (e) {}
 }
 function viewerMsg(text) { return '<p class="small" style="padding:1rem">' + esc(text) + "</p>"; }
 function rtfToText(rtf) {
@@ -564,10 +1307,14 @@ async function renderOdf(buf, ext) {
   }
   return '<div class="docpage">' + (html || viewerMsg(T("Could not render this file in the portal. Please ask the Office for a copy."))) + "</div>";
 }
-async function openViewer(docId, name) {
+async function openViewer(docId, name, viewPath, clientId) {
+  viewerCtx = { clientId: clientId || me.id, docId, name };
   $("viewer").classList.remove("hidden");
   $("viewerName").textContent = name;
-  buildMark();
+  $("viewerSlideCount").textContent = "";
+  $("viewerPrevSlide").classList.add("hidden"); $("viewerNextSlide").classList.add("hidden");
+  const officeDoc = ["docx", "xlsx", "xls", "csv", "pptx", "odt", "ods", "odp", "txt", "rtf"].includes((name.split(".").pop() || "").toLowerCase());
+  buildMark(officeDoc);
   const frame = $("viewerFrame");
   frame.innerHTML = viewerMsg(T("Preparing view\u2026"));
   const ext = (name.split(".").pop() || "").toLowerCase();
@@ -578,10 +1325,10 @@ async function openViewer(docId, name) {
     const r = await fetch(SUPABASE_URL + "/functions/v1/view-doc", {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + session.access_token },
-      body: JSON.stringify({ document_id: docId })
+      body: JSON.stringify(viewPath ? { document_id: docId, path: viewPath } : { document_id: docId })
     });
     if (r.status === 415) { frame.innerHTML = viewerMsg(T("This file type cannot be previewed in the portal. Please ask the Office for a copy.")); return; }
-    if (!r.ok) { const o = await r.json().catch(() => ({})); frame.innerHTML = '<p class="err" style="padding:1rem">' + esc(o.error || ("Error " + r.status)) + "</p>"; return; }
+    if (!r.ok) { const o = await r.json().catch(() => ({})); const friendly = { access_expired: T("Your access period has ended. Please write to enquiries@marlokglobal.com."), room_archived: T("This room has been archived."), not_released: T("This document has not been released yet."), document_expired: T("This document is no longer available.") }[o.error]; frame.innerHTML = '<p class="err" style="padding:1rem">' + esc(friendly || o.error || ("Error " + r.status)) + "</p>"; return; }
     const buf = await r.arrayBuffer();
     const mime = r.headers.get("Content-Type") || "application/octet-stream";
     const fail = () => { frame.innerHTML = viewerMsg(T("Could not render this file in the portal. Please ask the Office for a copy.")); };
@@ -597,6 +1344,7 @@ async function openViewer(docId, name) {
       frame.innerHTML = '<div style="width:100%;height:100%;overflow:auto;display:flex;align-items:flex-start;justify-content:center"><img src="' + viewerUrl + '" style="max-width:100%"></div>';
     } else if (ext === "txt") {
       frame.innerHTML = '<div class="docpage"><pre style="white-space:pre-wrap;font:inherit">' + esc(new TextDecoder().decode(buf)) + "</pre></div>";
+      wireScrollResume(frame.querySelector(".docpage"));
     } else if (ext === "rtf") {
       frame.innerHTML = '<div class="docpage">' + rtfToText(new TextDecoder().decode(buf)).split("\n").map(l => "<p>" + esc(l) + "</p>").join("") + "</div>";
     } else if (ext === "docx") {
@@ -604,15 +1352,41 @@ async function openViewer(docId, name) {
         const mammoth = await import("https://esm.sh/mammoth@1.8.0");
         const out = await mammoth.convertToHtml({ arrayBuffer: buf });
         frame.innerHTML = '<div class="docpage">' + out.value + "</div>";
+        wireScrollResume(frame.querySelector(".docpage"));
       } catch (e) { fail(); }
     } else if (["xlsx", "xls", "csv"].includes(ext)) {
       try {
         const XLSX = await import("https://esm.sh/xlsx@0.18.5");
         const wb = XLSX.read(buf);
         const names = wb.SheetNames;
-        frame.innerHTML = '<div class="sheetwrap"><div class="sheettabs">' + names.map((n, i) => '<button data-sheet="' + i + '"' + (i === 0 ? ' class="on"' : "") + ">" + esc(n) + "</button>").join("") + '</div><div class="sheetbody"></div></div>';
+        frame.innerHTML = '<div class="sheetwrap"><div class="sheettabs">' + names.map((n, i) => '<button data-sheet="' + i + '"' + (i === 0 ? ' class="on"' : "") + ">" + esc(n) + "</button>").join("") + '</div><div class="formulabar" id="formulaBar">' + esc(T("Select a cell to see its formula.")) + '</div><div class="sheetbody"></div></div>';
         const body = frame.querySelector(".sheetbody");
-        const show = i => { body.innerHTML = XLSX.utils.sheet_to_html(wb.Sheets[names[i]]); frame.querySelectorAll("[data-sheet]").forEach(b => b.classList.toggle("on", +b.dataset.sheet === i)); };
+        const bar = frame.querySelector("#formulaBar");
+        const meta = await getRoomMeta(viewerCtx.clientId);
+        const formulasOn = !!(myRow && myRow.is_admin) || !!(meta && meta.show_formulas);
+        const show = i => {
+          const ws = wb.Sheets[names[i]];
+          if (!ws || !ws["!ref"]) { body.innerHTML = ""; return; }
+          const range = XLSX.utils.decode_range(ws["!ref"]);
+          let html = "<table>";
+          for (let rI = range.s.r; rI <= range.e.r; rI++) {
+            html += "<tr>";
+            for (let cI = range.s.c; cI <= range.e.c; cI++) {
+              const cell = ws[XLSX.utils.encode_cell({ r: rI, c: cI })];
+              const disp = cell ? (cell.w !== undefined ? cell.w : (cell.v !== undefined ? String(cell.v) : "")) : "";
+              const f = cell && cell.f ? String(cell.f) : "";
+              html += '<td data-f="' + esc(f) + '" data-a="' + XLSX.utils.encode_cell({ r: rI, c: cI }) + '">' + esc(disp) + "</td>";
+            }
+            html += "</tr>";
+          }
+          body.innerHTML = html + "</table>";
+          frame.querySelectorAll("[data-sheet]").forEach(b => b.classList.toggle("on", +b.dataset.sheet === i));
+          wireScrollResume(body);
+        };
+        body.addEventListener("click", e => {
+          const td = e.target.closest("td"); if (!td) return;
+          bar.textContent = td.dataset.a + (td.dataset.f ? (formulasOn ? "  =  " + td.dataset.f : "  —  " + T("Formula view is off in this room.")) : "  " + td.textContent);
+        });
         frame.querySelectorAll("[data-sheet]").forEach(b => b.addEventListener("click", () => show(+b.dataset.sheet)));
         show(0);
       } catch (e) { fail(); }
@@ -623,17 +1397,48 @@ async function openViewer(docId, name) {
         const host = frame.querySelector("#pptxHost");
         const previewer = mod.init(host, { width: Math.min(960, frame.clientWidth - 8), height: 540 });
         await previewer.preview(buf);
+        setupSlideNav(frame);
       } catch (e) { fail(); }
     } else if (["odt", "ods", "odp"].includes(ext)) {
-      try { frame.innerHTML = await renderOdf(buf, ext); } catch (e) { fail(); }
+      try { frame.innerHTML = await renderOdf(buf, ext); wireScrollResume(frame.querySelector(".docpage")); } catch (e) { fail(); }
     } else { fail(); }
   } catch (e) { frame.innerHTML = '<p class="err" style="padding:1rem">' + esc(e.message) + "</p>"; }
 }
 function closeViewer() {
   $("viewer").classList.add("hidden");
   $("viewerFrame").innerHTML = "";
+  $("viewerPrevSlide").classList.add("hidden"); $("viewerNextSlide").classList.add("hidden");
+  $("viewerSlideCount").textContent = "";
+  viewerCtx = null;
   if (viewerUrl) { URL.revokeObjectURL(viewerUrl); viewerUrl = null; }
 }
+let slideIdx = 0;
+function setupSlideNav(frame) {
+  const wrap = frame.querySelector(".slidewrap");
+  const host = frame.querySelector("#pptxHost");
+  if (!wrap || !host) return;
+  const slides = Array.from(host.children);
+  if (slides.length < 2) { $("viewerSlideCount").textContent = slides.length === 1 ? "1 / 1" : ""; return; }
+  slideIdx = 0;
+  $("viewerPrevSlide").classList.remove("hidden"); $("viewerNextSlide").classList.remove("hidden");
+  const upd = () => { $("viewerSlideCount").textContent = (slideIdx + 1) + " / " + slides.length; };
+  upd();
+  $("viewerPrevSlide").onclick = () => { slideIdx = Math.max(0, slideIdx - 1); wrap.scrollTo({ top: slides[slideIdx].offsetTop - 10, behavior: "smooth" }); upd(); };
+  $("viewerNextSlide").onclick = () => { slideIdx = Math.min(slides.length - 1, slideIdx + 1); wrap.scrollTo({ top: slides[slideIdx].offsetTop - 10, behavior: "smooth" }); upd(); };
+  wireScrollResume(wrap);
+}
+function stepDoc(dir) {
+  if (!viewerCtx) return;
+  const list = (roomDocs[viewerCtx.clientId] || []).slice().sort((a, b) => (parseInt(a.index_no, 10) || 9999) - (parseInt(b.index_no, 10) || 9999));
+  const i = list.findIndex(d => d.id === viewerCtx.docId);
+  const n = list[i + dir];
+  if (n) openViewer(n.id, n.name, undefined, viewerCtx.clientId);
+}
+$("viewerPrevDoc").addEventListener("click", () => stepDoc(-1));
+$("viewerNextDoc").addEventListener("click", () => stepDoc(1));
+$("viewerFindGo").addEventListener("click", () => { const q = $("viewerFind").value.trim(); if (q) window.find(q); });
+$("viewerFind").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("viewerFindGo").click(); } });
+
 $("viewerClose").addEventListener("click", closeViewer);
 $("viewer").addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
@@ -647,6 +1452,115 @@ async function loadAccessLog(clientId) {
   el.innerHTML = "<table><tr><th>" + T("Viewer") + "</th><th>" + T("Document") + "</th><th>" + T("Location") + "</th><th>" + T("Viewed") + "</th></tr>" +
     data.map(r => "<tr><td>" + esc(r.viewer_email) + "</td><td>" + esc(r.doc_name) + "</td><td class='small'>" + esc([r.ip_city, r.ip_region, r.ip_country].filter(Boolean).join(", ") || r.ip_address || "") + "</td><td class='small'>" + fmtDate(r.viewed_at) + "</td></tr>").join("") + "</table>";
 }
+/* ---------- room controls (v7) ---------- */
+async function loadRoomControls(client) {
+  $("raExpiry").value = client.access_expires_at ? String(client.access_expires_at).slice(0, 10) : "";
+  const meta = await getRoomMeta(client.id);
+  const st = [];
+  st.push("Index: " + (meta.index_locked ? "LOCKED" : "open"));
+  st.push("Formula view: " + (meta.show_formulas ? "ON" : "off"));
+  st.push("Access: " + (client.archived_at ? "ARCHIVED" : "active"));
+  if (client.access_expires_at) st.push("Expires: " + fmtDate(client.access_expires_at));
+  $("raControlState").textContent = st.join(" · ");
+  loadActivity(client.id);
+}
+async function loadActivity(clientId) {
+  const el = $("raActivity");
+  await loadDocsData(clientId);
+  const { data } = await sb.from("doc_access_log").select("document_id, viewer_email").eq("client_id", clientId).limit(5000);
+  const counts = {};
+  (data || []).forEach(r => { counts[r.document_id] = (counts[r.document_id] || 0) + 1; });
+  const docs = roomDocs[clientId] || [];
+  const notViewed = docs.filter(d => !counts[d.id]);
+  el.innerHTML = "<table><tr><th>Document</th><th>Views</th></tr>" +
+    docs.map(d => "<tr><td>" + esc(d.name) + "</td><td>" + (counts[d.id] || 0) + "</td></tr>").join("") + "</table>" +
+    '<p class="small" style="margin-top:.6rem">Not yet viewed: ' + (notViewed.length ? notViewed.map(d => esc(d.name)).join(", ") : "—") + "</p>";
+}
+async function refreshRoomControls() {
+  if (!adminRoom) return;
+  const { data } = await sb.from("clients").select("*").eq("id", adminRoom.id).maybeSingle();
+  if (data) { adminRoom = data; roomMeta[adminRoom.id] = data; }
+  loadRoomControls(adminRoom);
+  loadClientList();
+}
+$("raExpirySave").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  const v = $("raExpiry").value;
+  const { error } = await sb.from("clients").update({ access_expires_at: v ? new Date(v + "T23:59:59").toISOString() : null }).eq("id", adminRoom.id);
+  if (error) { $("raErr").textContent = error.message; return; }
+  // Reminders fire from the client's own visits; also drop one event now if within 7 days.
+  refreshRoomControls();
+});
+$("raExpiryClear").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  await sb.from("clients").update({ access_expires_at: null }).eq("id", adminRoom.id);
+  refreshRoomControls();
+});
+$("raLockIndex").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  const meta = await getRoomMeta(adminRoom.id);
+  await sb.from("clients").update({ index_locked: !meta.index_locked }).eq("id", adminRoom.id);
+  refreshRoomControls();
+});
+$("raFormulas").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  const meta = await getRoomMeta(adminRoom.id);
+  await sb.from("clients").update({ show_formulas: !meta.show_formulas }).eq("id", adminRoom.id);
+  refreshRoomControls();
+});
+$("raResetPw").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  const email = prompt("Client email to send the password reset link to:", "");
+  if (!email) return;
+  const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: "https://marlokglobal.com/portal.html" });
+  $("raErr").textContent = error ? error.message : "Reset email sent to " + email.trim();
+});
+$("raLogCsv").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  const { data } = await sb.from("doc_access_log").select("*").eq("client_id", adminRoom.id).order("viewed_at", { ascending: false }).limit(5000);
+  const rows = [["Viewer", "Document", "IP", "City", "Region", "Country", "Viewed at"]];
+  (data || []).forEach(r => rows.push([r.viewer_email, r.doc_name, r.ip_address, r.ip_city, r.ip_region, r.ip_country, r.viewed_at]));
+  const csv = rows.map(r => r.map(c => '"' + String(c ?? "").replace(/"/g, '""') + '"').join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "marlok-access-log.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+$("raViewAs").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  const box = $("raViewAsBox"); box.classList.remove("hidden");
+  await loadDocsData(adminRoom.id);
+  const docs = (roomDocs[adminRoom.id] || []).slice().sort((a, b) => (parseInt(a.index_no, 10) || 9999) - (parseInt(b.index_no, 10) || 9999));
+  $("raViewAsContent").innerHTML =
+    '<p class="small">Room: ' + esc(adminRoom.display_name || "") + (adminRoom.company ? " · " + esc(adminRoom.company) : "") + "</p>" +
+    "<table><tr><th>#</th><th>Document</th><th>Added</th></tr>" +
+    docs.map(d => "<tr><td class='small'>" + esc(d.index_no || "") + "</td><td>" + esc(d.name) + docBadges(d) + "</td><td class='small'>" + fmtDate(d.created_at) + "</td></tr>").join("") + "</table>" +
+    '<p class="small">The client sees view-only documents, the confidentiality gate on first entry, and no download, print or copy. Admin buttons, the access log and earlier versions are never shown to the client.</p>';
+  box.scrollIntoView({ behavior: "smooth" });
+});
+$("raArchive").addEventListener("click", async () => {
+  if (!adminRoom) return;
+  if (!confirm("Archive this room? The client will see an archived notice and lose document access. The Office keeps everything, and the closing record (documents, versions, signed agreement, access log, messages) is frozen in the archive.")) return;
+  const cid = adminRoom.id;
+  await loadDocsData(cid);
+  const { data: sigs } = await sb.from("nda_signatures").select("*").eq("user_id", cid);
+  const { data: logs } = await sb.from("doc_access_log").select("*").eq("client_id", cid).limit(5000);
+  const { data: msgs } = await sb.from("messages").select("*").eq("client_id", cid);
+  const manifest = {
+    room: { id: cid, display_name: adminRoom.display_name, company: adminRoom.company, access_expires_at: adminRoom.access_expires_at },
+    archived_at: new Date().toISOString(),
+    documents: roomDocs[cid] || [],
+    nda_signatures: sigs || [],
+    access_log: logs || [],
+    messages: msgs || [],
+  };
+  const { error } = await sb.from("archives").insert({ client_id: cid, created_by: me.id, manifest });
+  if (error) { $("raErr").textContent = error.message; return; }
+  const { error: e2 } = await sb.from("clients").update({ archived_at: new Date().toISOString() }).eq("id", cid);
+  if (e2) { $("raErr").textContent = e2.message; return; }
+  refreshRoomControls();
+});
+
 $("raRevoke").addEventListener("click", async () => {
   if (!adminRoom) return;
   if (!confirm(T("Revoke this client's access? Their room, matters, documents list and messages will be removed. The files stay in storage, visible only to the Office."))) return;
@@ -658,7 +1572,36 @@ $("raRevoke").addEventListener("click", async () => {
 });
 
 /* ---------- NDA gate ---------- */
+async function mfaNeeded() {
+  try {
+    const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    return !!data && data.nextLevel === "aal2" && data.currentLevel === "aal1";
+  } catch (e) { return false; }
+}
+function showMfaChallenge() {
+  $("authView").classList.add("hidden"); $("appView").classList.add("hidden"); $("ndaView").classList.add("hidden");
+  $("archivedView").classList.add("hidden"); $("mfaView").classList.remove("hidden");
+  $("whoami").textContent = me.email;
+}
+$("mfaChallengeGo").addEventListener("click", async () => {
+  $("mfaChallengeErr").textContent = "";
+  try {
+    const { data: lf } = await sb.auth.mfa.listFactors();
+    const f = (lf?.totp || []).find(x => x.status === "verified");
+    if (!f) { $("mfaChallengeErr").textContent = T("No authenticator is set up on this account."); return; }
+    const { data: ch, error: ce } = await sb.auth.mfa.challenge({ factorId: f.id });
+    if (ce) { $("mfaChallengeErr").textContent = ce.message; return; }
+    const { error: ve } = await sb.auth.mfa.verify({ factorId: f.id, challengeId: ch.id, code: $("mfaChallengeCode").value.trim() });
+    if (ve) { $("mfaChallengeErr").textContent = ve.message; return; }
+    $("mfaView").classList.add("hidden");
+    gateThenEnter();
+  } catch (e) { $("mfaChallengeErr").textContent = e.message; }
+});
+$("mfaSignOut").addEventListener("click", async e => { e.preventDefault(); await sb.auth.signOut(); location.reload(); });
+$("archSignOut").addEventListener("click", async e => { e.preventDefault(); await sb.auth.signOut(); location.reload(); });
+
 async function gateThenEnter() {
+  if (await mfaNeeded()) { showMfaChallenge(); return; }
   const { data } = await sb.from("nda_signatures").select("id").eq("user_id", me.id).eq("version", NDA_VERSION).maybeSingle();
   if (data) { enterApp(); return; }
   $("authView").classList.add("hidden");
@@ -677,30 +1620,32 @@ async function gateThenEnter() {
   $("ndaName").addEventListener("input", sync);
   sync();
 }
-function collectGeo() {
-  return new Promise(res => {
-    if (!navigator.geolocation) return res({ geo_status: "unavailable" });
-    let done = false;
-    const finish = v => { if (!done) { done = true; res(v); } };
-    try {
-      navigator.geolocation.getCurrentPosition(
-        p => finish({ geo_status: "granted", geo_lat: p.coords.latitude, geo_lon: p.coords.longitude }),
-        e => finish({ geo_status: e && e.code === 1 ? "denied" : "unavailable" }),
-        { timeout: 6000, maximumAge: 60000 });
-    } catch (err) { finish({ geo_status: "unavailable" }); }
-    setTimeout(() => finish({ geo_status: "unavailable" }), 7000);
-  });
-}
+/* Drawn signature pad (v7). Browser geolocation is NOT requested:
+   the signature record carries IP-based location from the server. */
+let sigInk = false;
+(function initSigPad() {
+  const cv = $("sigPad"); if (!cv) return;
+  const ctx = cv.getContext("2d");
+  ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = "#0F2A44";
+  let drawing = false, last = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) }; };
+  const start = e => { drawing = true; last = pos(e); e.preventDefault(); };
+  const move = e => { if (!drawing) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; sigInk = true; e.preventDefault(); };
+  const end = () => { drawing = false; };
+  cv.addEventListener("mousedown", start); cv.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
+  cv.addEventListener("touchstart", start, { passive: false }); cv.addEventListener("touchmove", move, { passive: false }); cv.addEventListener("touchend", end);
+  $("sigClear").addEventListener("click", e => { e.preventDefault(); ctx.clearRect(0, 0, cv.width, cv.height); sigInk = false; });
+})();
 $("ndaSign").addEventListener("click", async () => {
   $("ndaErr").textContent = "";
   const btn = $("ndaSign"); btn.disabled = true;
   try {
-    const geo = await collectGeo();
+    if (!sigInk) { $("ndaErr").textContent = T("Please draw your signature in the box."); btn.disabled = false; return; }
     const { data: { session } } = await sb.auth.getSession();
     const r = await fetch(SUPABASE_URL + "/functions/v1/sign-nda", {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + session.access_token },
-      body: JSON.stringify({ version: NDA_VERSION, signed_name: $("ndaName").value.trim(), geo_status: geo.geo_status, geo_lat: geo.geo_lat, geo_lon: geo.geo_lon })
+      body: JSON.stringify({ version: NDA_VERSION, signed_name: $("ndaName").value.trim(), geo_status: "not_requested", signature_image: $("sigPad").toDataURL("image/png") })
     });
     const out = await r.json().catch(() => ({}));
     if (!r.ok) { $("ndaErr").textContent = out.error || ("Error " + r.status); btn.disabled = false; return; }
