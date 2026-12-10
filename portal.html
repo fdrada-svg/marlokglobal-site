@@ -1454,7 +1454,7 @@ async function loadAccessLog(clientId) {
 }
 /* ---------- room controls (v7) ---------- */
 async function loadRoomControls(client) {
-  $("raExpiry").value = client.access_expires_at ? String(client.access_expires_at).slice(0, 10) : "";
+  $("raExpiry").value = client.access_expires_at ? (() => { const d = new Date(client.access_expires_at); const p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); })() : "";
   const meta = await getRoomMeta(client.id);
   const st = [];
   st.push("Index: " + (meta.index_locked ? "LOCKED" : "open"));
