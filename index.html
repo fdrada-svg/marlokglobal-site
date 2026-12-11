@@ -1227,14 +1227,14 @@
                 "symbols": [
                   {"proName": "TVC:GOLD", "title": "Gold"},
                   {"proName": "TVC:SILVER", "title": "Silver"},
-                  {"proName": "COMEX:HG1!", "title": "Copper"},
+                  {"proName": "AMEX:CPER", "title": "Copper (CPER ETF)"},
                   {"proName": "TVC:USOIL", "title": "WTI Crude"},
                   {"proName": "TVC:UKOIL", "title": "Brent Crude"},
                   {"proName": "FX:EURUSD", "title": "EUR / USD"},
                   {"proName": "FX:GBPUSD", "title": "GBP / USD"},
                   {"proName": "FX:USDJPY", "title": "USD / JPY"},
-                  {"proName": "TVC:DXY", "title": "US Dollar Index"},
-                  {"proName": "SP:SPX", "title": "S&P 500"}
+                  {"proName": "AMEX:UUP", "title": "US Dollar (UUP ETF)"},
+                  {"proName": "AMEX:SPY", "title": "S&P 500 (SPY ETF)"}
                 ],
                 "showSymbolLogo": false,
                 "isTransparent": true,
@@ -1273,7 +1273,7 @@
               <div class="tradingview-widget-container tv-lazy" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js">
                 <div class="tradingview-widget-container__widget"></div>
                 <script type="application/json">
-                {"symbol": "COMEX:HG1!", "width": "100%", "height": 200, "locale": "en", "dateRange": "12M", "colorTheme": "light", "isTransparent": true, "autosize": false, "chartOnly": false}
+                {"symbol": "AMEX:CPER", "width": "100%", "height": 200, "locale": "en", "dateRange": "12M", "colorTheme": "light", "isTransparent": true, "autosize": false, "chartOnly": false}
                 </script>
               </div>
               <p class="tv-status" role="status"></p>
@@ -1292,38 +1292,7 @@
 
           <div class="markets-grid">
             <div class="reveal">
-              <div class="fx-card">
-                <h3 data-i18n="fx_h3">Currency converter</h3>
-                <p data-i18n="fx_intro">Indicative mid-market rates for the currencies trade settles in — the same first question every cross-border transaction asks.</p>
-                <form class="fx" id="fxForm">
-                  <label for="fxAmount">
-                    <span data-i18n="fx_amount">Amount</span>
-                    <input type="number" id="fxAmount" value="10000" min="0" step="any" inputmode="decimal" />
-                  </label>
-                  <div class="fx-pair">
-                    <label for="fxFrom">
-                      <span data-i18n="fx_from">From</span>
-                      <select id="fxFrom"></select>
-                    </label>
-                    <button class="fx-swap" type="button" id="fxSwap" aria-label="Swap currencies">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4" /></svg>
-                    </button>
-                    <label for="fxTo">
-                      <span data-i18n="fx_to">To</span>
-                      <select id="fxTo"></select>
-                    </label>
-                  </div>
-                  <div>
-                    <button class="btn solid" type="submit" data-i18n="fx_btn">Convert</button>
-                  </div>
-                </form>
-                <div class="fx-result" id="fxResult" hidden>
-                  <p class="amt" id="fxResultAmt"></p>
-                  <p class="rate" id="fxResultRate"></p>
-                </div>
-                <p class="fx-status" id="fxStatus" role="status" aria-live="polite"></p>
-                <p class="src-note" data-i18n="fx_src">Rates: ExchangeRate-API open service (open.er-api.com), updated daily. Indicative only — the rate on a live transaction is set by the executing institution.</p>
-              </div>
+              
             </div>
             <div class="reveal">
               <h3 class="block-h" data-i18n="mkt_news">Market Headlines</h3>
@@ -1452,10 +1421,7 @@
             </article>
           </div>
           <p class="notes-line reveal" data-i18n="notes_line">House Notes — the house's letter on trade, financing and the markets it works in — are published in this section, as matters warrant.</p>
-          <div class="comp-actions reveal">
-            <button class="btn dark" type="button" id="deckBtn" data-i18n="sub_deck">House Credentials — Summary</button>
-            <button class="btn dark lib-complete" type="button" data-doc="credentials" data-i18n="st_complete">Complete online</button>
-          </div>
+          
         </div>
       </section>
 
@@ -1536,8 +1502,8 @@
             <p data-i18n="comp_lists">Every party, beneficial owner and signatory is screened against the OFAC SDN and Consolidated Lists, the UN Security Council Consolidated List, the EU Consolidated List, the UK OFSI Consolidated List and the Swiss SECO sanctions list. Identity and beneficial ownership are verified to the customer-due-diligence standard of FATF Recommendation 10, and controlled goods are checked against the BIS export-control lists.</p>
             <p data-i18n="comp_refusal">An unresolved match stops the matter; it restarts only on a written clearance, and a matter that cannot be cleared is declined, with the reasons recorded in the file. The house's own checklists are published in the library — the standard is open, so any counterparty can read exactly what will be asked of them.</p>
             <div class="comp-actions">
-              <button class="btn ghost small lib-dl" type="button" data-doc="kyc" data-i18n="x094">Open the due-diligence checklist</button>
-              <button class="btn ghost small lib-dl" type="button" data-doc="sanctions" data-i18n="x095">Open the sanctions checklist</button>
+              
+              
             </div>
           </div>
         </div>
@@ -1563,7 +1529,7 @@
                 <h3 data-i18n="x096">Letter of Intent — Outline</h3>
                 <p data-i18n="x097">A complete first document, not a sketch: parties, subject matter, indicative terms on an Incoterms® 2020 and UCP 600 footing, due-diligence and compliance clauses, exclusivity, confidentiality, governing law and ICC dispute resolution — and the non-binding statement that keeps an outline an outline.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="loi" data-i18n="x098">Open document</button><button class="btn dark small lib-complete" type="button" data-doc="loi" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1571,7 +1537,7 @@
                 <h3 data-i18n="x099">Mutual Non-Disclosure Agreement — Outline</h3>
                 <p data-i18n="x100">What a balanced NDA must cover before numbers are exchanged: the definition of confidential information, permitted use, term, and return of materials.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="nda" data-i18n="x098">Open document</button><button class="btn dark small lib-complete" type="button" data-doc="nda" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1579,7 +1545,7 @@
                 <h3 data-i18n="x101">Financing Term Sheet — Outline</h3>
                 <p data-i18n="x102">The full heads of terms an arranger drafts before counsel does: facility, amount band, tenor, pricing, security, covenants, conditions precedent — including FATF-aligned due diligence and sanctions screening — and the timetable to closing.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="termsheet" data-i18n="x098">Open document</button><button class="btn dark small lib-complete" type="button" data-doc="termsheet" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1587,7 +1553,7 @@
                 <h3 data-i18n="x103">Documentary Credit (Letter of Credit) — Checklist</h3>
                 <p data-i18n="x104">The full run in four phases — before application, as issued, at presentation, after settlement — every check referenced to its UCP 600 article or to ISBP 821, with a responsible party and the evidence to file, including the discrepancy drill that protects payment.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="lc" data-i18n="x105">Open checklist</button><button class="btn dark small lib-complete" type="button" data-doc="lc" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1595,7 +1561,7 @@
                 <h3 data-i18n="x106">Trade Documentation — Checklist</h3>
                 <p data-i18n="x107">The full paper trail of a physical trade: commercial invoice, packing list, transport document, certificate of origin, inspection and insurance — and who signs each.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="docs" data-i18n="x105">Open checklist</button><button class="btn dark small lib-complete" type="button" data-doc="docs" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1603,7 +1569,7 @@
                 <h3 data-i18n="x108">Counterparty Due Diligence (KYC) — Checklist</h3>
                 <p data-i18n="x109">The intake the house completes before an introduction is made, built on the FATF Recommendations: identity and registration, beneficial ownership, PEP and sanctions screening, references, a recorded risk rating — and the sign-off that closes the file.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="kyc" data-i18n="x105">Open checklist</button><button class="btn dark small lib-complete" type="button" data-doc="kyc" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1611,7 +1577,7 @@
                 <h3 data-i18n="x111">Sanctions &amp; Export-Control Screening — Checklist</h3>
                 <p data-i18n="x112">The screening run before any party, vessel or route is accepted: the lists consulted, the licences checked, and the record kept — because programmes change and yesterday's clearance is not today's.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="sanctions" data-i18n="x105">Open checklist</button><button class="btn dark small lib-complete" type="button" data-doc="sanctions" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1619,7 +1585,7 @@
                 <h3 data-i18n="x113">Market Entry — Preparation Checklist</h3>
                 <p data-i18n="x114">What to assemble before entering a market where you are not present: the country research, the representation decision, the formalities at origin and destination, and the questions a first visit must answer.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="entry" data-i18n="x105">Open checklist</button><button class="btn dark small lib-complete" type="button" data-doc="entry" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
             <li>
               <div>
@@ -1627,7 +1593,7 @@
                 <h3 data-i18n="x116">Negotiation Preparation — Brief</h3>
                 <p data-i18n="x117">The working brief completed before any negotiation of consequence: mandate and authority, the parties and their interests, positions engineered as opening / target / walk-away, concessions ranked and paired for trading, red lines, and the session protocol — each step with its owner, its evidence and a sign-off.</p>
               </div>
-              <div class="lib-actions"><button class="btn dark small lib-dl" type="button" data-doc="negotiation" data-i18n="x118">Open brief</button><button class="btn dark small lib-complete" type="button" data-doc="negotiation" data-i18n="st_complete">Complete online</button></div>
+              <div class="lib-actions"></div>
             </li>
           </ul>
           <p class="reveal" style="max-width:44rem; font-size:0.95rem; color:var(--ink-soft)" data-i18n="lib_note">
@@ -1638,53 +1604,7 @@
             contract and not legal advice. Documents that bind are prepared with
             counsel in the relevant jurisdiction, as part of an engagement.
           </p>
-          <div class="studio reveal" id="studio" hidden>
-            <div class="studio-head">
-              <h3><span data-i18n="st_title">Complete the document</span> — <span id="studioDocName"></span></h3>
-              <button class="btn dark small" type="button" id="studioClose" data-i18n="st_close">Close</button>
-            </div>
-            <p class="studio-privacy" data-i18n="st_privacy">Completed on your device only — nothing is sent or saved by this site. What you type stays in this page, in memory only, and clears when you leave or reload.</p>
-            <div class="studio-grid">
-              <form class="studio-form" id="studioForm" novalidate>
-                <h4 data-i18n="st_fields_h">Your details</h4>
-                <div id="studioFields"></div>
-                <p class="studio-note" data-i18n="st_req_note">* Required to complete the document.</p>
-                <p class="studio-note" data-i18n="st_check_hint">For checklists: in the preview, select each box as you complete the check — your marks are carried into the printed document.</p>
-                <div class="studio-sign">
-                  <h4 data-i18n="st_sign_h">Electronic signature</h4>
-                  <label for="sigName">
-                    <span data-i18n="st_signer">Signer name</span>
-                    <input type="text" id="sigName" autocomplete="name" />
-                  </label>
-                  <label for="sigTitle">
-                    <span data-i18n="st_title_f">Title</span>
-                    <input type="text" id="sigTitle" autocomplete="organization-title" />
-                  </label>
-                  <div class="sig-mode" role="group" aria-label="Signature method">
-                    <button class="btn dark small" type="button" id="sigModeDraw" aria-pressed="true" data-i18n="st_draw">Draw</button>
-                    <button class="btn dark small" type="button" id="sigModeType" aria-pressed="false" data-i18n="st_type">Type</button>
-                  </div>
-                  <canvas id="sigPad" width="640" height="180" aria-label="Signature pad — draw your signature"></canvas>
-                  <div class="typed-preview" id="sigTypedPreview" aria-hidden="true"></div>
-                  <div class="sig-actions">
-                    <button class="btn dark small" type="button" id="sigClear" data-i18n="st_clear">Clear signature</button>
-                  </div>
-                  <p class="sig-date"><span data-i18n="st_date">Date</span>: <span id="sigDate"></span></p>
-                  <p class="studio-note" data-i18n="st_sign_note">Electronic signature — sign here, then print or save the document. For transactions requiring a certified e-signature, the parties will countersign through a recognised e-signature service arranged by the Office of the Principal.</p>
-                </div>
-                <div class="studio-actions">
-                  <button class="btn solid" type="button" id="studioPrint" data-i18n="st_print" style="color:var(--deep)">Open the completed document</button>
-                  <button class="btn dark" type="button" id="studioEmail" data-i18n="st_email">Email to the Office</button>
-                </div>
-                <p class="studio-note" data-i18n="st_email_note">This opens your own mail application with the message addressed to the Office — the site itself sends nothing. Attach the PDF you saved so the Office receives the completed document.</p>
-                <p class="studio-status" id="studioStatus" role="status" aria-live="polite"></p>
-              </form>
-              <div>
-                <h4 data-i18n="st_preview_h">Live preview — the document as it will print</h4>
-                <iframe id="studioFrame" title="Document preview"></iframe>
-              </div>
-            </div>
-          </div>
+          <p class="notes-line reveal" data-i18n="lib_portal">The house’s working instruments — the letters, term sheets and checklists of this library — are prepared by clients inside their private client room, under the Office’s supervision.</p>
           <div class="link-cols reveal">
             <div>
               <h3 data-i18n="res_learn">Learn — Free, From the Source</h3>
@@ -2108,6 +2028,10 @@
           var message = document.getElementById('fMessage').value.trim();
           if (!name || !email || !message) {
             status.textContent = (T('ui_01') || 'Please give your name, your email, and a brief word on the matter.');
+            [['fName', name], ['fEmail', email], ['fMessage', message]].forEach(function (p) { var el = document.getElementById(p[0]); if (el) { el.style.borderColor = p[1] ? '' : '#b3261e'; } });
+            var firstBad = !name ? 'fName' : (!email ? 'fEmail' : 'fMessage');
+            document.getElementById(firstBad).focus();
+            status.scrollIntoView({ block: 'nearest' });
             return;
           }
           var subject = 'Private enquiry — ' + nature;
@@ -2754,17 +2678,10 @@
             '<tr><td>Client access</td><td>By invitation — credentials are issued privately to mandated clients.</td></tr>' +
             '</tbody></table>' }
         };
-        document.querySelectorAll('.lib-dl').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var d = HOUSE_DOCS[b.getAttribute('data-doc')];
-            if (d) { openHouseDoc(d); }
-          });
-        });
+        
 
         /* ---------- Credentials summary + newsletter ---------- */
-        document.getElementById('deckBtn').addEventListener('click', function () {
-          openHouseDoc(HOUSE_DOCS.credentials);
-        });
+        
         function bindSubscribe(formId, emailId, statusId) {
           var f = document.getElementById(formId);
           var st = document.getElementById(statusId);
@@ -2784,74 +2701,6 @@
         }
         bindSubscribe('subscribeForm', 'subEmail', 'subscribeStatus');
         bindSubscribe('subscribeFormTop', 'subEmailTop', 'subscribeStatusTop');
-
-        /* ---------- Currency converter (daily mid-market rates) ---------- */
-        var FX_CURRENCIES = [
-          ['USD', 'US Dollar'], ['EUR', 'Euro'], ['GBP', 'British Pound'],
-          ['JPY', 'Japanese Yen'], ['CHF', 'Swiss Franc'], ['AED', 'UAE Dirham'],
-          ['SAR', 'Saudi Riyal'], ['QAR', 'Qatari Riyal'], ['KWD', 'Kuwaiti Dinar'],
-          ['CNY', 'Chinese Yuan'], ['INR', 'Indian Rupee'], ['BRL', 'Brazilian Real'],
-          ['MXN', 'Mexican Peso'], ['COP', 'Colombian Peso'], ['CLP', 'Chilean Peso'],
-          ['PEN', 'Peruvian Sol'], ['ARS', 'Argentine Peso'], ['CAD', 'Canadian Dollar'],
-          ['AUD', 'Australian Dollar'], ['NZD', 'New Zealand Dollar'],
-          ['SGD', 'Singapore Dollar'], ['HKD', 'Hong Kong Dollar'],
-          ['ZAR', 'South African Rand'], ['NGN', 'Nigerian Naira'],
-          ['KES', 'Kenyan Shilling'], ['TRY', 'Turkish Lira'], ['PLN', 'Polish Zloty'],
-          ['SEK', 'Swedish Krona'], ['NOK', 'Norwegian Krone']
-        ];
-        var fxRates = null, fxDate = '';
-        var fxFrom = document.getElementById('fxFrom');
-        var fxTo = document.getElementById('fxTo');
-        var fxStatus = document.getElementById('fxStatus');
-        FX_CURRENCIES.forEach(function (c) {
-          [fxFrom, fxTo].forEach(function (sel) {
-            var o = document.createElement('option');
-            o.value = c[0];
-            o.textContent = c[0] + ' — ' + c[1];
-            sel.appendChild(o);
-          });
-        });
-        fxFrom.value = 'USD';
-        fxTo.value = 'EUR';
-        function fxConvert() {
-          var amount = parseFloat(document.getElementById('fxAmount').value);
-          if (!fxRates) { fxStatus.textContent = (T('ui_07') || 'Rates are loading — a moment, please.'); return; }
-          if (isNaN(amount)) { fxStatus.textContent = (T('ui_08') || 'Enter an amount to convert.'); return; }
-          var from = fxFrom.value, to = fxTo.value;
-          var out = amount / fxRates[from] * fxRates[to];
-          var fmt = function (n, cur) {
-            try { return n.toLocaleString('en-US', { style: 'currency', currency: cur, maximumFractionDigits: 2 }); }
-            catch (err) { return n.toFixed(2) + ' ' + cur; }
-          };
-          document.getElementById('fxResultAmt').textContent = fmt(amount, from) + '  =  ' + fmt(out, to);
-          document.getElementById('fxResultRate').textContent =
-            '1 ' + from + ' = ' + (fxRates[to] / fxRates[from]).toLocaleString('en-US', { maximumFractionDigits: 6 }) + ' ' + to +
-            (fxDate ? ' · rates dated ' + fxDate : '');
-          document.getElementById('fxResult').hidden = false;
-          fxStatus.textContent = '';
-        }
-        document.getElementById('fxForm').addEventListener('submit', function (e) { e.preventDefault(); fxConvert(); });
-        document.getElementById('fxSwap').addEventListener('click', function () {
-          var t = fxFrom.value; fxFrom.value = fxTo.value; fxTo.value = t;
-          if (fxRates) { fxConvert(); }
-        });
-        [fxFrom, fxTo].forEach(function (s) {
-          s.addEventListener('change', function () { if (fxRates) { fxConvert(); } });
-        });
-        fetch('https://open.er-api.com/v6/latest/USD')
-          .then(function (r) { return r.json(); })
-          .then(function (d) {
-            if (d && d.rates) {
-              fxRates = d.rates;
-              fxDate = d.time_last_update_utc ? d.time_last_update_utc.slice(0, 16) : '';
-              fxConvert();
-            } else {
-              fxStatus.textContent = (T('ui_09') || 'Live rates are unavailable just now — please try again shortly.');
-            }
-          })
-          .catch(function () {
-            fxStatus.textContent = (T('ui_09') || 'Live rates are unavailable just now — please try again shortly.');
-          });
 
         /* ---------- Ask Marlok — guided assistant over this site's own content ---------- */
         var KB = [
@@ -2960,7 +2809,7 @@
           var best = null, bestScore = 0;
           KB.forEach(function (item) {
             var s = 0;
-            item.keys.forEach(function (k) { if (text.indexOf(k) >= 0) { s += k.length; } });
+            item.keys.forEach(function (k) { if (k.length >= 3 && text.indexOf(k) >= 0) { s += k.length; } });
             if (s > bestScore) { bestScore = s; best = item; }
           });
           return bestScore > 0
@@ -2997,7 +2846,7 @@
             stmt_text: 'Mantenemos nuestra cartera pequeña a propósito, y no publicitamos nuestros encargos. Lo que se discute con Marlok permanece con Marlok.',
             stmt_attr: 'La Oficina del Principal',
             pres_line: 'Una sola oficina — Miami Beach, Florida; el alcance, por red.',
-            notes_line: 'Las Notas de la Casa — la carta de la casa sobre el comercio, la financiación y los mercados en los que trabaja — se publican en esta sección, según lo ameriten los asuntos.',
+            notes_line: 'Las Notas de la Casa — la carta de la casa sobre el comercio, la financiación y los mercados en los que trabaja — se publican en esta sección, según lo ameriten los asuntos.', lib_portal: 'Los instrumentos de trabajo de la casa — las cartas, hojas de términos y listas de verificación de esta biblioteca — los preparan los clientes dentro de su sala privada, bajo la supervisión de la Oficina.',
             enq_intro: 'Las consultas pueden escribirse en el formulario siguiente, o enviarse directamente a enquiries@marlokglobal.com.',
             ask_line_suffix: '— el asistente de la casa; responde desde el registro publicado.',
             nav_house: 'La Casa', nav_financing: 'Financiación', nav_trade: 'Comercio',
@@ -3134,7 +2983,7 @@
             stmt_text: 'Mantemos nossa carteira pequena de propósito, e não divulgamos nossos mandatos. O que se discute com a Marlok permanece com a Marlok.',
             stmt_attr: 'O Gabinete do Principal',
             pres_line: 'Um só escritório — Miami Beach, Flórida; o alcance, por rede.',
-            notes_line: 'As Notas da Casa — a carta da casa sobre o comércio, o financiamento e os mercados em que atua — são publicadas nesta seção, conforme os assuntos o justifiquem.',
+            notes_line: 'As Notas da Casa — a carta da casa sobre o comércio, o financiamento e os mercados em que atua — são publicadas nesta seção, conforme os assuntos o justifiquem.', lib_portal: 'Os instrumentos de trabalho da casa — as cartas, folhas de termos e listas de verificação desta biblioteca — são preparados pelos clientes dentro da sua sala privada, sob a supervisão do Gabinete.',
             enq_intro: 'As consultas podem ser escritas no formulário abaixo, ou enviadas diretamente para enquiries@marlokglobal.com.',
             ask_line_suffix: '— o assistente da casa; responde a partir do registro publicado.',
             nav_house: 'A Casa', nav_financing: 'Financiamento', nav_trade: 'Comércio',
@@ -3271,7 +3120,7 @@
             stmt_text: 'نُبقي قائمتنا صغيرة عن قصد، ولا نُعلن عن تكليفاتنا. وما يُناقش مع مارلوك يبقى لدى مارلوك.',
             stmt_attr: 'مكتب الأصيل',
             pres_line: 'مكتب واحد — ميامي بيتش، فلوريدا؛ والامتداد عبر الشبكة.',
-            notes_line: 'تُنشر مذكرات الدار — رسالة الدار حول التجارة والتمويل والأسواق التي تعمل فيها — في هذا القسم، كلما اقتضت الأمور.',
+            notes_line: 'تُنشر مذكرات الدار — رسالة الدار حول التجارة والتمويل والأسواق التي تعمل فيها — في هذا القسم، كلما اقتضت الأمور.', lib_portal: 'أدوات العمل الخاصة بالدار — الرسائل وأوراق الشروط وقوائم التحقق في هذه المكتبة — يُعدّها العملاء داخل غرفتهم الخاصة، تحت إشراف المكتب.',
             enq_intro: 'يمكن كتابة الاستفسارات في النموذج أدناه، أو إرسالها مباشرة إلى enquiries@marlokglobal.com.',
             ask_line_suffix: '— مساعد الدار؛ يجيب من السجل المنشور.',
             nav_house: 'الدار', nav_financing: 'التمويل', nav_trade: 'التجارة',
@@ -3408,7 +3257,7 @@
             stmt_text: 'Kami sengaja menjaga daftar klien tetap kecil, dan tidak mempublikasikan mandat kami. Apa yang dibicarakan dengan Marlok tetap bersama Marlok.',
             stmt_attr: 'Kantor Principal',
             pres_line: 'Satu kantor — Miami Beach, Florida; jangkauan melalui jaringan.',
-            notes_line: 'Catatan Rumah — surat rumah ini tentang perdagangan, pembiayaan, dan pasar tempat ia bekerja — diterbitkan di bagian ini, seiring perkembangan.',
+            notes_line: 'Catatan Rumah — surat rumah ini tentang perdagangan, pembiayaan, dan pasar tempat ia bekerja — diterbitkan di bagian ini, seiring perkembangan.', lib_portal: 'Instrumen kerja rumah ini — surat, lembar ketentuan, dan daftar periksa dalam perpustakaan ini — disiapkan oleh klien di dalam ruang pribadi mereka, di bawah pengawasan Kantor.',
             enq_intro: 'Pertanyaan dapat ditulis pada formulir di bawah ini, atau dikirim langsung ke enquiries@marlokglobal.com.',
             ask_line_suffix: '— asisten rumah ini; ia menjawab dari catatan yang diterbitkan.',
             nav_house: 'Rumah Kami', nav_financing: 'Pembiayaan', nav_trade: 'Perdagangan',
@@ -3543,7 +3392,7 @@
             stmt_text: '我们刻意保持客户名册精简，也不公开我们的委托。与 Marlok 商谈的内容，只留在 Marlok。',
             stmt_attr: '负责人办公室',
             pres_line: '只有一间办公室——佛罗里达州迈阿密海滩；靠网络延伸。',
-            notes_line: '《本机构通讯》——本机构关于贸易、融资及其所在市场的信函——在本栏目随事态发展发布。',
+            notes_line: '《本机构通讯》——本机构关于贸易、融资及其所在市场的信函——在本栏目随事态发展发布。', lib_portal: '本机构的工作文件——本图书馆列出的信函、条款清单与核查表——由客户在其私人客户室中、在本办公室的监督下准备。',
             enq_intro: '咨询可填写下表，或直接发送至 enquiries@marlokglobal.com。',
             ask_line_suffix: '——本机构助手；依据已发布的记录作答。',
             nav_house: '本机构', nav_financing: '融资', nav_trade: '贸易',
@@ -3740,269 +3589,6 @@
             }, 10000);
           });
         }
-
-        /* ---------- Document studio — interactive completion of the house
-           instruments. Everything happens in this page, in memory only: no
-           storage, no transmission; the fields clear on reload. The preview
-           is the print document itself, so what is printed is what is seen. */
-        var studioEl = document.getElementById('studio');
-        var studioFrame = document.getElementById('studioFrame');
-        var studioDoc = null, pvReady = false;
-        var sigMode = 'draw', sigDrawn = false;
-        var FIELD_LABELS_EN = {
-          partyA: 'Party A — full legal name', partyB: 'Party B — full legal name',
-          subject: 'Subject matter — the transaction contemplated',
-          purpose: 'The Purpose — what the discussions concern',
-          borrower: 'Borrower — full legal name', amount: 'Amount and currency',
-          facility: 'Facility — type and purpose', matter: 'Matter / transaction',
-          parties: 'Parties involved', counterparty: 'Counterparty',
-          introducer: 'Introduced by', officer: 'House officer', preparedfor: 'Prepared for — name or organisation'
-        };
-        function fieldLabel(f) {
-          var lk = f.lk || f.k;
-          var d = I18N[curLang] || {};
-          return d['st_f_' + lk] || FIELD_LABELS_EN[lk] || lk;
-        }
-        function studioValues() {
-          var v = {};
-          if (!studioDoc) { return v; }
-          (studioDoc.fields || []).forEach(function (f) {
-            var inp = document.getElementById('sf_' + f.k);
-            v[f.k] = inp ? inp.value.trim() : '';
-          });
-          return v;
-        }
-        function buildStudioFields(preserve) {
-          var holder = document.getElementById('studioFields');
-          var prev = preserve ? studioValues() : {};
-          holder.innerHTML = '';
-          (studioDoc.fields || []).forEach(function (f) {
-            var lab = document.createElement('label');
-            lab.setAttribute('for', 'sf_' + f.k);
-            var span = document.createElement('span');
-            span.textContent = fieldLabel(f);
-            if (f.req) {
-              var star = document.createElement('span');
-              star.className = 'req'; star.textContent = ' *';
-              span.appendChild(star);
-            }
-            var inp = document.createElement('input');
-            inp.type = 'text'; inp.id = 'sf_' + f.k;
-            inp.value = prev[f.k] || '';
-            inp.setAttribute('autocomplete', 'off');
-            inp.addEventListener('input', syncPreview);
-            lab.appendChild(span); lab.appendChild(inp);
-            holder.appendChild(lab);
-          });
-        }
-        function frameDoc() {
-          try { return studioFrame.contentDocument; } catch (e) { return null; }
-        }
-        function syncPreview() {
-          var fd = frameDoc();
-          if (!pvReady || !fd || !studioDoc) { return; }
-          var v = studioValues();
-          Object.keys(v).forEach(function (k) {
-            fd.querySelectorAll('[data-fill="' + k + '"]').forEach(function (el) {
-              el.textContent = v[k];
-            });
-          });
-          var rec = fd.getElementById('completionRecord');
-          if (rec) {
-            rec.innerHTML = '';
-            var rows = [];
-            (studioDoc.fields || []).forEach(function (f) {
-              if (v[f.k] && !fd.querySelector('[data-fill="' + f.k + '"]')) { rows.push(f); }
-            });
-            if (rows.length) {
-              var h = fd.createElement('h2'); h.textContent = T('ui_10') || 'Completion record';
-              var t = fd.createElement('table'); t.className = 'data terms';
-              var tb = fd.createElement('tbody');
-              rows.forEach(function (f) {
-                var tr = fd.createElement('tr');
-                var td1 = fd.createElement('td'); td1.textContent = fieldLabel(f);
-                var td2 = fd.createElement('td'); td2.textContent = v[f.k];
-                tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
-              });
-              t.appendChild(tb); rec.appendChild(h); rec.appendChild(t);
-            }
-          }
-        }
-        function sigDateStr() {
-          return new Date().toLocaleDateString(LOCALES[curLang] || 'en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
-        }
-        function applySignature() {
-          var fd = frameDoc();
-          if (!pvReady || !fd) { return; }
-          fd.querySelectorAll('.sigfill').forEach(function (n) { n.remove(); });
-          var name = document.getElementById('sigName').value.trim();
-          var title = document.getElementById('sigTitle').value.trim();
-          var hasSig = (sigMode === 'draw' && sigDrawn) || (sigMode === 'type' && !!name);
-          if (!hasSig && !name) { return; }
-          var fill = fd.createElement('div'); fill.className = 'sigfill';
-          if (sigMode === 'draw' && sigDrawn) {
-            var img = fd.createElement('img');
-            img.src = document.getElementById('sigPad').toDataURL('image/png');
-            img.alt = 'Signature';
-            fill.appendChild(img);
-          } else if (sigMode === 'type' && name) {
-            var tp = fd.createElement('span'); tp.className = 'typed'; tp.textContent = name;
-            fill.appendChild(tp);
-          }
-          var who = fd.createElement('div'); who.className = 'who';
-          who.textContent = [name, title, sigDateStr()].filter(Boolean).join(' · ');
-          fill.appendChild(who);
-          var target = fd.querySelector('.sigs .sig');
-          if (!target) {
-            var sigs = fd.createElement('div'); sigs.className = 'sigs';
-            var sg = fd.createElement('div'); sg.className = 'sig';
-            var line = fd.createElement('div'); line.className = 'sig-line';
-            var cap = fd.createElement('p'); cap.textContent = (T('ui_11') || 'Signed — signature, name, title, date');
-            sg.appendChild(line); sg.appendChild(cap); sigs.appendChild(sg);
-            var main = fd.querySelector('main');
-            if (main) { main.appendChild(sigs); }
-            target = sg;
-          }
-          target.insertBefore(fill, target.firstChild);
-        }
-        function loadPreview() {
-          pvReady = false;
-          withDocLogo(function (logo) {
-            var html = buildDocHTML(studioDoc, logo);
-            html = html.replace('<main>', '<main><div id="completionRecord"></div>');
-            html = html.replace('</head>', '<style id="pvStyle">.box{cursor:pointer} .fill:empty{min-height:1em} #completionRecord:empty{display:none}</style></head>');
-            studioFrame.srcdoc = html;
-          });
-        }
-        studioFrame.addEventListener('load', function () {
-          var fd = frameDoc();
-          if (!fd || !studioDoc) { return; }
-          pvReady = true;
-          fd.querySelectorAll('.box').forEach(function (b) {
-            b.addEventListener('click', function () {
-              var on = b.classList.toggle('on');
-              b.textContent = on ? '✓' : '';
-            });
-          });
-          syncPreview();
-          applySignature();
-        });
-        function openStudio(key) {
-          var doc = HOUSE_DOCS[key];
-          if (!doc || !doc.fields) { return; }
-          studioDoc = doc;
-          document.getElementById('studioDocName').textContent = locDoc(doc).title;
-          document.getElementById('sigDate').textContent = sigDateStr();
-          buildStudioFields(false);
-          clearSignature();
-          studioEl.hidden = false;
-          loadPreview();
-          studioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        function refreshStudio() {
-          if (studioDoc && !studioEl.hidden) { buildStudioFields(true); loadPreview(); }
-        }
-        document.querySelectorAll('.lib-complete').forEach(function (b) {
-          b.addEventListener('click', function () { openStudio(b.getAttribute('data-doc')); });
-        });
-        document.getElementById('studioClose').addEventListener('click', function () {
-          studioEl.hidden = true;
-        });
-        document.getElementById('studioForm').addEventListener('submit', function (e) { e.preventDefault(); });
-
-        /* Signature pad — mouse and touch drawing, in memory only */
-        var sigPad = document.getElementById('sigPad');
-        var pctx = sigPad.getContext('2d');
-        pctx.lineWidth = 2.4; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.strokeStyle = '#0f2a44';
-        var drawing = false, lastPt = null;
-        function padPos(e) {
-          var r = sigPad.getBoundingClientRect();
-          return { x: (e.clientX - r.left) * sigPad.width / r.width, y: (e.clientY - r.top) * sigPad.height / r.height };
-        }
-        sigPad.addEventListener('pointerdown', function (e) {
-          drawing = true; lastPt = padPos(e);
-          try { sigPad.setPointerCapture(e.pointerId); } catch (err) {}
-          e.preventDefault();
-        });
-        sigPad.addEventListener('pointermove', function (e) {
-          if (!drawing) { return; }
-          var p = padPos(e);
-          pctx.beginPath(); pctx.moveTo(lastPt.x, lastPt.y); pctx.lineTo(p.x, p.y); pctx.stroke();
-          lastPt = p; sigDrawn = true;
-        });
-        ['pointerup', 'pointercancel'].forEach(function (ev) {
-          sigPad.addEventListener(ev, function () {
-            if (drawing) { drawing = false; applySignature(); }
-          });
-        });
-        function clearSignature() {
-          pctx.clearRect(0, 0, sigPad.width, sigPad.height);
-          sigDrawn = false;
-          applySignature();
-        }
-        document.getElementById('sigClear').addEventListener('click', clearSignature);
-        function setSigMode(m) {
-          sigMode = m;
-          document.getElementById('sigModeDraw').setAttribute('aria-pressed', m === 'draw' ? 'true' : 'false');
-          document.getElementById('sigModeType').setAttribute('aria-pressed', m === 'type' ? 'true' : 'false');
-          sigPad.style.display = m === 'draw' ? 'block' : 'none';
-          var tp = document.getElementById('sigTypedPreview');
-          tp.style.display = m === 'type' ? 'block' : 'none';
-          tp.textContent = document.getElementById('sigName').value.trim();
-          applySignature();
-        }
-        document.getElementById('sigModeDraw').addEventListener('click', function () { setSigMode('draw'); });
-        document.getElementById('sigModeType').addEventListener('click', function () { setSigMode('type'); });
-        document.getElementById('sigName').addEventListener('input', function () {
-          document.getElementById('sigTypedPreview').textContent = this.value.trim();
-          applySignature();
-        });
-        document.getElementById('sigTitle').addEventListener('input', applySignature);
-
-        document.getElementById('studioPrint').addEventListener('click', function () {
-          var fd = frameDoc();
-          var status = document.getElementById('studioStatus');
-          if (!pvReady || !fd || !studioDoc) {
-            status.textContent = (T('ui_12') || 'The preview is still preparing — a moment, please.');
-            return;
-          }
-          applySignature();
-          var clone = fd.documentElement.cloneNode(true);
-          var pv = clone.querySelector('#pvStyle');
-          if (pv) { pv.remove(); }
-          var html = '<!doctype html>\n' + clone.outerHTML;
-          var w = window.open('', '_blank');
-          if (w) {
-            w.document.open(); w.document.write(html); w.document.close();
-            try { w.focus(); } catch (e) {}
-            status.textContent = (T('ui_13') || 'Your completed document is open in a new tab — use its Print command to print it or save it as a PDF.');
-          } else {
-            downloadFile(studioDoc.file.replace('.html', '-completed.html'), html, 'text/html;charset=utf-8');
-            status.textContent = (T('ui_14') || 'Your completed document has downloaded as a file — open it and use Print to save it as a PDF.');
-          }
-        });
-        document.getElementById('studioEmail').addEventListener('click', function () {
-          if (!studioDoc) { return; }
-          var v = studioValues();
-          var party = v.partyA || v.borrower || v.counterparty || v.matter || '';
-          var signer = document.getElementById('sigName').value.trim();
-          var subject = 'Completed document: ' + studioDoc.title + (party ? ' — ' + party : '');
-          var lines = [
-            'Office of the Principal,',
-            '',
-            'I have completed the following house document online at marlokglobal.com and attach the saved PDF for the Office.',
-            '',
-            'Document: ' + studioDoc.title,
-            party ? 'Party / matter: ' + party : null,
-            signer ? 'Signed by: ' + signer : null,
-            '',
-            'The completed PDF is attached to this message.'
-          ].filter(function (l) { return l !== null; });
-          window.location.href = 'mailto:enquiries@marlokglobal.com'
-            + '?subject=' + encodeURIComponent(subject)
-            + '&body=' + encodeURIComponent(lines.join('\n'));
-          document.getElementById('studioStatus').textContent = (T('ui_15') || 'Your mail application is opening — remember to attach the PDF you saved.');
-        });
 
         /* ---------- TradingView widgets — mounted only as the Markets desk
            nears the screen, so nothing off-screen competes with first paint.
