@@ -1725,9 +1725,10 @@ function setupSlideNav(frame) {
   slideIdx = 0;
   $("viewerPrevSlide").classList.remove("hidden"); $("viewerNextSlide").classList.remove("hidden");
   const upd = () => { $("viewerSlideCount").textContent = (slideIdx + 1) + " / " + slides.length; };
-  upd();
-  $("viewerPrevSlide").onclick = () => { slideIdx = Math.max(0, slideIdx - 1); wrap.scrollTo({ top: slides[slideIdx].offsetTop - 10, behavior: "smooth" }); upd(); };
-  $("viewerNextSlide").onclick = () => { slideIdx = Math.min(slides.length - 1, slideIdx + 1); wrap.scrollTo({ top: slides[slideIdx].offsetTop - 10, behavior: "smooth" }); upd(); };
+  const show = () => { slides.forEach((el, n) => { el.style.display = n === slideIdx ? "" : "none"; }); wrap.scrollTo({ top: 0 }); upd(); };
+  show();
+  $("viewerPrevSlide").onclick = () => { slideIdx = Math.max(0, slideIdx - 1); show(); };
+  $("viewerNextSlide").onclick = () => { slideIdx = Math.min(slides.length - 1, slideIdx + 1); show(); };
   wireScrollResume(wrap);
 }
 function stepDoc(dir) {
