@@ -1599,7 +1599,8 @@ function setupSlideNav(frame) {
   const wrap = frame.querySelector(".slidewrap");
   const host = frame.querySelector("#pptxHost");
   if (!wrap || !host) return;
-  const slides = Array.from(host.children);
+  const slides = Array.from(host.querySelectorAll(".pptx-preview-slide-wrapper"));
+  if (!slides.length) { slides.push(...host.children); }
   if (slides.length < 2) { $("viewerSlideCount").textContent = slides.length === 1 ? "1 / 1" : ""; return; }
   slideIdx = 0;
   $("viewerPrevSlide").classList.remove("hidden"); $("viewerNextSlide").classList.remove("hidden");
